@@ -102,6 +102,7 @@ export const actorTypes = {
 export const actors = {
   visitor: ['You, browsing', 'self'],
   participant: ['You, signed in', 'self'],
+  account: ['You, with your account', 'self'],
   reviewer: ['Ready SETCO reviewer', 'person'],
   webmaster: ['Webmaster', 'person'],
   assessor: ['Committee member assessing the course', 'person'],
@@ -172,11 +173,11 @@ export const workflows = [
     ['Fill in your details and contact choices', 'participant'],
   ] },
   { id: 'sign-in-recover', title: 'Sign in or get back in', branch: 'start', href: 'portal.html', keywords: 'log in sign in forgot password lost recovery code recovery link passkey locked out sessions', steps: [
-    ['Sign in with your username and password, or a passkey you added', 'participant'],
-    ['Forgot your password? Use one recovery code with your username', 'participant'],
-    ['No codes left? Ask for help and confirm who you are privately', 'participant'],
+    ['Sign in with your username and password, or a passkey you added', 'account'],
+    ['Forgot your password? Use one recovery code with your username', 'account'],
+    ['No codes left? Ask for help and confirm who you are privately', 'account'],
     ['Prepare a one-hour recovery link and share it privately', 'webmaster'],
-    ['Choose a new password. Old sign-ins, links and codes stop working', 'participant'],
+    ['Choose a new password. Old sign-ins, links and codes stop working', 'account'],
     ['Open a new session and issue eight new recovery codes', 'site'],
   ] },
   { id: 'join-a-group', title: 'Join a local group', branch: 'groups', href: 'portal.html?view=applications', keywords: 'membership application club consent admission notices', steps: [
