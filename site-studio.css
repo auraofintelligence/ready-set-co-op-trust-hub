@@ -20,15 +20,15 @@
 }
 .studio-hero .eyebrow { color: #f7d99d; }
 .studio-hero :is(.organisation-name, .hero-description, .formation-note, figcaption),
-.studio-hero.page-intro p:not(.eyebrow),
-.studio-hero.map-intro p:not(.eyebrow) { color: #f3eafb; }
+.studio-hero.page-intro p:not(.eyebrow, .note),
+.studio-hero.map-intro p:not(.eyebrow, .note) { color: #f3eafb; }
 .studio-hero.home-hero h1 span { color: #bff1dd; }
 #main .studio-hero a:where(:not(.button, .sbt-brand-link)) { color: #efe0ff; }
 .studio-hero figcaption { opacity: .95; }
 .studio-hero .button.secondary, .studio-hero .map-text-button { color: #fff; border-color: #d2bfdc; background: #ffffff14; }
 .studio-hero .button.secondary:hover, .studio-hero .map-text-button:hover { background: #ffffff2b; }
 .studio-hero .note { color: var(--studio-ink); background: #f8f0fc; }
-.studio-hero .note p, .studio-hero.page-intro .note p:not(.eyebrow) { color: var(--studio-ink); }
+.studio-hero .note p:not(.eyebrow) { color: var(--studio-ink); }
 #main .studio-hero :is(.note, .formation-status) a:where(:not(.button, .sbt-brand-link)) { color: #542981; }
 .studio-hero .formation-status, .studio-hero.page-intro .formation-status p:not(.eyebrow) { color: var(--studio-ink); }
 .studio-hero.formation-hero .formation-status { margin-top: 0; }
