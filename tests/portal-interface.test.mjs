@@ -146,6 +146,40 @@ test('Learning & work loads privately, saves preferences and clears the view on 
   assert.equal(f.$('portal-learning-content').hidden, true);
 });
 
+test('a public event pathway opens after sign-in and only writes with an explicit save', async t => {
+  const f = fixture(t, { signedIn: false, hash: '?pathway=outdoor-cinema', override: ({ path, body }) => {
+    if (path === '/api/learning/profile') return json({ profile: {
+      pathways: [], availableFrom: '', availableUntil: '', english: '', skills: '', licences: '', version: 0
+    }, experience: [] });
+    if (path === '/api/learning/evidence') return json({ evidence: [] });
+    if (path === '/api/learning/completions') return json({ completions: [] });
+    if (path === '/api/learning/experience/outdoor-cinema') return json({ entry: {
+      pathwayId: 'outdoor-cinema', experience: body.experience, nextStep: body.nextStep, version: crypto.randomUUID()
+    } }, 201);
+    return null;
+  } });
+  await f.idle();
+  assert.equal(f.calls.some(call => call.path.startsWith('/api/learning/')), false);
+  f.set(f.$('portal-login'), 'username', 'test.participant');
+  f.set(f.$('portal-login'), 'password', PASSWORD);
+  f.submit(f.$('portal-login'));
+  await f.idle();
+  assert.equal(f.$('panel-learning').hidden, false);
+  assert.equal(f.$('portal-experience-pathway').value, 'outdoor-cinema');
+  assert.equal(f.calls.some(call => call.options.method === 'PUT'), false);
+  const form = f.$('portal-experience-form');
+  f.set(form, 'experience', 'Checked seating and redirected the entry queue.');
+  f.set(form, 'nextStep', 'Learn how to run a briefing.');
+  f.submit(form);
+  await f.idle();
+  assert.match(f.$('portal-experience-list').textContent, /Outdoor cinema and screenings.*redirected the entry queue/);
+  const exportButton = [...f.$('portal-experience-list').querySelectorAll('button')].find(button => button.textContent === 'Download experience note');
+  exportButton.click();
+  const exported = await f.downloads[0].text();
+  assert.match(exported, /Self-described experience[\s\S]*redirected the entry queue/);
+  assert.doesNotMatch(exported, /Learn how to run a briefing/);
+});
+
 test('members start a private course, mark a lesson and submit the practical from Learning & work', async t => {
   const course = { id:'plfc-officer-handover', revision:1, title:'PLFC handover', description:'Practise an officer handover.',
     categoryName:'Committee roles and handovers', provider:'PLFC', lessonCount:1, lessonsDone:0, enrolmentId:null,

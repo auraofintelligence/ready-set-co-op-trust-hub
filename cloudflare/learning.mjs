@@ -1,3 +1,5 @@
+import { pathways } from '../scripts/pathways.mjs';
+
 const ROOT = '/api/learning';
 const CONSENT_VERSION = 'learning-evidence-v1';
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -20,6 +22,7 @@ const TRANSITIONS = {
 };
 const PAGE_SIZE = 25;
 const DEFAULT_PROFILE = { pathways: [], availableFrom: '', availableUntil: '', english: '', skills: '', licences: '' };
+const TOPIC_IDS = new Set(pathways.map(({ id }) => id));
 const brisbaneDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Australia/Brisbane', year: 'numeric', month: '2-digit', day: '2-digit' });
 
 export class LearningRequestError extends Error {
@@ -123,6 +126,45 @@ async function saveProfile(db, accountId, data, now) {
   return json({ profile: profileFrom(saved) });
 }
 
+const EXPERIENCE_FIELDS = 'pathway_id AS pathwayId, experience, next_step AS nextStep, version, updated_at AS updatedAt';
+
+async function listExperience(db, accountId) {
+  const result = await db.prepare(`SELECT ${EXPERIENCE_FIELDS} FROM learning_pathway_experience
+    WHERE account_id=? ORDER BY updated_at DESC,pathway_id`).bind(accountId).all();
+  return result.results;
+}
+
+async function writeExperience(db, accountId, pathwayId, data, now, remove) {
+  only(data, remove ? ['expectedVersion'] : ['experience', 'nextStep', 'expectedVersion']);
+  const expected = data.expectedVersion;
+  if (!((typeof expected === 'string' && UUID.test(expected)) || (expected === null && !remove))) {
+    fail(400, 'learning_fields', 'Choose a valid version of this experience entry.');
+  }
+  if (remove) {
+    const result = await db.prepare(`DELETE FROM learning_pathway_experience WHERE account_id=? AND pathway_id=? AND version=?
+      AND EXISTS (SELECT 1 FROM member_accounts WHERE id=learning_pathway_experience.account_id AND status='active')
+      RETURNING pathway_id`)
+      .bind(accountId, pathwayId, expected).first();
+    if (!result) conflict();
+    return json({ removed: pathwayId });
+  }
+  const experience = text(data.experience, 600, 'your experience');
+  const nextStep = text(data.nextStep, 300, 'your next step');
+  const newVersion = crypto.randomUUID();
+  const row = expected === null
+    ? await db.prepare(`INSERT INTO learning_pathway_experience (account_id,pathway_id,experience,next_step,version,updated_at)
+        SELECT id,?,?,?,?,? FROM member_accounts WHERE id=? AND status='active'
+        ON CONFLICT (account_id,pathway_id) DO NOTHING RETURNING ${EXPERIENCE_FIELDS}`)
+      .bind(pathwayId, experience, nextStep, newVersion, now, accountId).first()
+    : await db.prepare(`UPDATE learning_pathway_experience SET experience=?,next_step=?,version=?,updated_at=?
+        WHERE account_id=? AND pathway_id=? AND version=? AND EXISTS (
+          SELECT 1 FROM member_accounts WHERE id=learning_pathway_experience.account_id AND status='active'
+        ) RETURNING ${EXPERIENCE_FIELDS}`)
+      .bind(experience, nextStep, newVersion, now, accountId, pathwayId, expected).first();
+  if (!row) conflict();
+  return json({ entry: row }, expected === null ? 201 : 200);
+}
+
 const EVIDENCE_FIELDS = `e.*,
   (SELECT h.note FROM learning_evidence_history h WHERE h.id=e.write_id) AS review_note,
   (SELECT a.display_name FROM member_accounts a WHERE a.id=e.reviewed_by) AS reviewer_name`;
@@ -224,7 +266,7 @@ async function completions(db, accountId, page = 1, size = PAGE_SIZE) {
 }
 
 export async function exportLearning(db, accountId, now) {
-  const [profile, records, courseHistory, history, enrolments, practicals] = await Promise.all([
+  const [profile, records, courseHistory, history, enrolments, practicals, experience] = await Promise.all([
     db.prepare('SELECT * FROM learning_profiles WHERE account_id=?').bind(accountId).first(),
     db.prepare(`SELECT ${EVIDENCE_FIELDS} FROM learning_evidence e WHERE e.account_id=?
       ORDER BY e.created_at,e.id LIMIT 1001`).bind(accountId).all(),
@@ -237,7 +279,8 @@ export async function exportLearning(db, accountId, now) {
       FROM learning_enrolments e WHERE e.account_id=? ORDER BY e.enrolled_at,e.id LIMIT 1001`).bind(accountId).all(),
     db.prepare(`SELECT p.enrolment_id AS enrolmentId,p.attempt,p.response,p.status,p.feedback,p.submitted_at AS submittedAt,p.reviewed_at AS reviewedAt
       FROM learning_practicals p JOIN learning_enrolments e ON e.id=p.enrolment_id WHERE e.account_id=?
-      ORDER BY p.enrolment_id,p.attempt LIMIT 201`).bind(accountId).all()
+      ORDER BY p.enrolment_id,p.attempt LIMIT 201`).bind(accountId).all(),
+    listExperience(db, accountId)
   ]);
   if (courseHistory.more || records.results.length > 1000 || history.results.length > 2000 ||
       enrolments.results.length > 1000 || practicals.results.length > 200) {
@@ -245,6 +288,7 @@ export async function exportLearning(db, accountId, now) {
   }
   return {
     profile: profileFrom(profile),
+    experience,
     evidence: records.results.map(row => ({ ...evidenceFrom(row, now), reviewConsentVersion: row.consent_version })),
     completions: courseHistory.completions,
     history: history.results,
@@ -272,10 +316,18 @@ export async function handleLearningRequest(request, db, { identity, now, readJS
   const method = request.method;
 
   if (path === '/profile' && method === 'GET') {
-    const row = await db.prepare('SELECT * FROM learning_profiles WHERE account_id=?').bind(accountId).first();
-    return json({ profile: profileFrom(row) });
+    const [row, experience] = await Promise.all([
+      db.prepare('SELECT * FROM learning_profiles WHERE account_id=?').bind(accountId).first(),
+      listExperience(db, accountId)
+    ]);
+    return json({ profile: profileFrom(row), experience });
   }
   if (path === '/profile' && method === 'PATCH') return saveProfile(db, accountId, await readJSON(), now);
+  if (path === '/experience' && method === 'GET') return json({ experience: await listExperience(db, accountId) });
+  const pathwayId = path.startsWith('/experience/') && path.slice('/experience/'.length);
+  if (TOPIC_IDS.has(pathwayId) && ['PUT', 'DELETE'].includes(method)) {
+    return writeExperience(db, accountId, pathwayId, await readJSON(), now, method === 'DELETE');
+  }
   if (path === '/completions' && method === 'GET') return json(await completions(db, accountId, readPage(url)));
   if (path === '/evidence' && method === 'GET') return json(await listEvidence(db, accountId, now, readPage(url)));
   if (path === '/evidence' && method === 'POST') return submitEvidence(db, accountId, await readJSON(), now);

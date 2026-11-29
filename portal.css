@@ -130,3 +130,8 @@
 .portal-interests > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .7rem; }
 .portal-interests .portal-check { min-height: 44px; align-items: center; }
 #portal-admission-fields { display: grid; gap: 1rem; }
+.portal-experience{margin-top:2rem}
+.portal-experience .portal-list{margin-top:1rem}
+.portal-experience-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.portal-experience .portal-record a{display:inline-flex;align-items:center;min-height:44px}
+.portal-experience .portal-record summary{min-height:44px;align-content:center;cursor:pointer}

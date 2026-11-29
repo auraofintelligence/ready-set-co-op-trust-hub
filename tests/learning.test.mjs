@@ -70,6 +70,26 @@ test('private work and learning profiles save separate pathways and are versione
   assert.equal((await f.ownExport(f.other)).profile.skills, '');
 });
 
+test('pathway experience stays with its owner and preserves concurrent edits', async t => {
+  const f = fixture(t);
+  const path = '/experience/outdoor-cinema';
+  const data = { expectedVersion: null, experience: 'Set up accessible seating and briefed the next shift.', nextStep: 'Practise check-in.' };
+  assert.equal((await f.call(path, 'PUT', data, null)).status, 401);
+  assert.equal((await f.call('/experience/invented-topic', 'PUT', data)).status, 404);
+  assert.equal((await f.call(path, 'PUT', { ...data, verified: true })).status, 400);
+  const { entry } = await saved(await f.call(path, 'PUT', data), 201);
+  assert.equal(entry.experience, data.experience);
+  assert.equal((await f.call(path, 'PUT', data)).status, 409);
+  assert.equal((await f.call(path, 'DELETE', { expectedVersion: entry.version }, f.other)).status, 409);
+  assert.deepEqual((await saved(await f.call('/profile', 'GET', undefined, f.other))).experience, []);
+  assert.deepEqual((await f.ownExport(f.admin)).experience, []);
+  const changed = await saved(await f.call(path, 'PUT', { ...data, nextStep: '', expectedVersion: entry.version }));
+  assert.deepEqual((await f.ownExport()).experience, [changed.entry]);
+  assert.equal((await f.call(path, 'DELETE', { expectedVersion: entry.version })).status, 409);
+  await saved(await f.call(path, 'DELETE', { expectedVersion: changed.entry.version }));
+  assert.deepEqual((await saved(await f.call('/experience'))).experience, []);
+});
+
 test('private evidence uses consent, idempotent submission, reviewer checks, expiry and atomic history', async t => {
   const f = fixture(t);
   const data = { id: crypto.randomUUID(), category: 'work_rights', label: 'Fictional subclass 417', issuer: '', consent: true };

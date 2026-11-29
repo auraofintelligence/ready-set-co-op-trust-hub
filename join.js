@@ -55,10 +55,23 @@
       field('offer').value = `I'd like to talk about ${topic}.\n`;
     }
   }
+  function updateOrganisationFields() {
+    const participantType = field('participantType').value;
+    const representing = ['business', 'community'].includes(participantType);
+    organisation.hidden = !representing;
+    field('organisation').required = participantType === 'business';
+    field('authorityConfirmed').required = representing;
+    if (!representing) { field('organisation').value = ''; field('authorityConfirmed').checked = false; }
+  }
+  const suggestedParty = parameters.get('party');
+  if (suggestedOption && ['business', 'community'].includes(suggestedParty)) {
+    field('participantType').value = suggestedParty;
+  }
   if (suggestedInterest === 'working_holiday') {
     document.querySelector('#backpacker-enquiry').hidden = false;
     field('participantType').value = 'worker';
   }
+  updateOrganisationFields();
   const endpoint = `${(window.READY_SETCO?.apiBase || '').replace(/\/$/, '')}/api/intake`;
   function show(message, kind) {
     status.textContent = message;
@@ -68,11 +81,7 @@
   }
   form.addEventListener('change', event => {
     if (event.target.name !== 'participantType') return;
-    const representing = ['business', 'community'].includes(field('participantType').value);
-    organisation.hidden = !representing;
-    field('organisation').required = field('participantType').value === 'business';
-    field('authorityConfirmed').required = representing;
-    if (!representing) { field('organisation').value = ''; field('authorityConfirmed').checked = false; }
+    updateOrganisationFields();
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

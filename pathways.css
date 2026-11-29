@@ -48,3 +48,21 @@
 html[data-reading-mode=easy] :is(.pathway-cards,.pathway-content,.pathway-next){grid-template-columns:minmax(0,1fr)}
 html[data-reading-mode=easy] .pathway-card{background:white;border-color:#8892af}
 html[data-reading-mode=easy] .pathway-card p{color:#202339}
+
+.pathway-doors,.pathway-stages{display:grid;gap:1rem;margin-block:1rem}
+.pathway-door{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-content:start;align-items:start;color:var(--ink-text);text-decoration:none}
+.pathway-door:hover{border-color:#8651bd;background:#fbf7ff}
+.pathway-door .studio-thumb{width:3.5rem}
+.pathway-door h3,.pathway-stages h3{margin-top:0;font-size:1.22rem;line-height:1.24}
+.pathway-door p,.pathway-stages p{margin-bottom:0;color:var(--muted-light)}
+.pathway-callout{margin-block:1.5rem}
+.pathway-evidence{margin-top:0}
+:is(#work-profile,#employers,#business-records,#organise,#event-crew,#work-fields){scroll-margin-top:7rem}
+@media(min-width:42rem){
+  .pathway-doors{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pathway-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pathway-door{grid-template-columns:minmax(0,1fr)}
+}
+html[data-reading-mode=easy] :is(.pathway-doors,.pathway-stages){grid-template-columns:minmax(0,1fr)}
+html[data-reading-mode=easy] :is(.pathway-door,.pathway-stages .service-card){background:#fff;border-color:#8892af}
+html[data-reading-mode=easy] :is(.pathway-door,.pathway-stages) p{color:#202339}

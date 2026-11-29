@@ -327,6 +327,21 @@
     updateAuthMethods(); updateSecurityAuth(); updatePortalView(); selectPanel(state.identity.webmaster ? 'webmaster' : 'profile');
     showRecovery(result.recoveryCodes, state.identity.username);
     await loadPortalData();
+    const query = new URLSearchParams(location.search);
+    const topic = query.get('pathway');
+    if (query.get('view') === 'learning' || pathwayName(topic)) {
+      if (state.identity.webmaster) {
+        await loadParticipantData();
+        state.participantView = true;
+        updatePortalView();
+      }
+      selectPanel('learning');
+      await loadLearning();
+      if (pathwayName(topic)) {
+        editExperience(topic);
+        $('portal-experience-title').focus();
+      }
+    }
   }
   async function refreshAuthIdentity(result) {
     const previous = state.identity, next = result?.identity;
@@ -370,15 +385,22 @@
     sighted: 'Document sighted',
     practical: 'Observed in a practical task'
   };
-  const learning = { profile: null, profileDirty: false, review: null };
+  const learning = { profile: null, profileDirty: false, review: null, experience: new Map(), experienceTopic: '', experienceDirty: false };
+
+  function pathwayName(id) {
+    if (!id) return '';
+    return [...$('portal-experience-pathway').options].find(option => option.value === id)?.textContent || '';
+  }
 
   function clearLearning() {
     clearCourses();
     learning.profile = null;
     learning.profileDirty = false;
     learning.review = null;
+    learning.experience.clear();
+    editExperience('');
     for (const id of ['portal-learning-profile', 'portal-learning-evidence-form', 'portal-learning-review-form']) $(id).reset();
-    for (const id of ['portal-learning-completions', 'portal-learning-evidence', 'portal-learning-reviews']) $(id).replaceChildren();
+    for (const id of ['portal-learning-completions', 'portal-learning-evidence', 'portal-learning-reviews', 'portal-experience-list']) $(id).replaceChildren();
     for (const id of ['portal-learning-desk', 'portal-learning-request-panel']) $(id).open = false;
     $('portal-learning-review-form').hidden = true;
     $('portal-learning-content').hidden = true;
@@ -393,8 +415,68 @@
     for (const control of form.querySelectorAll('[name="pathways"]')) control.checked = profile.pathways.includes(control.value);
   }
 
-  async function reloadLearningProfile() {
-    renderLearningProfile((await api('/api/learning/profile')).profile);
+  async function reloadLearningProfile(includeExperience = false) {
+    const result = await api('/api/learning/profile');
+    renderLearningProfile(result.profile);
+    if (includeExperience) receiveExperience(result.experience || []);
+  }
+
+  function editExperience(id) {
+    const form = $('portal-experience-form');
+    const entry = learning.experience.get(id);
+    field(form, 'pathway').value = id;
+    field(form, 'experience').value = entry?.experience || '';
+    field(form, 'nextStep').value = entry?.nextStep || '';
+    learning.experienceTopic = id;
+    learning.experienceDirty = false;
+  }
+
+  function confirmExperienceEdit() {
+    return !learning.experienceDirty || window.confirm('Leave your unsaved experience edits?');
+  }
+
+  function receiveExperience(entries) {
+    learning.experience = new Map(entries.map(entry => [entry.pathwayId, entry]));
+    renderExperience();
+  }
+
+  function renderExperience() {
+    const list = $('portal-experience-list');
+    list.replaceChildren();
+    if (!learning.experience.size) empty(list, 'Your saved pathways will appear here.');
+    for (const entry of learning.experience.values()) {
+      const title = pathwayName(entry.pathwayId);
+      if (!title) continue;
+      const card = record(title);
+      if (entry.experience) card.append(node('p', entry.experience, 'portal-experience-note'));
+      if (entry.nextStep) card.append(node('p', `Next step: ${entry.nextStep}`, 'portal-experience-note'));
+      const link = node('a', 'View the pathway');
+      link.href = `pathway-${entry.pathwayId}.html`;
+      const actions = node('div', undefined, 'portal-actions');
+      actions.append(link, button('Edit notes', () => {
+        if (!confirmExperienceEdit()) return;
+        editExperience(entry.pathwayId);
+        field($('portal-experience-form'), 'experience').focus();
+      }));
+      if (entry.experience) {
+        actions.append(button('Download experience note', () => download(
+          `${state.identity.displayName}\n${title}\nSelf-described experience\n\n${entry.experience}\n`,
+          `ready-setco-${entry.pathwayId}-experience.txt`, 'text/plain;charset=utf-8')));
+      }
+      const removal = node('details');
+      removal.append(node('summary', 'Remove this pathway'), button('Confirm removal', () => {
+        if (learning.experienceTopic === entry.pathwayId && !confirmExperienceEdit()) return;
+        run(async () => {
+          await api(`/api/learning/experience/${encodeURIComponent(entry.pathwayId)}`,
+            { method: 'DELETE', data: { expectedVersion: entry.version } });
+          learning.experience.delete(entry.pathwayId);
+          if (learning.experienceTopic === entry.pathwayId) editExperience('');
+          renderExperience();
+        }, 'Pathway removed from your profile.');
+      }));
+      card.append(actions, removal);
+      list.append(card);
+    }
   }
 
   function renderLearningPage(id, page, more, entries, format, next, noEntries, appendEntry) {
@@ -465,7 +547,7 @@
   }
 
   async function loadLearning() {
-    await Promise.all([learning.profile ? null : reloadLearningProfile(), loadLearningCompletions(), loadLearningEvidence(), loadCourses()]);
+    await Promise.all([learning.profile ? null : reloadLearningProfile(true), loadLearningCompletions(), loadLearningEvidence(), loadCourses()]);
     $('portal-learning-content').hidden = false;
   }
 
@@ -1836,6 +1918,29 @@
     renderLearningProfile(result.profile);
   }, 'Your work and learning profile is saved.'));
   $('portal-learning-profile').addEventListener('input', () => { learning.profileDirty = true; });
+  $('portal-experience-form').addEventListener('input', event => {
+    if (event.target.name !== 'pathway') learning.experienceDirty = true;
+  });
+  $('portal-experience-pathway').addEventListener('change', event => {
+    if (confirmExperienceEdit()) editExperience(event.target.value);
+    else event.target.value = learning.experienceTopic;
+  });
+  $('portal-experience-reload').addEventListener('click', () => {
+    if (!confirmExperienceEdit()) return;
+    run(async () => {
+      receiveExperience((await api('/api/learning/experience')).experience);
+      editExperience(learning.experienceTopic);
+    }, 'Saved pathways reloaded.');
+  });
+  listenForm('portal-experience-form', form => run(async () => {
+    const pathway = value(form, 'pathway');
+    if (!pathwayName(pathway)) throw new Error('Choose a pathway from the list.');
+    const { entry } = await api(`/api/learning/experience/${encodeURIComponent(pathway)}`, { method: 'PUT',
+      data: { experience: value(form, 'experience'), nextStep: value(form, 'nextStep'), expectedVersion: learning.experience.get(pathway)?.version ?? null } });
+    learning.experience.set(pathway, entry);
+    editExperience(pathway);
+    renderExperience();
+  }, 'Pathway saved to your private profile.'));
   $('portal-learning-reload').addEventListener('click', () => {
     if (learning.profileDirty && !window.confirm('Replace your unsaved edits with the saved profile?')) return;
     run(reloadLearningProfile, 'Saved profile reloaded.');

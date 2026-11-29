@@ -82,7 +82,7 @@ The earlier [Trust Ladder](https://ready-setco.auraofintelligence.workers.dev/tr
 
 ## Employment, learning and local capability
 
-Explore 33 training and work pathways and eight event ideas through the topic cards. Each page includes first steps, relevant checks, related pathways and a topic-specific enquiry. Edit the shared content in scripts/pathways.mjs and run node scripts/build-pathways.mjs to refresh the site.
+Training & work covers finding a role, preparing a team and the bookkeeping and reporting that keeps the work going. Events connects planning, paid roles, supervised learning, volunteers and financial closeout. Both pages offer practical CSV checklists. Each of the 41 illustrated pathways also opens a private experience record in the member portal. Members can save their experience and a next step, download their own experience note and request checks through the separate evidence workflow. Edit the shared content in scripts/pathways.mjs and run node scripts/build-pathways.mjs to regenerate the topic pages and portal selector.
 
 The proposed starting areas include AI and digital literacy, conference/event operations, guest services, photography, interviewing, editing, local information checking, project administration, grant evidence, equipment stewardship and mentoring.
 

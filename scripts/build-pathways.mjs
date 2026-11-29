@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
-import { eventPathways, pathwayFile, pathwayGroups, pathwayParent, pathways, workPathways } from './pathways.mjs';
+import { eventPathways, evidenceIdeas, pathwayFile, pathwayGroups, pathwayParent, pathways, workPathways } from './pathways.mjs';
 
 const root = new URL('../', import.meta.url);
 const byId = new Map(pathways.map(pathway => [pathway.id, pathway]));
@@ -25,6 +25,7 @@ function detailPage(pathway) {
   const references = pathway.sources?.map(([label, source]) => `<li><a href="${esc(source)}">${esc(label)}</a></li>`).join('') || '';
   const extra = pathway.id === 'hospitality' || pathway.id === 'guest-services'
     ? '<p><a href="jobs.html#backpacker-work">Looking for working holiday work?</a></p>' : '';
+  const otherRole = event ? ['events.html#organise', 'Planning or supplying an event?'] : ['jobs.html#employers', 'Hiring or training people in this area?'];
   return `<!doctype html>
 <html lang="en-AU">
 <head>
@@ -63,6 +64,12 @@ function detailPage(pathway) {
         <p>${esc(pathway.note)}</p>${references ? `\n        <ul class="pathway-source-links">${references}</ul>` : ''}
       </aside>
     </section>
+    <section class="section feature-panel pathway-evidence" aria-labelledby="experience-title">
+      <h2 id="experience-title">Make this experience count</h2>
+      <p>${esc(evidenceIdeas[pathway.id])}</p>
+      <p>Save this pathway in your private profile. Add something you did, what changed because of it and what you'd like to learn next. You can download your own experience note to share. Use the portal to see completed courses and request checks of relevant skills or credentials.</p>
+      <a class="reading-link" href="portal.html?pathway=${pathway.id}">Open this pathway in my profile</a>
+    </section>
     <section class="section pathway-next" aria-labelledby="next-title">
       <div class="feature-panel">
         <h2 id="next-title">Talk with us about the next step</h2>
@@ -70,6 +77,7 @@ function detailPage(pathway) {
           ? 'Tell us if you’d like to attend, host, offer a service or help on the day. Include a place or date if you have one in mind.'
           : 'Tell us what you’d like to do or learn, where you’re available and what would help you get started. If you’re offering work or supervision, describe the job or task.'}</p>
         <a class="button primary" href="${esc(enquiry)}">${esc(pathway.ask)}</a>${extra}
+        <p><a href="${otherRole[0]}">${otherRole[1]}</a></p>
       </div>
       <div class="pathway-related">
         <h2>You might also like</h2>
@@ -114,13 +122,21 @@ async function updateIndex(file, entries, heading, introduction) {
 if (byId.size !== pathways.length) throw Error('Duplicate pathway ID');
 for (const pathway of pathways) {
   if (!/^[a-z0-9-]+$/.test(pathway.id) || !pathwayParent(pathway) ||
-      !pathway.related.every(id => id !== pathway.id && byId.has(id))) throw Error('Invalid pathway ' + pathway.id);
+      !evidenceIdeas[pathway.id] || !pathway.related.every(id => id !== pathway.id && byId.has(id))) throw Error('Invalid pathway ' + pathway.id);
   await writeFile(url(pathwayFile(pathway.id)), detailPage(pathway));
 }
-await updateIndex('jobs.html',workPathways,'Find a line of work or learning that suits you',
-  'Choose an area to see what you could try, who you need to speak with and how to get started. We can talk through paid, supervised learning and volunteer options as they come up.');
-await updateIndex('events.html',eventPathways,'Find an event you could join, host or help with',
-  'Choose an idea to see what’s involved and what we’d need to agree together before it goes ahead.');
+await updateIndex('jobs.html',workPathways,'Explore work and training by field',
+  'Choose a field for examples of practical tasks, entry requirements and ways to practise. Open a pathway to save it to your profile or talk with us about a next step.');
+await updateIndex('events.html',eventPathways,'Choose an event to help shape',
+  'Each idea shows what you could attend, teach, supply or help run, what needs to be arranged and what experience you could take away.');
+
+const portal = await readFile(url('portal.html'), 'utf8');
+const selector = /(<select id="portal-experience-pathway"[^>]*>)[\s\S]*?(<\/select>)/;
+if (!selector.test(portal)) throw Error('The portal is missing its pathway selector');
+const choices = pathwayGroups.map(([id, title]) => `<optgroup label="${esc(title)}">${pathways.filter(item => item.group === id)
+  .map(item => `<option value="${item.id}">${esc(item.title)}</option>`).join('')}</optgroup>`).join('');
+await writeFile(url('portal.html'), portal.replace(selector, (_match, start, end) =>
+  `${start}<option value="">Choose a pathway</option>${choices}${end}`));
 
 const sitemap = await readFile(url('sitemap.xml'),'utf8');
 const current = sitemap.replace(/^ *<url><loc>[^\n]*\/pathway-[a-z0-9-]+\.html<\/loc><\/url>\r?\n/gm,'');
