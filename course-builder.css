@@ -58,6 +58,8 @@
   margin: 0; font-family: var(--heading); font-size: 1.15rem; line-height: 1.4;
 }
 .course-shelves { display: grid; gap: 1.4rem; margin-block: 1rem; }
+.course-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: .85rem; }
+.course-card-grid > * { min-width: 0; overflow-wrap: anywhere; }
 .course-shelf-heading {
   margin: 0 0 .65rem; padding: .55rem .8rem;
   border-inline-start: 3px solid #5b2d86; border-radius: .4rem;
@@ -144,5 +146,6 @@
   .course-mode-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .portal-page[data-portal-reading="easy"] .course-workspace { grid-template-columns: minmax(0,1fr); }
+.portal-page[data-portal-reading="easy"] .course-card-grid { grid-template-columns: minmax(0,1fr); }
 .portal-page[data-portal-reading="easy"] .course-outline { position: static; }
 .portal-page[data-portal-reading="easy"] .course-tool { overflow-wrap: anywhere; }

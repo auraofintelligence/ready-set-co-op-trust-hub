@@ -41,7 +41,7 @@
     header?.addEventListener('focusout', event => {
       if (!pointerNavigation && event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
     });
-    window.matchMedia('(min-width: 64rem)').addEventListener('change', () => setMenu(false));
+    window.matchMedia('(min-width: 72rem)').addEventListener('change', () => setMenu(false));
   }
   const top = document.querySelector('[data-to-top]');
   if (top) {
