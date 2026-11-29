@@ -163,6 +163,21 @@ export const workflows = [
     ['Record your enquiry or open your private portal', 'site'],
     ['Choose the work, volunteering or learning you want to explore', 'participant'],
   ] },
+  { id: 'create-account', title: 'Create your account', branch: 'start', href: 'portal.html', keywords: 'sign up register create account username password passkey recovery codes privacy', steps: [
+    ['Choose a username and password, and read the privacy information', 'visitor'],
+    ['Create the account and open your private portal', 'site'],
+    ['Keep the eight recovery codes somewhere private if you want a backup', 'participant'],
+    ['Add a passkey on this device if you’d like one (optional)', 'participant'],
+    ['Fill in your details and contact choices', 'participant'],
+  ] },
+  { id: 'sign-in-recover', title: 'Sign in or get back in', branch: 'start', href: 'portal.html', keywords: 'log in sign in forgot password lost recovery code recovery link passkey locked out sessions', steps: [
+    ['Sign in with your username and password, or a passkey you added', 'participant'],
+    ['Forgot your password? Use one recovery code with your username', 'participant'],
+    ['No codes left? Ask for help and confirm who you are privately', 'participant'],
+    ['Prepare a one-hour recovery link and share it privately', 'webmaster'],
+    ['Choose a new password. Old sign-ins, links and codes stop working', 'participant'],
+    ['Open a new session and issue eight new recovery codes', 'site'],
+  ] },
   { id: 'join-a-group', title: 'Join a local group', branch: 'groups', href: 'portal.html?view=applications', keywords: 'membership application club consent admission notices', steps: [
     ['Apply to an open group', 'participant'],
     ['Review your application or ask for more detail', 'committee'],
@@ -181,6 +196,12 @@ export const workflows = [
     ['Confirm the credential with the issuer when appropriate', 'issuer'],
     ['Record the result, what was checked and any expiry', 'reviewer'],
     ['Show your result and any follow-up in your profile', 'site'],
+  ] },
+  { id: 'my-records', title: 'See or download your own records', branch: 'start', href: 'portal.html?view=profile', keywords: 'my data privacy export download update contact details consent', steps: [
+    ['Open My details in your portal', 'participant'],
+    ['Update your contact choices. Earlier submitted applications keep what was sent', 'participant'],
+    ['Download a copy of your own records', 'participant'],
+    ['Leave out passwords, keys and other people’s records from the download', 'site'],
   ] },
   { id: 'role-onboarding', title: 'Find or offer a role', branch: 'work', href: 'portal.html?view=learning#portal-work-start', keywords: 'apply job volunteer shifts employer host roster referral working holiday pre-vetting', steps: [
     ['Tell the organiser about the role, the terms and what to check', 'host'],
@@ -219,6 +240,13 @@ export const workflows = [
     ['Send the suggestion for review', 'visitor'],
     ['Check the details and decide what can be shared', 'organiser'],
     ['Update the public map after approval', 'site'],
+  ] },
+  { id: 'formation-records', title: 'Keep formation and governance records', branch: 'groups', href: 'manage.html', keywords: 'organiser workspace governance decisions evidence minutes formation records export history', steps: [
+    ['Open the organiser workspace for a group you can manage', 'organiser'],
+    ['Add a decision, evidence or follow-up with who is responsible', 'organiser'],
+    ['Save against the version on screen, so two people can’t overwrite each other', 'site'],
+    ['Archive old records instead of deleting them. History is kept', 'site'],
+    ['Export the workspace for safekeeping or a handover', 'organiser'],
   ] },
   { id: 'form-coop', title: 'Form the cooperative', branch: 'groups', href: 'formation.html', keywords: 'found cooperative board registrar rules shares register membership', proposed: true, steps: [
     ['Help work out the activities, membership and rules', 'visitor'],

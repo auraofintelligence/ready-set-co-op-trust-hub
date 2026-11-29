@@ -47,7 +47,7 @@ function flowRow(item) {
   }).join('');
   return '<section class="process-row" id="' + item.id + '"><div class="process-row-heading"><h2>' + escape(item.title) + '</h2>' +
     (item.proposed ? '<span class="stage-proposed">Proposed</span>' : '') + link(item.href, 'Open related page') +
-    '</div><ol class="process-track" style="--step-count:' + item.steps.length + '">' + steps + '</ol></section>';
+    '<span class="process-count">' + item.steps.length + ' steps · swipe across</span></div><ol class="process-track" tabindex="0" aria-label="' + escape(item.title) + ' steps" style="--step-count:' + item.steps.length + '">' + steps + '</ol></section>';
 }
 
 function accessMap() {
