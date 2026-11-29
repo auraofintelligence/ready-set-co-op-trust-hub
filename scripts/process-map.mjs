@@ -95,14 +95,14 @@ export const actorTypes = {
   self: 'You',
   person: 'Named person',
   team: 'Authorised team',
-  site: 'Ready SET Co-op site',
+  site: 'Ready SETCO site',
   outside: 'Outside the site',
 };
 
 export const actors = {
   visitor: ['You, browsing', 'self'],
   participant: ['You, signed in', 'self'],
-  reviewer: ['Ready SET Co-op reviewer', 'person'],
+  reviewer: ['Ready SETCO reviewer', 'person'],
   webmaster: ['Webmaster', 'person'],
   assessor: ['Committee member assessing the course', 'person'],
   committee: ['Group committee', 'team'],
@@ -110,7 +110,7 @@ export const actors = {
   host: ['Named employer or volunteer host', 'outside'],
   issuer: ['Issuer or official register', 'outside'],
   rto: ['Registered training provider', 'outside'],
-  site: ['Ready SET Co-op site', 'site'],
+  site: ['Ready SETCO site', 'site'],
 };
 
 export const portalTabs = {
@@ -147,6 +147,7 @@ export const accessTools = [
   ['Account access, local group listings and invitations', ['webmaster']],
   ['Draft work or volunteer roles in an assigned group', ['committee', 'webmaster']],
   ['Private evidence decisions, open roles and referral approval', ['webmaster']],
+  ['Expressions of interest and public map review', ['webmaster']],
 ];
 
 export const standingRules = [
@@ -238,15 +239,22 @@ export const workflows = [
   { id: 'map-correction', title: 'Add or correct a public place', branch: 'start', href: 'map.html', keywords: 'pin map submit public places facilities', steps: [
     ['Choose the location and suggest the change', 'visitor'],
     ['Send the suggestion for review', 'visitor'],
-    ['Check the details and decide what can be shared', 'organiser'],
+    ['Check the details and decide what can be shared', 'webmaster'],
     ['Update the public map after approval', 'site'],
   ] },
-  { id: 'formation-records', title: 'Keep formation and governance records', branch: 'groups', href: 'manage.html', keywords: 'organiser workspace governance decisions evidence minutes formation records export history', steps: [
-    ['Open the organiser workspace for a group you can manage', 'organiser'],
-    ['Add a decision, evidence or follow-up with who is responsible', 'organiser'],
+  { id: 'formation-records', title: 'Keep formation and governance records', branch: 'groups', href: 'manage.html#governance', keywords: 'organiser workspace governance decisions evidence minutes formation records export history', steps: [
+    ['Open the workspace linked to your group. Webmasters can open every workspace', 'committee'],
+    ['Add a decision, evidence or follow-up with who is responsible', 'committee'],
     ['Save against the version on screen, so two people can’t overwrite each other', 'site'],
     ['Archive old records instead of deleting them. History is kept', 'site'],
-    ['Export the workspace for safekeeping or a handover', 'organiser'],
+    ['Export the workspace for safekeeping or a handover', 'committee'],
+  ] },
+  { id: 'follow-up-interest', title: 'Follow up an expression of interest', branch: 'groups', href: 'manage.html#register-title', keywords: 'enquiry expression of interest follow up contact pilot partner founding register export', steps: [
+    ['Send an enquiry about work, training or taking part', 'visitor'],
+    ['Save it with a reference, the consent given and the original operator', 'site'],
+    ['Review it: contacted, pilot partner, interested in founding or withdrawn', 'webmaster'],
+    ['Keep private follow-up notes and contact the person about a next step', 'webmaster'],
+    ['Download the private register for safekeeping or a handover', 'webmaster'],
   ] },
   { id: 'form-coop', title: 'Form the cooperative', branch: 'groups', href: 'formation.html', keywords: 'found cooperative board registrar rules shares register membership', proposed: true, steps: [
     ['Help work out the activities, membership and rules', 'visitor'],
@@ -277,7 +285,7 @@ export const branches = [
 
 export const recordModels = [
   ['Sole trader or small business', '', 'Keep prescribed employee records for 7 years. Give each employee a payslip within one working day of payment. Tax and payroll records generally have a separate 5-year minimum.', 'Fair Work Ombudsman record-keeping guide', 'https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/record-keeping-pay-slips'],
-  ['Queensland cooperative', 'Future Ready SET Co-op stage', 'Keep the applicable members and directors registers and meeting minutes. Keep financial records for 7 years after the transactions are completed. Keep employer records for anyone the cooperative itself employs.', 'Queensland Co-operatives National Law, section 265', 'https://www.legislation.qld.gov.au/view/whole/html/current/act-2020-cnl#sec.265'],
+  ['Queensland cooperative', 'Future Ready SETCO stage', 'Keep the applicable members and directors registers and meeting minutes. Keep financial records for 7 years after the transactions are completed. Keep employer records for anyone the cooperative itself employs.', 'Queensland Co-operatives National Law, section 265', 'https://www.legislation.qld.gov.au/view/whole/html/current/act-2020-cnl#sec.265'],
   ['Private employment agent', 'Where the legal test applies', 'Keep the worker, employer and placement registers for at least 6 years after the end of the year the last entry relates to. Keep relevant correspondence for at least 6 years after receipt or creation, as applicable.', 'Queensland Private Employment Agents Code of Conduct', 'https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-09-01/sl-2026-0092'],
   ['Labour hire provider', 'Future service', 'Keep prescribed licensing and reporting records for at least 7 years after ceasing to hold the licence. A report is due within 28 days after each six-month reporting period.', 'Queensland labour hire records regulation', 'https://www.legislation.qld.gov.au/view/pdf/inforce/current/sl-2018-0035'],
   ['Registered training organisation', 'Future service', 'Keep records of issued qualifications and statements of attainment for 30 years. Keep submitted assessment records for 2 years after the student completes the training product. A funder or training product can set extra rules.', 'Australian Skills Quality Authority certification and records guide', 'https://www.asqa.gov.au/for-providers/standards-for-RTOs/practice-guides/compliance-standards-for-rtos/integrity-of-nationally-recognised-training-practice-guide'],

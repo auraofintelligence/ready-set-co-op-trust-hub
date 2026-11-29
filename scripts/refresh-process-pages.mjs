@@ -23,7 +23,7 @@ function mindMap() {
     '</h2><p>' + escape(description) + '</p>' + list(workflows.filter(item => item.branch === id).map(item =>
       link('workflows.html#' + item.id, item.title) + (item.proposed ? ' <span class="stage-proposed">Proposed</span>' : '')
     )) + '</section>').join('');
-  return '<section class="mind-map" aria-label="Four ways to use Ready SET Co-op"><div class="map-root">Ready SET Co-op</div>' +
+  return '<section class="mind-map" aria-label="Four ways to use Ready SETCO"><div class="map-root">Ready SETCO</div>' +
     '<div class="map-branches">' + nodes + '</div></section><div class="process-branch-grid">' + details + '</div>';
 }
 
@@ -84,7 +84,7 @@ function recordsPage() {
     recordModels.map(([title, stage, summary, source, url]) => '<article class="process-record"><h3>' + escape(title) + '</h3>' +
       (stage ? '<span class="stage-proposed">' + escape(stage) + '</span>' : '') + '<p>' + escape(summary) + '</p>' +
       link(url, source) + '</article>').join('') + '</section>' +
-    '<section class="process-footnotes"><h2>Work readiness and records</h2><p>Confirm which checks a particular role calls for. An employer keeps their own statutory records and confirms the conditions before anyone starts. Ready SET Co-op holds the private review and referral information needed for its part of the process.</p>' +
+    '<section class="process-footnotes"><h2>Work readiness and records</h2><p>Confirm which checks a particular role calls for. An employer keeps their own statutory records and confirms the conditions before anyone starts. Ready SETCO holds the private review and referral information needed for its part of the process.</p>' +
     '<p>' + link('workflows.html#role-onboarding', 'See how a role and referral work') + '</p></section>';
 }
 
@@ -108,7 +108,7 @@ function html(file, title, description, body) {
 
 export async function refreshProcessPages() {
   const definitions = [
-    [routes.guide, 'How Ready SET Co-op works', 'Choose what you want to do. Follow who acts and where to go next, from trying a lesson to offering a role or helping run a group.', mindMap() + searchDirectory()],
+    [routes.guide, 'How Ready SETCO works', 'Choose what you want to do. Follow who acts and where to go next, from trying a lesson to offering a role or helping run a group.', mindMap() + searchDirectory()],
     [routes.flow, 'How things get done', 'Follow each process from the first step to the handover. The colour and name in each step show who acts.', legend + workflows.map(flowRow).join('') + footnotes],
     [routes.access, 'Site map and who does what', 'See where you can go as a visitor, what opens when you sign in, and who can act for a group or organisation.', accessMap()],
     [routes.records, 'Work and volunteer records', 'See what to check before someone starts and which records to keep for paid work, volunteering or formal training in Queensland.', recordsPage()],
