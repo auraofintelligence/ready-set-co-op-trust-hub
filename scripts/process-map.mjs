@@ -25,9 +25,9 @@ export const directoryGroups = [
     ['portal.html', 'Member portal', 'Sign in or create an account. Open your group information, courses and tools available to your role.'],
     ['manage.html', 'Organiser workspace', 'Authorised organisers can manage formation records, enquiries and map reviews.'],
   ] },
-  { id: 'about-site', title: 'About Ready SETCO', pages: [
+  { id: 'about-site', title: 'About Ready SET Co-op', pages: [
     ['index.html', 'Home', 'See what Ready SETCO is building and find the main ways to get involved.'],
-    ['about.html', 'About Ready SETCO', 'Learn who is organising the co-op, why it is forming and what it could do.'],
+    ['about.html', 'About Ready SET Co-op', 'Learn who is organising the co-op, why it is forming and what it could do.'],
     ['ecosystem-links.html', 'Sources & connected work', 'Explore related projects and the research behind the proposal.'],
     ['how-it-works.html', 'How it works', 'Choose an activity and follow the people, steps and handovers on the process map.'],
     ['workflows.html', 'Workflows', 'See each process in order with a colour and name for who acts.'],

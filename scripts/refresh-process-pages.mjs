@@ -23,7 +23,7 @@ function mindMap() {
     '</h2><p>' + escape(description) + '</p>' + list(workflows.filter(item => item.branch === id).map(item =>
       link('workflows.html#' + item.id, item.title) + (item.proposed ? ' <span class="stage-proposed">Proposed</span>' : '')
     )) + '</section>').join('');
-  return '<section class="mind-map" aria-label="Four ways to use Ready SETCO"><div class="map-root">Ready SETCO</div>' +
+  return '<section class="mind-map" aria-label="Four ways to use Ready SET Co-op"><div class="map-root">Ready SET Co-op</div>' +
     '<div class="map-branches">' + nodes + '</div></section><div class="process-branch-grid">' + details + '</div>';
 }
 
@@ -108,7 +108,7 @@ function html(file, title, description, body) {
 
 export async function refreshProcessPages() {
   const definitions = [
-    [routes.guide, 'How Ready SETCO works', 'Choose what you want to do. Follow who acts and where to go next, from trying a lesson to offering a role or helping run a group.', mindMap() + searchDirectory()],
+    [routes.guide, 'How Ready SET Co-op works', 'Choose what you want to do. Follow who acts and where to go next, from trying a lesson to offering a role or helping run a group.', mindMap() + searchDirectory()],
     [routes.flow, 'How things get done', 'Follow each process from the first step to the handover. The colour and name in each step show who acts.', legend + workflows.map(flowRow).join('') + footnotes],
     [routes.access, 'Site map and who does what', 'See where you can go as a visitor, what opens when you sign in, and who can act for a group or organisation.', accessMap()],
     [routes.records, 'Work and volunteer records', 'See what to check before someone starts and which records to keep for paid work, volunteering or formal training in Queensland.', recordsPage()],

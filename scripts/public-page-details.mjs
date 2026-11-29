@@ -17,7 +17,7 @@ export function pageJourney(file) {
   const previous = publicPageSequence[index - 1];
   const next = publicPageSequence[index + 1];
   const link = (entry, direction, label) => `<a class="page-journey-${direction}" href="${entry[0]}" rel="${direction === 'previous' ? 'prev' : 'next'}"><span>${label}</span><strong>${escape(entry[1])}</strong></a>`;
-  return `<nav class="page-journey" aria-label="Browse the website"><div class="page-journey-heading"><p>Page ${index + 1} of ${publicPageSequence.length} <span>· ${['trust-ladder.html', 'ballow-road.html', 'horizon.html'].includes(file) ? 'Earlier research' : 'Main site'}</span></p></div><div class="page-journey-links">${previous ? link(previous, 'previous', 'Previous') : '<span class="page-journey-start"><span>You are at the beginning</span><strong>Welcome to Ready SETCO</strong></span>'}${next ? link(next, 'next', 'Next') : link(publicPageSequence[0], 'next', 'Back to the beginning')}</div></nav>`;
+  return `<nav class="page-journey" aria-label="Browse the website"><div class="page-journey-heading"><p>Page ${index + 1} of ${publicPageSequence.length} <span>· ${['trust-ladder.html', 'ballow-road.html', 'horizon.html'].includes(file) ? 'Earlier research' : 'Main site'}</span></p></div><div class="page-journey-links">${previous ? link(previous, 'previous', 'Previous') : '<span class="page-journey-start"><span>You are at the beginning</span><strong>Welcome to Ready SET Co-op</strong></span>'}${next ? link(next, 'next', 'Next') : link(publicPageSequence[0], 'next', 'Back to the beginning')}</div></nav>`;
 }
 
 export function readingPreferences() {
