@@ -39,6 +39,8 @@ The [Members & decisions](https://ready-setco.auraofintelligence.workers.dev/mem
 
 Both sites are maintained from this repository. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The GitHub Pages edition is not a second operational database.
 
+All 22 pages share one header. The [site directory](https://ready-setco.auraofintelligence.workers.dev/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
+
 The existing GitHub connection now builds and deploys `main` to the same Cloudflare Worker. See [automatic deployment below](#automatic-cloudflare-deployment) for the current commands and verified release, and [the operating guide](docs/AUTOMATIC-DEPLOYMENT.md) for connection settings and troubleshooting.
 
 The repository's original substantive build date remains 21 May 2026. The current operational rebuild began on 19 November, with map and contribution improvements on 20 November and the live formation and governance extension on 27 November.

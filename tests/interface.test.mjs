@@ -16,6 +16,34 @@ const waitFor = async (check, description, diagnostic = () => '') => {
   assert.fail(`Timed out: ${description}${diagnostic() ? ` (${diagnostic()})` : ''}`);
 };
 
+test('the shared menu opens one group at a time and Escape restores focus', async t => {
+  const dom = new JSDOM(await readFile(path.join(root, 'index.html'), 'utf8'), { runScripts: 'outside-only' });
+  t.after(() => dom.window.close());
+  const { document, KeyboardEvent } = dom.window;
+  dom.window.matchMedia = () => ({ addEventListener() {} });
+  dom.window.eval(await readFile(path.join(root, 'script.js'), 'utf8'));
+
+  const menu = document.querySelector('.nav-toggle');
+  const [resources, cooperative] = document.querySelectorAll('.nav-group');
+  menu.click();
+  assert.equal(menu.getAttribute('aria-expanded'), 'true');
+  resources.querySelector('summary').click();
+  assert.equal(resources.open, true);
+  cooperative.querySelector('summary').click();
+  await waitFor(() => !resources.open, 'another group closes');
+  const escape = () => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  cooperative.querySelector('a').focus();
+  escape();
+  assert.equal(cooperative.open, false);
+  assert.equal(document.activeElement, cooperative.querySelector('summary'));
+  escape();
+  assert.equal(menu.getAttribute('aria-expanded'), 'false');
+  assert.equal(document.activeElement, menu);
+  menu.click();
+  document.querySelector('h1').click();
+  assert.equal(menu.getAttribute('aria-expanded'), 'false');
+});
+
 test('participant and organiser interfaces persist, retry, review and export through the real local API', { timeout: 30000 }, async () => {
   await mkdir(path.join(root, '.local'), { recursive: true });
   const dataDirectory = await mkdtemp(path.join(root, '.local', 'interface-test-'));

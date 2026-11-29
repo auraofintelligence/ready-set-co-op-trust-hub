@@ -14,14 +14,13 @@
       toggle.setAttribute('aria-expanded', String(open));
       document.body.classList.toggle('nav-open', open);
       if (!open) closeGroups();
-      else {
-        const currentGroup = links.querySelector('.nav-group-current');
-        if (currentGroup) currentGroup.open = true;
-      }
       if (restoreFocus) toggle.focus();
     }
     for (const group of groups) {
-      group.addEventListener('toggle', () => { if (group.open) closeGroups(group); });
+      group.querySelector('summary').addEventListener('click', () => { if (!group.open) closeGroups(group); });
+      group.addEventListener('focusout', event => {
+        if (!pointerNavigation && event.relatedTarget && !group.contains(event.relatedTarget)) group.open = false;
+      });
     }
     toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
     links.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
@@ -42,7 +41,7 @@
     header?.addEventListener('focusout', event => {
       if (!pointerNavigation && event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
     });
-    window.matchMedia('(min-width: 76rem)').addEventListener('change', () => setMenu(false));
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', () => setMenu(false));
   }
   const top = document.querySelector('[data-to-top]');
   if (top) {

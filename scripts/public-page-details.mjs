@@ -1,25 +1,27 @@
+import { pageLabel } from './site-navigation.mjs';
+
 export const publicPageSequence = [
-  ['index.html', 'Home'],
-  ['events.html', 'Events & experiences'],
-  ['jobs.html', 'Training & work'],
-  ['media-assets.html', 'Notices, news & media'],
-  ['grant-roadmap.html', 'Grants & project readiness'],
-  ['boundaries.html', 'Compliance & support'],
-  ['map.html', 'Local map'],
-  ['members.html', 'Members & decisions'],
-  ['formation.html', 'Formation & governance'],
-  ['cooperative-law.html', 'Queensland law & rules'],
-  ['governance.html', 'Running the cooperative'],
-  ['formation-planner.html', 'Formation planning tools'],
-  ['cooperative-network.html', 'Cooperatives in other communities'],
-  ['join.html', 'Take part'],
-  ['about.html', 'About Ready SETCO'],
-  ['ecosystem-links.html', 'Sources & connected work'],
-  ['site-map.html', 'Site directory'],
-  ['trust-ladder.html', 'Earlier research: Sharing safely'],
-  ['ballow-road.html', 'Earlier research: A shared workspace'],
-  ['horizon.html', 'Earlier research: Longer-term ideas'],
-];
+  'index.html',
+  'events.html',
+  'jobs.html',
+  'media-assets.html',
+  'grant-roadmap.html',
+  'boundaries.html',
+  'map.html',
+  'members.html',
+  'formation.html',
+  'cooperative-law.html',
+  'governance.html',
+  'formation-planner.html',
+  'cooperative-network.html',
+  'join.html',
+  'about.html',
+  'ecosystem-links.html',
+  'site-map.html',
+  'trust-ladder.html',
+  'ballow-road.html',
+  'horizon.html',
+].map(file => [file, pageLabel(file)]);
 
 const brandUrl = 'https://auraofintelligence.github.io/strange-but-true/';
 const escape = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -37,7 +39,7 @@ export function pageJourney(file) {
   const previous = publicPageSequence[index - 1];
   const next = publicPageSequence[index + 1];
   const link = (entry, direction, label) => `<a class="page-journey-${direction}" href="${entry[0]}" rel="${direction === 'previous' ? 'prev' : 'next'}"><span>${label}</span><strong>${escape(entry[1])}</strong></a>`;
-  return `<nav class="page-journey" aria-label="Browse the website"><div class="page-journey-heading"><p>Page ${index + 1} of ${publicPageSequence.length} <span>· ${['trust-ladder.html', 'ballow-road.html', 'horizon.html'].includes(file) ? 'Earlier research' : 'Main site'}</span></p><a href="site-map.html">See all pages</a></div><div class="page-journey-links">${previous ? link(previous, 'previous', 'Previous') : '<span class="page-journey-start"><span>You are at the beginning</span><strong>Welcome to Ready SETCO</strong></span>'}${next ? link(next, 'next', 'Next') : link(publicPageSequence[0], 'next', 'Back to the beginning')}</div></nav>`;
+  return `<nav class="page-journey" aria-label="Browse the website"><div class="page-journey-heading"><p>Page ${index + 1} of ${publicPageSequence.length} <span>· ${['trust-ladder.html', 'ballow-road.html', 'horizon.html'].includes(file) ? 'Earlier research' : 'Main site'}</span></p></div><div class="page-journey-links">${previous ? link(previous, 'previous', 'Previous') : '<span class="page-journey-start"><span>You are at the beginning</span><strong>Welcome to Ready SETCO</strong></span>'}${next ? link(next, 'next', 'Next') : link(publicPageSequence[0], 'next', 'Back to the beginning')}</div></nav>`;
 }
 
 export function readingPreferences() {
@@ -55,10 +57,6 @@ export function applyPublicDetails(doc, file) {
   if (!footer) throw new Error(`${file}: missing public footer`);
   const introduction = footer.querySelector('.footer-brand p');
   if (introduction) introduction.innerHTML = 'Ready Sustainable Employment and Training Cooperative.<br>A proposed local cooperative for skills, paid work and shared resources. Help shape it from the beginning.';
-  const about = footer.querySelector('.footer-links a[href="about.html"]');
-  if (about) about.textContent = 'About Ready SETCO';
-  const support = footer.querySelector('.footer-links a[href="boundaries.html"]');
-  if (support) support.textContent = 'Permissions & support';
   const operator = footer.querySelector('.footer-bottom > span');
   if (operator) operator.innerHTML = `Initially operated by Luke Hayes, trading as ${strangeButTrueMarkup({ middle: 'But' })} · ABN 81 913 657 174.<br>Ready SETCO is still forming. Joining as a member or transferring services will require separate agreements.`;
   footer.querySelectorAll('.page-journey').forEach(item => item.remove());

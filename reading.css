@@ -37,7 +37,7 @@ html[data-reading-mode=easy] :is(p,li,label,legend,dt,dd,summary,small,figcaptio
 html[data-reading-mode=easy] :is(.two-column,.split,.content-grid,.home-hero,.local-pattern,.service-directory,.quick-routes,.route-grid,.link-grid,.asset-grid,.video-grid,.boundary-grid,.job-grid,.concept-grid,.metric-grid,.photo-grid,.operations-layout,.field-pair,.map-layout,.map-tools,.map-about,.map-growth,.place-form-pair,.place-facility-options,.page-journey-links,.footer-inner){display:grid;grid-template-columns:minmax(0,1fr);gap:1.3rem}
 html[data-reading-mode=easy] :is(.service-card,.feature-panel,.note,.operations-card,.noticeboard-preview,.map-placeholder,.place-form){padding:1rem}
 html[data-reading-mode=easy] .site-header{position:static;background:#101020;color:#fff;border-color:#71718a}
-html[data-reading-mode=easy] .nav{max-width:68ch;flex-wrap:wrap;padding:1rem;gap:.75rem}
+html[data-reading-mode=easy] .nav{max-width:68ch;flex-wrap:wrap;padding:.65rem .75rem;gap:.4rem;position:relative}
 html[data-reading-mode=easy] .brand-mark{color:#fff;flex:0 1 auto;min-width:0;flex-wrap:wrap}
 html[data-reading-mode=easy] .brand-logo{width:2rem;height:2rem;flex:none}
 html[data-reading-mode=easy] .brand-name{font-size:1.35rem;min-width:0;overflow-wrap:anywhere}
@@ -45,17 +45,16 @@ html[data-reading-mode=easy] .brand-name .set{color:#62f6a5}
 html[data-reading-mode=easy] .brand-subtitle{display:none}
 html[data-reading-mode=easy] .nav-toggle{background:transparent;color:#fff;border:2px solid #b9b9d1;font-size:1rem;min-height:2.75rem}
 html.js[data-reading-mode=easy] .nav-toggle{display:inline-flex}
-html[data-reading-mode=easy] .nav-links,html[data-reading-mode=easy] .nav-open .nav-links{flex:1 0 100%;grid-template-columns:minmax(0,1fr);padding:0;max-height:none;overflow:visible}
+html[data-reading-mode=easy] .nav-links{display:grid;flex:1 0 100%;grid-template-columns:minmax(0,1fr);padding:.55rem}
 html.js[data-reading-mode=easy] .nav-links{display:none}
-html.js[data-reading-mode=easy] .nav-open .nav-links{display:grid}
-html[data-reading-mode=easy] .nav-links a{color:#fff;white-space:normal;font-size:1rem;min-height:2.8rem;background:transparent;text-decoration:underline}
+html.js[data-reading-mode=easy] .nav-open .nav-links{display:grid;position:absolute;inset-block-start:100%;inset-inline-end:.75rem;width:min(18rem,calc(100% - 1.5rem));max-height:70dvh;overflow:auto;overscroll-behavior:contain;background:#101020;border:2px solid #9292af;border-radius:.55rem;box-shadow:0 14px 36px #08081555}
+html[data-reading-mode=easy] :is(.nav-map,.nav-links a){color:#fff;white-space:normal;font-size:1rem;min-height:2.8rem;text-decoration:underline}
 html[data-reading-mode=easy] .nav-group>summary{color:#fff;white-space:normal;font-size:1rem;min-height:2.8rem}
 html[data-reading-mode=easy] .nav-group-current>summary{color:#62f6a5;background:#24243d}
 html[data-reading-mode=easy] .nav-dropdown{position:static;min-width:0;width:auto;max-width:none;max-height:none;overflow:visible;margin:.25rem 0 .5rem .65rem;padding:.25rem .35rem .5rem .6rem;border:0;border-left:2px solid #62f6a5;background:transparent;box-shadow:none}
-html[data-reading-mode=easy] .nav-links .mobile-only{display:flex}
-html[data-reading-mode=easy] .nav-links a[aria-current=page]{background:#24243d;color:#62f6a5;border:1px solid #62f6a5}
+html[data-reading-mode=easy] .nav a[aria-current=page]{background:#24243d;color:#62f6a5;border:1px solid #62f6a5}
 html[data-reading-mode=easy] .nav-links .nav-join{background:#62f6a5;color:#101020;border-color:#62f6a5;margin-left:0}
-html[data-reading-mode=easy] .mobile-dock{display:none}
+html[data-reading-mode=easy] .directory-groups{grid-template-columns:minmax(0,1fr)}
 html[data-reading-mode=easy] .hero-image-label{position:static;background:#101020;color:#fff;margin-top:.5rem;border-color:#71718a}
 html[data-reading-mode=easy] .home-hero-visual>img{aspect-ratio:4/3;max-height:20rem}
 html[data-reading-mode=easy] .quick-routes>a+a{border-left:0;border-top:1px solid #8d96ac}

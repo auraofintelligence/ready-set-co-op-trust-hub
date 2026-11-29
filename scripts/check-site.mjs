@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { publicPageSequence } from './public-page-details.mjs';
+import { directoryGroups, mainMenuRoutes, menuGroups } from './site-navigation.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const files = (await readdir(root)).filter(name => name.endsWith('.html'));
@@ -19,7 +20,28 @@ for (const file of files) {
   const ids = [...doc.querySelectorAll('[id]')].map(element => element.id);
   if (new Set(ids).size !== ids.length) errors.push(`${file}: duplicate IDs`);
   for (const image of doc.querySelectorAll('img')) if (!image.hasAttribute('alt')) errors.push(`${file}: image missing alt`);
-  if (!['manage.html','portal.html'].includes(file) && !doc.querySelector('.nav-links a[href="map.html"]')) errors.push(`${file}: map missing from main menu`);
+  const header = doc.querySelector('.site-header > nav[aria-label="Main navigation"]');
+  const routes = [...(header?.querySelectorAll('a:not(.brand-mark)') ?? [])].map(link => link.getAttribute('href'));
+  if (JSON.stringify(routes) !== JSON.stringify(mainMenuRoutes) || !header.querySelector(':scope > a.nav-map[href="map.html"]')) {
+    errors.push(`${file}: shared menu destinations or direct Map link differ`);
+  }
+  const summaries = [...(header?.querySelectorAll('.nav-group > summary') ?? [])];
+  if (JSON.stringify(summaries.map(summary => summary.textContent)) !== JSON.stringify(menuGroups.map(group => group.label))) {
+    errors.push(`${file}: shared menu groups differ`);
+  }
+  if (doc.querySelector('.mobile-dock,.hub-nav,.portal-public-links')) errors.push(`${file}: duplicated site navigation`);
+  if (!doc.querySelector('footer nav.footer-links a[href="site-map.html"]')) errors.push(`${file}: footer needs a site directory link`);
+  if (mainMenuRoutes.includes(file) && header?.querySelector('a[aria-current="page"]')?.getAttribute('href') !== file) {
+    errors.push(`${file}: missing current page marker in main navigation`);
+  }
+  if (file === 'site-map.html') {
+    const directoryRoutes = [...doc.querySelectorAll('[data-site-directory] .directory-page-list a')].map(link => link.getAttribute('href'));
+    const expected = directoryGroups.flatMap(group => group.pages.map(([target]) => target));
+    if (JSON.stringify(directoryRoutes) !== JSON.stringify(expected) ||
+        new Set(directoryRoutes).size !== files.length || files.some(target => !directoryRoutes.includes(target))) {
+      errors.push(`${file}: the directory must list every page once`);
+    }
+  }
   if (!['manage.html','portal.html'].includes(file)) {
     if (!doc.querySelector('.site-header + .reading-panel') ||
         !doc.querySelector('button#reading-easy-toggle[aria-pressed]') ||
@@ -37,7 +59,6 @@ for (const file of files) {
       const next = publicPageSequence[position + 1] || publicPageSequence[0];
       if (journey.querySelector('a[rel="prev"]')?.getAttribute('href') !== previous?.[0]) errors.push(`${file}: incorrect previous page`);
       if (journey.querySelector('a[rel="next"]')?.getAttribute('href') !== next[0]) errors.push(`${file}: incorrect next page`);
-      if (!journey.querySelector('a[href="site-map.html"]')) errors.push(`${file}: browse navigation needs the full directory`);
       if (!journey.textContent.includes(`Page ${position + 1} of ${publicPageSequence.length}`)) errors.push(`${file}: incorrect browse position`);
     }
     const walker = doc.createTreeWalker(doc.body, dom.window.NodeFilter.SHOW_TEXT);
@@ -69,5 +90,5 @@ for (const [file, dom] of pages) {
 }
 for (const dom of pages.values()) dom.window.close();
 if (errors.length) throw new Error(errors.join('\n'));
-console.log(`Verified ${files.length} pages and ${links} local links/assets: headings, anchors, IDs, map navigation, the public page tour, brand names and image descriptions.`);
+console.log(`Verified ${files.length} pages and ${links} local links/assets, including the shared menu, complete site directory and public reading sequence.`);
 

@@ -1,7 +1,4 @@
 .portal-page { color: #1a2440; background: #f7f8fc; }
-.portal-topbar { max-width: 1240px; margin: auto; padding: .9rem 1.25rem; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .7rem 1.2rem; }
-.portal-public-links { display: flex; gap: .3rem 1rem; flex-wrap: wrap; }
-.portal-public-links a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: 1rem; }
 .portal-main { max-width: 1240px; margin: auto; padding: 2.25rem 1.25rem 4rem; }
 .portal-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .portal-heading h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); max-width: none; }
@@ -99,7 +96,7 @@
 .portal-search label { flex: 1 1 220px; }
 .portal-footer { background: #101020; color: #d7d7e5; padding: 2.5rem max(1.25rem, calc((100vw - 1190px) / 2)); }
 .portal-footer p { max-width: 75ch; }
-.portal-footer > div { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-top: 1rem; }
+.portal-footer .footer-links { margin-top: 1rem; }
 .portal-footer a { color: #b9f5d1; display: inline-flex; align-items: center; min-height: 44px; }
 .portal-page[data-portal-reading="easy"] { font-size: 1.5rem; background: #fff; color: #101020; }
 .portal-page[data-portal-reading="easy"] :is(input, select, textarea, button, .button, .portal-hint, .portal-optional, .portal-public-links a, .portal-badge) { font-size: 1.25rem; }
