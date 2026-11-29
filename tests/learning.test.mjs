@@ -7,6 +7,7 @@ import { handleLearningRequest, LearningRequestError } from '../cloudflare/learn
 import { handleCourseRequest } from '../cloudflare/learning-courses.mjs';
 import { draftLesson } from '../cloudflare/learning-course-content.mjs';
 import { handleMemberServiceRequest } from '../cloudflare/member-services.mjs';
+import { pathways } from '../scripts/pathways.mjs';
 
 const ORIGIN = 'https://ready-setco.example';
 const NOW = '2026-11-28T10:00:00.000Z';
@@ -122,7 +123,7 @@ test('the five training groups start with private, editable drafts and completio
   const f = fixture(t);
   assert.equal((await f.call('/drafts')).status, 403);
   const { drafts, categories } = await saved(await f.call('/drafts', 'GET', undefined, f.admin));
-  assert.equal(drafts.length,69);
+  assert.equal(drafts.filter(draft => !draft.id.startsWith('intro-')).length,69);
   assert.ok(drafts.some(item => item.id === 'plfc-officer-handover' && item.lessons.length >= 3));
   assert.ok(['site-tours','member-start','committee','grants'].every(id => categories.some(item => item.id === id)));
   const counts = { 'plfc-training':15, 'sandy-sports-training':23, 'noticeboard-training':8, 'msmn-training':10, 'ready-setco-training':13 };
@@ -131,7 +132,8 @@ test('the five training groups start with private, editable drafts and completio
   let lessons = 0;
   for (const [site,count] of Object.entries(counts)) {
     assert.ok(groups.some(group => group.id === site));
-    const { versions } = await saved(await f.call(`/course-staff/groups/${site}`,'GET',undefined,f.admin));
+    const { versions: firstPage } = await saved(await f.call(`/course-staff/groups/${site}`,'GET',undefined,f.admin));
+    const versions = firstPage.filter(version => !version.id.startsWith('intro-'));
     assert.equal(versions.length,count);
     assert.equal(versions[0].category,'site-tours');
     if (site === 'sandy-sports-training') {
@@ -219,6 +221,41 @@ test('the five training groups start with private, editable drafts and completio
   assert.throws(() => f.sqlite.exec("UPDATE learning_course_versions SET title='new' WHERE course_id='plfc-officer-handover'"), /versioned/);
   assert.equal((await saved(await f.call('/completions'))).completions[0].revision, 1);
   assert.deepEqual((await saved(await f.call('/completions', 'GET', undefined, f.other))).completions, []);
+});
+
+test('every public pathway has a private short course with validated lessons and a fitting assessment route', async t => {
+  const f = fixture(t);
+  const group = '/course-staff/groups/ready-setco-training';
+  const drafts = [];
+  for (let page = 1; ; page++) {
+    const result = await saved(await f.call(`${group}?page=${page}`, 'GET', undefined, f.admin));
+    drafts.push(...result.versions.filter(item => item.id.startsWith('intro-')));
+    if (!result.moreVersions) break;
+  }
+  assert.deepEqual(drafts.map(item => item.id).sort(), pathways.map(item => 'intro-' + item.id).sort());
+  const assessed = drafts.filter(item => item.practical);
+  assert.equal(assessed.length,24);
+  assert.equal(new Set(drafts.map(item => item.category)).size,6);
+  for (const course of drafts) {
+    const pathway = course.id.slice('intro-'.length);
+    assert.equal(course.state,'draft');
+    assert.equal(course.lessons.length,3);
+    assert.ok(course.lessons[0].body.includes(`/pathway-${pathway}.html`));
+    assert.ok(course.lessons[2].body.includes(`portal.html?pathway=${pathway}`));
+    assert.equal(course.lessons.flatMap(lesson => lesson.questions ?? []).length,course.practical ? 2 : 0);
+    for (const lesson of course.lessons) {
+      assert.ok(lesson.captureNotes && lesson.body.includes('Try this'));
+      assert.deepEqual(draftLesson(lesson),lesson);
+    }
+  }
+  f.sqlite.prepare(`INSERT INTO member_site_roles (site_id,account_id,role,created_at,updated_at,updated_by,write_id)
+    VALUES ('ready-setco-training',?,'participant',?,?,?,?)`).run(f.member.accountId,NOW,NOW,f.admin.accountId,crypto.randomUUID());
+  assert.deepEqual((await saved(await f.call('/courses'))).courses,[]);
+  assert.equal((await f.call('/courses/intro-guest-services/1')).status,404);
+  const seed = readFileSync(new URL('../migrations/0021_intro_courses_visitor.sql',import.meta.url),'utf8');
+  f.sqlite.exec("UPDATE learning_course_versions SET title='Editor revision' WHERE course_id='intro-guest-services'");
+  f.sqlite.exec(seed);
+  assert.equal(f.sqlite.prepare("SELECT title FROM learning_course_versions WHERE course_id='intro-guest-services'").get().title,'Editor revision');
 });
 
 test('PLFC staff publish privately and learners progress through a revised practical to completion', async t => {

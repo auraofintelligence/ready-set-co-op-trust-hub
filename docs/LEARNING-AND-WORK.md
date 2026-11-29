@@ -25,7 +25,7 @@ Practice questions have a correct choice and explanation. Learners can retry bef
 
 Start each course with the process people are trying to use. Name the organisation, what the step needs, the actual route and who takes the next decision. Show what people can do when the first option is unavailable or unsuitable. Use role-specific examples to show how better access, clear terms, permission and follow-up improve the outcome. Open a course and use **Preview as a learner** to check each linked route. In lesson instructions, write a link on its own line using a label, a vertical bar and its full HTTPS address.
 
-Choose a training group in **Course builder**. Courses are grouped by site tours, member welcomes, office-holder handovers and skills. The catalogue has 407 lessons across 30 read-through guides and 39 assessed courses. Guides have five or six lessons, specialist assessed courses have six, and the 18 office-holder courses have six to eight. Assessed lessons have two checks. Their practicals set out what the learner should submit and what an independent assessor should check. To set the route on an editable draft, fill in the **Practical task** for assessment or leave it blank for a guide.
+Choose a training group in **Course builder**. The original catalogue has 407 lessons across 30 read-through guides and 39 assessed courses, grouped by site tours, member welcomes, office-holder handovers and skills. The 41 introductory drafts add 123 lessons. To set the route on an editable draft, fill in the **Practical task** for assessment or leave it blank for a guide.
 
 | Training group | Drafts | Coverage |
 | --- | ---: | --- |
@@ -33,7 +33,24 @@ Choose a training group in **Course builder**. Courses are grouped by site tours
 | Sandy Sports | 23 | Proposal tour, How Sandy Sports works, prospective officers and committee, sport, film and facilities leads, founding participation, membership and volunteer induction, Film Club member guide, Island News contributor and editor, and live broadcast crew |
 | Straddie Noticeboard Network | 8 | Site tour, community contributors, business publishers, reviewers, feed stewards, venue hosts, screen caretakers and visitor welcome volunteers |
 | Minjerribah Screen & Media Network | 10 | Site tour, story contributors, trainees, production, research, camera and sound, editing and captions, permissions, screenings and venue hosts |
-| Ready SETCO Skills & Work | 13 | Site tour, paid work, working holidays, founding and future employer participation, grant writing and reporting, community volunteering, event crew, place records, digital and AI skills, committee basics, and meeting recording, transcription and archives |
+| Ready SETCO Skills & Work | 54 | 13 existing drafts on work, employer participation, volunteering, grants, and other group responsibilities, plus 41 pathway introductions |
+
+### Introductory short courses
+
+Select **Ready SETCO Skills & Work** in **Course builder**. The **Short courses** categories group the drafts by topic. Use **Load more** to reach the later categories. Each draft has three lessons with a worked task to try and notes for recording a demonstration. Allow about 25 to 45 minutes, plus time for feedback on assessed courses.
+
+| Category | Drafts | Example of what you practise |
+| --- | ---: | --- |
+| Visitor services & hospitality | 5 | Check in guests, handle a tour change and hand over a catering job |
+| Care, health & early learning | 4 | Check a role with the provider, work within it and make a private handover |
+| Trades, maintenance & local services | 6 | Plan a changeover or delivery, refer a fault or try a small making project |
+| Community & environment | 7 | Plan a bushcare task, compare volunteer routes or record an observation |
+| Digital, creative & team skills | 11 | Check a digital draft, teach a task, coordinate a shift or develop an artwork |
+| Events & island experiences | 8 | Prepare a crew brief, work through an event change and close out bookings or costs |
+
+There are 17 self-guided courses and 24 with two scenario checks and a practical for independent review. The practicals use fictional details and give assessors specific criteria. A published completion records what the learner did within Ready SETCO. Employers and approved providers confirm any licences, formal training, screening or supervised practice needed for the role. The drafts are private until published to the training group. Learners can save pathway interests and experience now. The employer roster is proposed.
+
+Migrations `0021` to `0026` add the courses as `intro-<pathway-id>` drafts in the existing training group. The first lesson links to the public topic and the last links to its private profile entry. Edit the courses through Course builder after installation.
 
 Check the reference site and the responsible person's current workflow before recording a lesson. Capture notes name the work area and what to show with a fictional example. The PLFC courses follow its officer guides and desks. Confirm the club's current adopted rules before practising statutory notice, quorum, elections or filings. The clubhouse archive alone leaves the adoption date unverified. [PLFC clubhouse](https://plfc-clubhouse.auraofintelligence.workers.dev/) · [Queensland committee guidance](https://www.qld.gov.au/community/fair-trading/associations-charities-and-non-for-profits/incorporated-associations/running-an-incorporated-association/incorporated-association-management-committee/what-committee-does)
 
