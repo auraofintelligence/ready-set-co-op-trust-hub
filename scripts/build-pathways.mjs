@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
-import { eventPathways, evidenceIdeas, pathwayFile, pathwayGroups, pathwayParent, pathways, workPathways } from './pathways.mjs';
+import { eventPathways, evidenceIdeas, hostBriefs, pathwayFile, pathwayGroups, pathwayParent, pathways, workPathways } from './pathways.mjs';
 
 const root = new URL('../', import.meta.url);
 const byId = new Map(pathways.map(pathway => [pathway.id, pathway]));
@@ -23,9 +23,9 @@ function detailPage(pathway) {
   const enquiry = `join.html?interest=${pathway.interest}&topic=${encodeURIComponent(pathway.title)}#interest-title`;
   const list = items => items.map(item => `<li>${esc(item)}</li>`).join('');
   const references = pathway.sources?.map(([label, source]) => `<li><a href="${esc(source)}">${esc(label)}</a></li>`).join('') || '';
+  const hiring = `join.html?interest=${event ? 'events' : 'employment'}&party=business&topic=${encodeURIComponent(pathway.title)}#interest-title`;
   const extra = pathway.id === 'hospitality' || pathway.id === 'guest-services'
-    ? '<p><a href="jobs.html#backpacker-work">Looking for working holiday work?</a></p>' : '';
-  const otherRole = event ? ['events.html#organise', 'Planning or supplying an event?'] : ['jobs.html#employers', 'Hiring or training people in this area?'];
+    ? '<a href="jobs.html#backpacker-work">Working holiday work</a>' : '';
   return `<!doctype html>
 <html lang="en-AU">
 <head>
@@ -47,42 +47,40 @@ function detailPage(pathway) {
         <h1 id="page-title">${esc(pathway.title)}</h1>
         <p class="page-lede">${esc(pathway.summary)}</p>
         <p class="pathway-status">${event
-          ? 'Help us explore this idea with local hosts and organisers. They’ll confirm any programme, dates and bookings.'
-          : "Ready SETCO is forming on Minjerribah. We can talk through the kind of work, learning or volunteering you’re looking for and who to ask next."}</p>
+          ? 'We’re developing this idea with local hosts on Straddie. Ask about taking part, learning on the crew or offering a role.'
+          : 'We’re developing short courses and local work opportunities on Straddie. You can ask about work or learning and save the topic in your profile now.'}</p>
       </div>
       ${sprite(pathway.icon)}
     </section>
     <section class="section pathway-content" aria-labelledby="start-title">
       <div class="pathway-main">
-        <h2 id="start-title">${event ? 'How you could take part' : 'What you could try'}</h2>
+        <h2 id="start-title">${event ? 'Ways to take part' : 'What you can learn or do'}</h2>
         <ul class="checklist">${list(pathway.experience)}</ul>
-        <h2>How to get started</h2>
-        <ol class="pathway-steps">${list(pathway.process)}</ol>
+        <aside class="feature-panel pathway-checks" aria-labelledby="checks-title">
+          <h3 id="checks-title">Before you start</h3>
+          <p>${esc(pathway.note)}</p>${references ? `\n          <ul class="pathway-source-links">${references}</ul>` : ''}
+        </aside>
+        <h2>${event ? 'From an idea to an event' : 'How to get started'}</h2>
+        <ol class="pathway-steps">
+          ${list(pathway.process)}
+          <li class="pathway-evidence"><strong>Keep a useful example from practice, work or a short course.</strong> ${esc(evidenceIdeas[pathway.id])}
+            <a class="reading-link" href="portal.html?pathway=${pathway.id}">Save this topic or add experience to my profile</a>
+          </li>
+        </ol>
+        <p class="pathway-enquiry"><a class="button primary" href="${esc(enquiry)}">${esc(pathway.ask)}</a></p>
       </div>
-      <aside class="feature-panel pathway-checks" aria-labelledby="checks-title">
-        <h2 id="checks-title">Before you start</h2>
-        <p>${esc(pathway.note)}</p>${references ? `\n        <ul class="pathway-source-links">${references}</ul>` : ''}
+      <aside class="service-card pathway-host" aria-labelledby="host-title">
+        <h2 id="host-title">${event ? 'For organisers and suppliers' : 'For employers and hosts'}</h2>
+        <p>${esc(hostBriefs[pathway.id])}</p>
+        <div class="source-links">
+          <a href="${esc(hiring)}">${event ? 'Discuss hosting or staffing' : 'Discuss a role or training need'}</a>
+          <a href="${event ? 'events.html#organise' : 'jobs.html#employers'}">${event ? 'Plan the event and its costs' : 'How the roster would help you find people'}</a>
+        </div>
       </aside>
     </section>
-    <section class="section feature-panel pathway-evidence" aria-labelledby="experience-title">
-      <h2 id="experience-title">Make this experience count</h2>
-      <p>${esc(evidenceIdeas[pathway.id])}</p>
-      <p>Save this pathway in your private profile. Add something you did, what changed because of it and what you'd like to learn next. You can download your own experience note to share. Use the portal to see completed courses and request checks of relevant skills or credentials.</p>
-      <a class="reading-link" href="portal.html?pathway=${pathway.id}">Open this pathway in my profile</a>
-    </section>
-    <section class="section pathway-next" aria-labelledby="next-title">
-      <div class="feature-panel">
-        <h2 id="next-title">Talk with us about the next step</h2>
-        <p>${event
-          ? 'Tell us if you’d like to attend, host, offer a service or help on the day. Include a place or date if you have one in mind.'
-          : 'Tell us what you’d like to do or learn, where you’re available and what would help you get started. If you’re offering work or supervision, describe the job or task.'}</p>
-        <a class="button primary" href="${esc(enquiry)}">${esc(pathway.ask)}</a>${extra}
-        <p><a href="${otherRole[0]}">${otherRole[1]}</a></p>
-      </div>
-      <div class="pathway-related">
-        <h2>You might also like</h2>
-        <ul>${pathway.related.map(id => `<li>${detailLink(id)}</li>`).join('')}</ul>
-      </div>
+    <section class="section pathway-related" aria-labelledby="related-title">
+      <h2 id="related-title">Related topics</h2>
+      <div class="source-links">${pathway.related.map(detailLink).join('')}${extra}</div>
     </section>
   </main>
   <footer class="site-footer"></footer>
@@ -122,11 +120,11 @@ async function updateIndex(file, entries, heading, introduction) {
 if (byId.size !== pathways.length) throw Error('Duplicate pathway ID');
 for (const pathway of pathways) {
   if (!/^[a-z0-9-]+$/.test(pathway.id) || !pathwayParent(pathway) ||
-      !evidenceIdeas[pathway.id] || !pathway.related.every(id => id !== pathway.id && byId.has(id))) throw Error('Invalid pathway ' + pathway.id);
+      !hostBriefs[pathway.id] || !evidenceIdeas[pathway.id] || !pathway.related.every(id => id !== pathway.id && byId.has(id))) throw Error('Invalid pathway ' + pathway.id);
   await writeFile(url(pathwayFile(pathway.id)), detailPage(pathway));
 }
 await updateIndex('jobs.html',workPathways,'Explore work and training by field',
-  'Choose a field for examples of practical tasks, entry requirements and ways to practise. Open a pathway to save it to your profile or talk with us about a next step.');
+  'Choose something you’d like to learn for yourself, try at work or teach to your team. Each topic shows what you can practise and where the skill can take you.');
 await updateIndex('events.html',eventPathways,'Choose an event to help shape',
   'Each idea shows what you could attend, teach, supply or help run, what needs to be arranged and what experience you could take away.');
 

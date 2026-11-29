@@ -82,14 +82,17 @@ for (const pathway of pathways) {
   const overview = pages.get(pathwayParent(pathway))?.window.document;
   const detail = pages.get(file)?.window.document;
   const card = overview?.querySelector(`[data-pathway-index] .pathway-card[href="${file}"]`);
-  const enquiry = detail?.querySelector('.pathway-next a.button.primary');
+  const enquiry = detail?.querySelector('.pathway-enquiry a.button.primary');
   const profileLink = detail?.querySelector('.pathway-evidence a');
+  const hostLink = detail?.querySelector('.pathway-host a[href^="join.html?"]');
   const profileOption = pages.get('portal.html')?.window.document.querySelector(`#portal-experience-pathway option[value="${pathway.id}"]`);
   const target = enquiry && new URL(enquiry.getAttribute('href'),'https://ready-setco.example/');
   if (!card?.querySelector('.pathway-icon') || !detail?.querySelector('.pathway-intro .pathway-icon') ||
       target?.pathname !== '/join.html' || target.searchParams.get('interest') !== pathway.interest ||
       target.searchParams.get('topic') !== pathway.title || target.hash !== '#interest-title' ||
-      profileLink?.getAttribute('href') !== `portal.html?pathway=${pathway.id}` || profileOption?.textContent !== pathway.title ||
+      profileLink?.getAttribute('href') !== `portal.html?pathway=${pathway.id}` ||
+      !profileLink.closest('.pathway-steps') || profileOption?.textContent !== pathway.title ||
+      !hostLink || new URL(hostLink.getAttribute('href'),'https://ready-setco.example/').searchParams.get('topic') !== pathway.title ||
       !sitemap.includes('/' + file + '</loc>')) {
     errors.push(`${file}: pathway card, sprite, enquiry or sitemap entry is missing or mismatched`);
   }
