@@ -152,6 +152,7 @@ export const accessTools = [
 ];
 
 export const standingRules = [
+  'During the pilot, Luke Hayes, trading as Strange But True, operates the site and the Webmaster handles access, reviews and referrals, so there is one simple place where decisions happen. Once the co-op forms, members would decide which of these move to their board, officers and group committees. Each handover is recorded with its original operator, the receiving co-op, what moves, consent and the date it takes effect.',
   'An account opens your own tools. Group access is assigned for a named group. Acting or deputy duties need an explicit access grant.',
   'Employers keep payroll and employment records. Volunteer hosts keep their own volunteer, safety and screening registers. A training provider keeps formal student and assessment records.',
   'The portal records evidence decisions and when they were made. Keep passport scans, bank details and tax file numbers in the appropriate authorised system.',
