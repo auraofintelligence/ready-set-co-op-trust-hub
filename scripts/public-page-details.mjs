@@ -1,4 +1,5 @@
 import { pageLabel } from './site-navigation.mjs';
+import { pathwayFile, pathways } from './pathways.mjs';
 
 export const publicPageSequence = [
   'index.html',
@@ -22,6 +23,10 @@ export const publicPageSequence = [
   'ballow-road.html',
   'horizon.html',
 ].map(file => [file, pageLabel(file)]);
+
+export const publicPageFiles = new Set([
+  ...publicPageSequence.map(([file]) => file), ...pathways.map(pathway => pathwayFile(pathway.id)),
+]);
 
 const brandUrl = 'https://auraofintelligence.github.io/strange-but-true/';
 const escape = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -48,7 +53,7 @@ export function readingPreferences() {
 
 /** Keep public visual branding and the no-JavaScript page tour consistent. */
 export function applyPublicDetails(doc, file) {
-  if (!publicPageSequence.some(([target]) => target === file)) return;
+  if (!publicPageFiles.has(file)) return;
   doc.querySelectorAll('.reading-panel').forEach(item => item.remove());
   doc.querySelector('.site-header').insertAdjacentHTML('afterend', readingPreferences());
   for (const item of doc.querySelectorAll('link[href="reading.css"],script[src="reading.js"],script[src="translation.js"]')) item.remove();

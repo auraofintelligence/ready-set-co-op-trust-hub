@@ -2,12 +2,11 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { applyPublicDetails, publicPageSequence } from './public-page-details.mjs';
+import { applyPublicDetails, publicPageFiles } from './public-page-details.mjs';
 import { brand, directorySection, footerLinks, siteHeader } from './site-navigation.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const origin = 'https://ready-setco.auraofintelligence.workers.dev';
-const publicPages = new Set(publicPageSequence.map(([file]) => file));
 function seedPublicShell(doc, file) {
   if (!doc.querySelector('link[rel="canonical"]')) {
     const url = origin + '/' + (file === 'index.html' ? '' : file);
@@ -65,13 +64,13 @@ for (const name of (await readdir(root)).filter(name => name.endsWith('.html')))
     doc.head.insertAdjacentHTML('beforeend', '<script src="script.js" defer></script>');
   }
   if (name === 'site-map.html') updateDirectory(doc);
-  if (publicPages.has(name)) seedPublicShell(doc, name);
+  if (publicPageFiles.has(name)) seedPublicShell(doc, name);
   else {
     const footer = doc.querySelector('footer');
     const links = footer.querySelector('nav.footer-links, div');
     links.outerHTML = footerLinks(name);
   }
-  const result = publicPages.has(name) ? dom.serialize() + '\n' : privateShell(original, doc);
+  const result = publicPageFiles.has(name) ? dom.serialize() + '\n' : privateShell(original, doc);
   dom.window.close();
   if (result !== original) {
     await writeFile(filename, result);

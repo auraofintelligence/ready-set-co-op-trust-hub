@@ -45,9 +45,15 @@
   let receipt = null;
   let submitted = false;
   const field = name => form.elements.namedItem(name);
-  const suggestedInterest = new URLSearchParams(location.search).get('interest');
-  for (const option of form.querySelectorAll('[name=interests]')) {
-    if (option.value === suggestedInterest) option.checked = true;
+  const parameters = new URLSearchParams(location.search);
+  const suggestedInterest = parameters.get('interest');
+  const suggestedOption = [...form.querySelectorAll('[name=interests]')].find(option => option.value === suggestedInterest);
+  if (suggestedOption) {
+    suggestedOption.checked = true;
+    const topic = parameters.get('topic');
+    if (topic && /^[\p{L}\p{N} &(),.'’\-]{1,100}$/u.test(topic) && !field('offer').value) {
+      field('offer').value = `I'd like to talk about ${topic}.\n`;
+    }
   }
   if (suggestedInterest === 'working_holiday') {
     document.querySelector('#backpacker-enquiry').hidden = false;

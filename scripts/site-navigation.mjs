@@ -1,3 +1,5 @@
+import { pathwayFile, pathwayGroups, pathways } from './pathways.mjs';
+
 export const directoryGroups = [
   { id: 'participate', title: 'Work, learn and take part', pages: [
     ['jobs.html', 'Training & work', 'Find paid work, working holiday support, training and community volunteering.'],
@@ -33,6 +35,12 @@ export const directoryGroups = [
     ['ballow-road.html', 'Earlier research: A shared workspace', 'Concepts and reference photos for a possible Ballow Road community workspace.'],
     ['horizon.html', 'Earlier research: Longer-term ideas', 'Earlier materials and technology research connected to community learning.'],
   ] },
+  ...pathwayGroups.map(([id, title]) => ({
+    id, title,
+    pages: pathways.filter(pathway => pathway.group === id).map(pathway => [
+      pathwayFile(pathway.id), pathway.title, pathway.summary,
+    ]),
+  })),
 ];
 
 const pages = new Map(directoryGroups.flatMap(group => group.pages).map(entry => [entry[0], entry]));

@@ -1,6 +1,6 @@
 # Ready SETCO site navigation
 
-The audit covered 22 pages. Twenty provide public information, including three earlier research pages. The Member portal and Organiser workspace provide the two routes into private tools.
+The core site has 20 pages in its public reading sequence. Training & work and Events & experiences lead to 41 topic pages, each with a return link to its overview. The Member portal and Organiser workspace provide the two routes into private tools. All 63 pages appear in the site directory.
 
 ## What changed
 
@@ -18,6 +18,7 @@ The audit covered 22 pages. Twenty provide public information, including three e
 | --- | --- | --- |
 | Find work, train or volunteer | `jobs.html` | Training & work, with a direct working holiday link in the directory |
 | Find an activity | `events.html` | Events |
+| Explore a particular work or event topic | `pathway-*.html` | Overview cards and the topic groups in the site directory |
 | Try a lesson or send an enquiry | `join.html` | Take part or the direct directory links |
 | Find or suggest a place | `map.html` | Map |
 | Find public information or prepare a project | `media-assets.html`, `grant-roadmap.html`, `boundaries.html` | Resources |
@@ -28,4 +29,4 @@ The audit covered 22 pages. Twenty provide public information, including three e
 | Understand the project and its sources | `index.html`, `about.html`, `ecosystem-links.html` | Home logo, Co-op or Site information in the footer |
 | Read earlier proposals | `trust-ladder.html`, `ballow-road.html`, `horizon.html` | Site directory → Earlier research, with contextual links and the footer reading sequence |
 
-Use `scripts/site-navigation.mjs` for menu destinations, page labels and the directory. Run `node scripts/refresh-shell.mjs` after a change. The generated HTML keeps the links available without JavaScript. The site check compares all 22 headers with the shared source, verifies that the directory lists each page once and checks the public reading sequence and local links.
+Use `scripts/site-navigation.mjs` for menu destinations, page labels and the directory. Run `node scripts/refresh-shell.mjs` after a menu change. Edit the work and event content in `scripts/pathways.mjs` and run `node scripts/build-pathways.mjs` to regenerate the topic pages, overview cards, directory and XML sitemap. The generated HTML keeps the links available without JavaScript. The site check compares every header with the shared source and checks topic links, enquiries, directory coverage and the public reading sequence.

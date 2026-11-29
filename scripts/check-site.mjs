@@ -2,8 +2,9 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { publicPageSequence } from './public-page-details.mjs';
+import { publicPageFiles, publicPageSequence } from './public-page-details.mjs';
 import { directoryGroups, mainMenuRoutes, menuGroups } from './site-navigation.mjs';
+import { pathwayFile, pathwayParent, pathways } from './pathways.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const files = (await readdir(root)).filter(name => name.endsWith('.html'));
@@ -42,7 +43,7 @@ for (const file of files) {
       errors.push(`${file}: the directory must list every page once`);
     }
   }
-  if (!['manage.html','portal.html'].includes(file)) {
+  if (publicPageFiles.has(file)) {
     if (!doc.querySelector('.site-header + .reading-panel') ||
         !doc.querySelector('button#reading-easy-toggle[aria-pressed]') ||
         !doc.querySelector('button#reading-language-toggle[aria-controls="translation-options"]') ||
@@ -51,8 +52,13 @@ for (const file of files) {
     }
     const position = publicPageSequence.findIndex(([target]) => target === file);
     const journey = doc.querySelector('.site-footer .page-journey');
-    if (position < 0) errors.push(`${file}: public page missing from the browse sequence`);
-    if (!journey || doc.querySelectorAll('.page-journey').length !== 1) {
+    if (position < 0) {
+      const pathway = pathways.find(candidate => pathwayFile(candidate.id) === file);
+      const back = doc.querySelector('.pathway-back');
+      if (!back || back.getAttribute('href').split('#')[0] !== pathwayParent(pathway) || journey) {
+        errors.push(`${file}: topic page needs a link back to its overview`);
+      }
+    } else if (!journey || doc.querySelectorAll('.page-journey').length !== 1) {
       errors.push(`${file}: needs one footer browse navigation`);
     } else if (position >= 0) {
       const previous = publicPageSequence[position - 1];
@@ -68,6 +74,21 @@ for (const file of files) {
         errors.push(`${file}: visible Strange but True name needs its colour branding`);
       }
     }
+  }
+}
+const sitemap = await readFile(path.join(root,'sitemap.xml'),'utf8');
+for (const pathway of pathways) {
+  const file = pathwayFile(pathway.id);
+  const overview = pages.get(pathwayParent(pathway))?.window.document;
+  const detail = pages.get(file)?.window.document;
+  const card = overview?.querySelector(`[data-pathway-index] .pathway-card[href="${file}"]`);
+  const enquiry = detail?.querySelector('.pathway-next a.button.primary');
+  const target = enquiry && new URL(enquiry.getAttribute('href'),'https://ready-setco.example/');
+  if (!card?.querySelector('.pathway-icon') || !detail?.querySelector('.pathway-intro .pathway-icon') ||
+      target?.pathname !== '/join.html' || target.searchParams.get('interest') !== pathway.interest ||
+      target.searchParams.get('topic') !== pathway.title || target.hash !== '#interest-title' ||
+      !sitemap.includes('/' + file + '</loc>')) {
+    errors.push(`${file}: pathway card, sprite, enquiry or sitemap entry is missing or mismatched`);
   }
 }
 for (const [file, dom] of pages) {

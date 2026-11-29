@@ -6,7 +6,7 @@ ready SET Co-op (Ready SETCO in earlier documents) is a proposed member-owned co
 
 It is a proposed **minimum viable community for a fair go in the age of superintelligence**: start with the people, capabilities, equipment and coordination that a community needs, then repeat the useful foundations in other places with locally chosen priorities and peer relationships. The long-term direction is Joyful Responsible Abundance, not a centrally imposed community programme.
 
-**Open information and private participation, 27 November 2026:** the five-page formation and governance hub remains open on the existing Cloudflare site. This repository also contains a member portal with username and password as the default, optional passkeys, durable personal profiles and applications, local group notices, committee permissions and Webmaster account controls. The directory contains 22 entries: the same 20 public information pages, the member portal and the protected organiser workspace. Automatic deployment from `main` updates the existing Worker and database.
+**Open information and private participation, 27 November 2026:** the five-page formation and governance hub remains open on the existing Cloudflare site. This repository also contains a member portal with username and password as the default, optional passkeys, durable personal profiles and applications, local group notices, committee permissions and Webmaster account controls. The directory contains 63 entries, with 20 pages in the core public reading sequence, 41 work and event pathways and two private entry points. Automatic deployment from `main` updates the existing Worker and database.
 
 **Webmaster access:** Luke Hayes has established the initial Webmaster account, confirmed by the operator on 27 November 2026. Use the existing account at [the portal](https://ready-setco.auraofintelligence.workers.dev/portal.html). Webmaster sign-in opens administration; a participant profile is optional and is accessed through a separate participant view. The existing operator is Luke Hayes, trading as Strange But True, with public contact **sbt4183@gmail.com**.
 
@@ -39,7 +39,7 @@ The [Members & decisions](https://ready-setco.auraofintelligence.workers.dev/mem
 
 Both sites are maintained from this repository. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The GitHub Pages edition is not a second operational database.
 
-All 22 pages share one header. The [site directory](https://ready-setco.auraofintelligence.workers.dev/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
+All 63 pages share one header. The [site directory](https://ready-setco.auraofintelligence.workers.dev/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
 
 The existing GitHub connection now builds and deploys `main` to the same Cloudflare Worker. See [automatic deployment below](#automatic-cloudflare-deployment) for the current commands and verified release, and [the operating guide](docs/AUTOMATIC-DEPLOYMENT.md) for connection settings and troubleshooting.
 
@@ -59,7 +59,7 @@ The site is not a recruitment agency advertising confirmed vacancies, a register
 
 ## Public site guide
 
-The 20 public pages comprise 17 current pages, including the five hub pages linked above, and three labelled earlier research pages. The remaining current pages are listed here. The member portal and organiser workspace are separate entries outside the public reading sequence; private records require an authorised sign-in.
+The 20 pages in the core public reading sequence comprise 17 current pages, including the five hub pages linked above, and three labelled earlier research pages. The remaining current pages are listed here. The member portal and organiser workspace are separate entries outside the public reading sequence; private records require an authorised sign-in.
 
 The **Co-op hub** menu groups Start a co-op, Queensland co-op law, Governance & decisions, Formation planner, Co-op network, Members & participation and Member portal & sign in. **About** groups the project introduction, sources, site directory and three labelled earlier research pages. Events, Training & work, Notices & media, Grants, Support and Map have direct menu links, with **Take part** as the participation action.
 
@@ -81,6 +81,8 @@ The **Co-op hub** menu groups Start a co-op, Queensland co-op law, Governance & 
 The earlier [Trust Ladder](https://ready-setco.auraofintelligence.workers.dev/trust-ladder.html), [Ballow Road](https://ready-setco.auraofintelligence.workers.dev/ballow-road.html) and [Horizon](https://ready-setco.auraofintelligence.workers.dev/horizon.html) pages preserve earlier research. They do not establish venue access, property ownership, a member-approved programme or installed infrastructure. The protected organiser page is not in the public reading tour.
 
 ## Employment, learning and local capability
+
+Explore 33 training and work pathways and eight event ideas through the topic cards. Each page includes first steps, relevant checks, related pathways and a topic-specific enquiry. Edit the shared content in scripts/pathways.mjs and run node scripts/build-pathways.mjs to refresh the site.
 
 The proposed starting areas include AI and digital literacy, conference/event operations, guest services, photography, interviewing, editing, local information checking, project administration, grant evidence, equipment stewardship and mentoring.
 

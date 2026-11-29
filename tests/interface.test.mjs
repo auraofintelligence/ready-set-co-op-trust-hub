@@ -182,6 +182,25 @@ test('participant and organiser interfaces persist, retry, review and export thr
     await waitFor(() => organiser.document.querySelector('#review-count').textContent.includes('2 matching records'), 'organiser sees working holiday enquiry');
     [...organiser.document.querySelectorAll('#participants button')].find(button => button.textContent === 'Fictional Working Holiday Visitor').click();
     assert.match(organiser.document.querySelector('#participant-summary').textContent, /Working holiday \/ specified-work enquiry/);
+
+    const volunteer = await page('join.html', '?interest=volunteering&topic=Community%20gardens#interest-title');
+    volunteer.eval(await readFile(path.join(root, 'join.js'), 'utf8'));
+    const volunteerForm = volunteer.document.querySelector('#interest-form');
+    const volunteerField = name => volunteerForm.elements.namedItem(name);
+    assert.deepEqual([...volunteerForm.querySelectorAll('[name=interests]:checked')].map(input => input.value), ['volunteering']);
+    assert.match(volunteerField('offer').value, /Community gardens/);
+    assert.equal(volunteerField('consentContact').checked, false);
+    assert.equal(volunteerField('consentFutureHandover').checked, false);
+    volunteerField('name').value = 'Fictional Garden Volunteer';
+    volunteerField('email').value = 'garden@example.test';
+    volunteerField('participantType').value = 'resident';
+    volunteerField('consentContact').checked = true;
+    volunteerForm.dispatchEvent(new volunteer.Event('submit', { bubbles: true, cancelable: true }));
+    await waitFor(() => volunteer.document.querySelector('#intake-status').dataset.kind === 'success', 'topic enquiry saved');
+    const pathwayExport = await (await fetch(`${origin}/api/admin/export`, { headers: { Authorization: `Bearer ${token}` } })).json();
+    const pathwayRecord = pathwayExport.participants.find(record => record.email === 'garden@example.test');
+    assert.deepEqual(pathwayRecord.interests, ['volunteering']);
+    assert.equal(pathwayRecord.offer, volunteerField('offer').value.trim());
   } finally {
     for (const window of windows) window.close();
     child.kill('SIGTERM');
