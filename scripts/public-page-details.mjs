@@ -1,32 +1,5 @@
-import { pageLabel } from './site-navigation.mjs';
-import { pathwayFile, pathways } from './pathways.mjs';
-
-export const publicPageSequence = [
-  'index.html',
-  'events.html',
-  'jobs.html',
-  'media-assets.html',
-  'grant-roadmap.html',
-  'boundaries.html',
-  'map.html',
-  'members.html',
-  'formation.html',
-  'cooperative-law.html',
-  'governance.html',
-  'formation-planner.html',
-  'cooperative-network.html',
-  'join.html',
-  'about.html',
-  'ecosystem-links.html',
-  'site-map.html',
-  'trust-ladder.html',
-  'ballow-road.html',
-  'horizon.html',
-].map(file => [file, pageLabel(file)]);
-
-export const publicPageFiles = new Set([
-  ...publicPageSequence.map(([file]) => file), ...pathways.map(pathway => pathwayFile(pathway.id)),
-]);
+import { publicPageFiles, publicPageSequence } from './process-map.mjs';
+export { publicPageFiles, publicPageSequence } from './process-map.mjs';
 
 const brandUrl = 'https://auraofintelligence.github.io/strange-but-true/';
 const escape = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

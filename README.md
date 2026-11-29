@@ -6,7 +6,7 @@ ready SET Co-op (Ready SETCO in earlier documents) is a proposed member-owned co
 
 It is a proposed **minimum viable community for a fair go in the age of superintelligence**: start with the people, capabilities, equipment and coordination that a community needs, then repeat the useful foundations in other places with locally chosen priorities and peer relationships. The long-term direction is Joyful Responsible Abundance, not a centrally imposed community programme.
 
-**Open information and private participation, 27 November 2026:** the five-page formation and governance hub remains open on the existing Cloudflare site. This repository also contains a member portal with username and password as the default, optional passkeys, durable personal profiles and applications, local group notices, committee permissions and Webmaster account controls. The directory contains 63 entries, with 20 pages in the core public reading sequence, 41 work and event pathways and two private entry points. Automatic deployment from `main` updates the existing Worker and database.
+**Open information and private participation, 27 November 2026:** the five-page formation and governance hub remains open on the existing Cloudflare site. This repository also contains a member portal with username and password as the default, optional passkeys, durable personal profiles and applications, local group notices, committee permissions and Webmaster account controls. The directory contains 67 entries, with 24 pages in the core public reading sequence, 41 work and event pathways and two private entry points. Automatic deployment from `main` updates the existing Worker and database.
 
 **Webmaster access:** Luke Hayes has established the initial Webmaster account, confirmed by the operator on 27 November 2026. Use the existing account at [the portal](https://ready-setco.auraofintelligence.workers.dev/portal.html). Webmaster sign-in opens administration; a participant profile is optional and is accessed through a separate participant view. The existing operator is Luke Hayes, trading as Strange But True, with public contact **sbt4183@gmail.com**.
 
@@ -17,6 +17,8 @@ It is a proposed **minimum viable community for a fair go in the age of superint
 **Courses, learning and work profiles:** the private portal provides group courses, saved progress and completion records. Course builder contains 69 existing guides and assessed drafts across five training groups, plus 41 introductory short-course drafts under **Ready SETCO Skills & Work**. The short courses cover every Training & work and Events topic and connect activities back to the learner's private profile. Profiles also record participation preferences and requests to check qualifications and skills. See [learning and work records](docs/LEARNING-AND-WORK.md). Visitors can [try a sample volunteer lesson](https://ready-setco.auraofintelligence.workers.dev/join.html#try-a-lesson) before signing in or sending an enquiry.
 
 Strange But True is the initial sole trader operator. ready SET Co-op remains proposed; cooperative formation, formal member admission, employment arrangements and service handovers require their actual decisions and agreements.
+
+**How it works and role referrals.** The public [process map](https://ready-setco.auraofintelligence.workers.dev/how-it-works.html) shows the steps, whose turn it is and what each account role can open. The [work and volunteer records guide](https://ready-setco.auraofintelligence.workers.dev/work-records.html) explains what organisers and hosts need to keep. In the portal, a committee can draft roles for its group, a Webmaster can open them, and a person can request a verified referral to the named host.
 
 ## Open the co-op hub
 
@@ -39,7 +41,7 @@ The [Members & decisions](https://ready-setco.auraofintelligence.workers.dev/mem
 
 Both sites are maintained from this repository. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The GitHub Pages edition is not a second operational database.
 
-All 63 pages share one header. The [site directory](https://ready-setco.auraofintelligence.workers.dev/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
+All 67 pages share one header. The [site directory](https://ready-setco.auraofintelligence.workers.dev/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
 
 The existing GitHub connection now builds and deploys `main` to the same Cloudflare Worker. See [automatic deployment below](#automatic-cloudflare-deployment) for the current commands and verified release, and [the operating guide](docs/AUTOMATIC-DEPLOYMENT.md) for connection settings and troubleshooting.
 
@@ -59,7 +61,7 @@ The site is not a recruitment agency advertising confirmed vacancies, a register
 
 ## Public site guide
 
-The 20 pages in the core public reading sequence comprise 17 current pages, including the five hub pages linked above, and three labelled earlier research pages. The remaining current pages are listed here. The member portal and organiser workspace are separate entries outside the public reading sequence; private records require an authorised sign-in.
+The 24 pages in the core public reading sequence comprise 21 current pages, including the five hub pages linked above, and three labelled earlier research pages. The remaining current pages are listed here. The member portal and organiser workspace are separate entries outside the public reading sequence; private records require an authorised sign-in.
 
 The **Co-op hub** menu groups Start a co-op, Queensland co-op law, Governance & decisions, Formation planner, Co-op network, Members & participation and Member portal & sign in. **About** groups the project introduction, sources, site directory and three labelled earlier research pages. Events, Training & work, Notices & media, Grants, Support and Map have direct menu links, with **Take part** as the participation action.
 

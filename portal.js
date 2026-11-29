@@ -11,6 +11,8 @@
   const passwordTasks = new Map();
   let passwordWorker = null, passwordRequest = 0, authRevision = 0;
 
+  const workPortal = window.createReadyWorkPortal?.({ api, run });
+
   function node(tag, text, className) {
     const element = document.createElement(tag);
     if (text !== undefined) element.textContent = String(text);
@@ -191,7 +193,7 @@
   }
   function clearPrivate() {
     authRevision++; stopPasswordWorker();
-    clearLearning();
+    clearLearning(); workPortal?.reset();
     state.participantView = false; state.participantLoaded = false;
     state.identity = null; state.profile = null; state.sites = []; state.groups = []; state.applications = []; state.committeeSites = []; state.accounts = []; state.allSites = []; state.selectedAccount = null; state.selectedApplication = null; state.selectedSite = null; state.selectedGroup = ''; state.selectedCommittee = ''; state.selectedPost = null; state.roleAssignment = null; state.profileDirty = false; state.resubmission = null; state.accountEvents = []; state.reviewApplications = []; state.committeePosts = []; state.groupPosts = []; retries.clear();
     state.invitations = []; state.invitationTotal = 0; state.invitationPage = 1; state.invitationSearch = ''; clearInvitationContext();
@@ -329,17 +331,26 @@
     await loadPortalData();
     const query = new URLSearchParams(location.search);
     const topic = query.get('pathway');
-    if (query.get('view') === 'learning' || pathwayName(topic)) {
-      if (state.identity.webmaster) {
-        await loadParticipantData();
-        state.participantView = true;
-        updatePortalView();
-      }
-      selectPanel('learning');
-      await loadLearning();
+    const hash = location.hash.slice(1);
+    const requested = pathwayName(topic) ? 'learning' : query.get('view') || (hash.startsWith('panel-') ? hash.slice(6) : '');
+    const memberPanels = ['profile', 'learning', 'applications', 'groups'];
+    if (memberPanels.includes(requested) && state.identity.webmaster) {
+      await loadParticipantData();
+      state.participantView = true;
+      updatePortalView();
+    }
+    const tab = $('tab-' + requested);
+    if (tab && !tab.hidden) {
+      selectPanel(requested);
+      if (requested === 'learning') await loadLearning();
+      if (requested === 'committee') await loadWorkDesk();
+      if (requested === 'course-staff') await loadCourseGroups();
+      if (requested === 'security') await loadPasskeys();
       if (pathwayName(topic)) {
         editExperience(topic);
         $('portal-experience-title').focus();
+      } else if (hash && !hash.startsWith('panel-')) {
+        $(hash)?.scrollIntoView?.();
       }
     }
   }
@@ -546,8 +557,13 @@
     }, loadLearningEvidence, 'Your evidence requests and their review status will appear here.');
   }
 
+  async function loadWorkDesk() {
+    if (!workPortal || ['access', 'local'].includes(state.identity?.authentication)) return;
+    try { await workPortal.loadDesk(); $('portal-work-desk').hidden = false; }
+    catch (error) { if (error.status !== 404) throw error; }
+  }
   async function loadLearning() {
-    await Promise.all([learning.profile ? null : reloadLearningProfile(true), loadLearningCompletions(), loadLearningEvidence(), loadCourses()]);
+    await Promise.all([learning.profile ? null : reloadLearningProfile(true), loadLearningCompletions(), loadLearningEvidence(), loadCourses(), workPortal?.loadMember()]);
     $('portal-learning-content').hidden = false;
   }
 
@@ -1907,6 +1923,7 @@
     if (state.busy || tab.hidden) return; const panel = tab.dataset.panel; selectPanel(panel);
     if (panel === 'webmaster') run(loadWebmasterLists); if (panel === 'security') run(loadPasskeys);
     if (panel === 'learning') run(loadLearning);
+    if (panel === 'committee') run(loadWorkDesk);
     if (panel === 'course-staff' && !courses.site) run(loadCourseGroups);
   });
 

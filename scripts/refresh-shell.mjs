@@ -2,6 +2,7 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { refreshProcessPages } from './refresh-process-pages.mjs';
 import { applyPublicDetails, publicPageFiles } from './public-page-details.mjs';
 import { brand, directorySection, footerLinks, siteHeader } from './site-navigation.mjs';
 
@@ -52,6 +53,7 @@ function privateShell(original, doc) {
   return html;
 }
 
+await refreshProcessPages();
 let changed = 0;
 for (const name of (await readdir(root)).filter(name => name.endsWith('.html'))) {
   const filename = path.join(root, name);

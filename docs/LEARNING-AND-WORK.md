@@ -80,6 +80,16 @@ Use Visa Entitlement Verification Online (VEVO) with the person's permission whe
 
 Reviewers can record observed workplace communication and practical skills against the duties of the role. Use the profile's self-described English separately from a review outcome. Look up verification sources when applicable. Document copies, passport and licence numbers belong outside this profile. Confirm the collection notice and retention schedule before operational intake, including audit record retention and expiry handling. [Home Affairs VEVO for organisations](https://immi.homeaffairs.gov.au/visas/already-have-a-visa/check-visa-details-and-conditions/check-conditions-online/for-organisations) · [OAIC Australian Privacy Principles](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines)
 
+The [work, volunteer and training records reference](WORK-AND-VOLUNTEER-RECORDS.md) maps onboarding checks, record owners and retention periods across the proposed operating models.
+
+## Role referrals and the process map
+
+The public guide, workflow board, access map, record-keeping guide and search index are generated from `scripts/process-map.mjs`. When workflows, access or page names change, run `node scripts/refresh-shell.mjs` and `npm run check`. The process map tests compare workflow steps, actors, links and access ticks with the data. The Worker remains responsible for enforcing permissions.
+
+The referral pilot uses the existing private portal and D1 database. Committee members can draft roles for their assigned group. A Webmaster opens a role after identifying its legal employer or volunteer host and an active account authorised to receive the referral. Members choose a role and grant specific consent for the named organisation. The Webmaster can request further information, decline or release a currently checked referral. The named host can record its own checks, then contact the person. Roles close to new referrals without changing published terms.
+
+A disclosure audit records the recipient, consent and evidence versions at the time of release. Expired or revoked checks take the referral out of the host's queue. Withdrawal also removes it from that queue. The operator uses the record review date and applicable policy to decide retention. No automatic disposal policy is assumed. Keep payroll, statutory host registers and formal issuer records with the relevant entity. See [the record schedule](WORK-AND-VOLUNTEER-RECORDS.md).
+
 ## Implementation
 
 Migration `0019_learner_pathways.sql` refreshes the 69 starter drafts with a task-specific entry, process links and follow-up. It keeps the editable course version, teaching format and assessment status, and leaves previously authored or released content intact.

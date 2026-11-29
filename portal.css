@@ -135,3 +135,29 @@
 .portal-experience-note{white-space:pre-wrap;overflow-wrap:anywhere}
 .portal-experience .portal-record a{display:inline-flex;align-items:center;min-height:44px}
 .portal-experience .portal-record summary{min-height:44px;align-content:center;cursor:pointer}
+
+.portal-work {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 24px);
+  margin-block: 18px;
+  border: 1px solid #d9c8ea;
+  border-radius: 16px;
+  background: #f8f3fc;
+}
+.portal-work h3, .portal-work h4 { margin: 0 0 8px; }
+.portal-work p { overflow-wrap: anywhere; }
+.portal-work :is(form, .portal-record) { margin-block: 12px; }
+.portal-work .portal-record { background: #fff; }
+.portal-work :is(input,select,textarea) { max-width: 100%; }
+.portal-work form { background: #fff; padding: 14px; border-radius: 12px; }
+.portal-work-checks { min-width: 0; }
+.portal-work-check-row {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) auto;
+  gap: 8px; align-items: end; margin-bottom: 10px;
+}
+.portal-work-host { margin-top: 18px; }
+#portal-work-start, #portal-work-desk, #portal-learning-request-panel { scroll-margin-block-start: 7rem; }
+@media (max-width: 650px) {
+  .portal-work-check-row { grid-template-columns: minmax(0,1fr); }
+  .portal-work-check-row button { justify-self: start; }
+}

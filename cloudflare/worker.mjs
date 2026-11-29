@@ -4,6 +4,7 @@ import { handleMapRequest } from './map-records.mjs';
 import { handleGovernanceRequest } from './governance.mjs';
 import { resolveAccountSession, handleAccountRequest } from './accounts.mjs';
 import { handleMemberServiceRequest, memberGovernanceScope } from './member-services.mjs';
+import { handleWorkRequest } from './work-roles.mjs';
 import { handleLearningRequest, LearningRequestError } from './learning.mjs';
 import { handleCourseRequest } from './learning-courses.mjs';
 import { DRAFT_LIMIT } from './learning-course-content.mjs';
@@ -315,6 +316,10 @@ export function createWorker({ keyResolver, now = () => new Date().toISOString()
           if (url.pathname.startsWith('/api/member/') || url.pathname.startsWith('/api/committee/') || url.pathname.startsWith('/api/webmaster/sites')) {
             const response=await handleMemberServiceRequest(request,env,{identity,now:now(),readJSON:()=>readJSON(request)});
             if(response)return secure(response,{api});
+          }
+          if (url.pathname.startsWith('/api/work/')) {
+            if (!['GET', 'HEAD'].includes(request.method)) requireSameOrigin(request, url, { required: true });
+            return secure(await handleWorkRequest(request, env.DB, { identity, now: now(), readJSON: () => readJSON(request) }), { api });
           }
           if (url.pathname.startsWith('/api/learning/')) {
             if (!['GET', 'HEAD'].includes(request.method)) requireSameOrigin(request, url, { required: true });
