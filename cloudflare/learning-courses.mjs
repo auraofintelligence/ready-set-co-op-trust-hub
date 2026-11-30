@@ -32,7 +32,7 @@ function gate(identity, now, site, access) {
   const permission = {
     staff: `(actor.webmaster=1 OR ${siteRole})`,
     webmaster: 'actor.webmaster=1',
-    learn: `(v.audience='account' OR ${siteRole})`
+    learn: `(actor.webmaster=1 OR v.audience='account' OR ${siteRole})`
   }[access];
   const session = identity.sessionHash
     ? " AND EXISTS (SELECT 1 FROM member_sessions session WHERE session.token_hash=? AND session.account_id=actor.id AND session.expires_at>? AND session.auth_version=actor.auth_version)"

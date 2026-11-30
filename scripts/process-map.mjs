@@ -135,7 +135,7 @@ export const accessRoles = [
   ['participant', 'Account holder', 'Take courses open to all account holders and manage your details, checks and applications.'],
   ['group-member', 'Group participant', 'Open private notices and take courses available to people with access to your group.'],
   ['committee', 'Group committee', 'Manage the group assigned to you. A Webmaster records the access grant.'],
-  ['webmaster', 'Webmaster', 'Manage accounts, course audiences, published roles, evidence review and group access. Take courses through the participant view.'],
+  ['webmaster', 'Webmaster', 'Manage accounts, course audiences, published roles, evidence review and group access. Preview drafts from any group in Course builder and test any released course in the participant view.'],
 ];
 
 export const accessTools = [
@@ -143,7 +143,7 @@ export const accessTools = [
   ['Own profile, checks, applications and security', ['participant', 'group-member', 'committee', 'webmaster']],
   ['Released courses open to all account holders', ['participant', 'group-member', 'committee', 'webmaster']],
   ['Private group notices for the groups you can see', ['group-member', 'committee', 'webmaster']],
-  ['Released courses for a group you belong to', ['group-member', 'committee']],
+  ['Released group courses', ['group-member', 'committee', 'webmaster']],
   ['Group applications, notices and linked governance records', ['committee', 'webmaster']],
   ['Group course drafts and practical assessments where enabled', ['committee', 'webmaster']],
   ['Account access, local group listings and invitations', ['webmaster']],
@@ -154,7 +154,7 @@ export const accessTools = [
 
 export const standingRules = [
   'During the pilot, Luke Hayes, trading as Strange But True, operates the site and the Webmaster handles access, reviews and referrals, so there is one simple place where decisions happen. Once the co-op forms, members would decide which of these move to their board, officers and group committees. Each handover is recorded with its original operator, the receiving co-op, what moves, consent and the date it takes effect.',
-  'An account opens your own tools and courses released to all account holders. Group courses require access to the named group. Acting or deputy duties need an explicit access grant.',
+  'An account opens your own tools and courses released to all account holders. Group courses open to people with access to that group and to the Webmaster for troubleshooting. Acting or deputy duties need an explicit access grant.',
   'Employers keep payroll and employment records. Volunteer hosts keep their own volunteer, safety and screening registers. A training provider keeps formal student and assessment records.',
   'The portal records evidence decisions and when they were made. Keep passport scans, bank details and tax file numbers in the appropriate authorised system.',
   'A check can expire before its record is due for disposal. Retention depends on the reason for keeping the record, who holds it and when its clock starts.',

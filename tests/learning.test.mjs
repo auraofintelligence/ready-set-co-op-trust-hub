@@ -266,7 +266,6 @@ test('PLFC staff publish privately and learners progress through a revised pract
       VALUES (?,?,?,?,?,?,?)`).run(site,account.accountId,role,NOW,NOW,'test',crypto.randomUUID());
   }
   grant(f.member,'participant');
-  grant(f.admin,'committee');
   assert.equal((await f.call('/courses', 'GET', undefined, null)).status,401);
   assert.deepEqual((await saved(await f.call('/courses'))).courses, []);
   assert.equal((await f.call(target)).status,404);
@@ -279,6 +278,7 @@ test('PLFC staff publish privately and learners progress through a revised pract
   const versionPath = `/course-staff/drafts/${course}/1`;
   await saved(await f.call(versionPath, 'PATCH', { action:'publish',editVersion:draft.editVersion }, f.admin));
   assert.equal((await saved(await f.call('/courses'))).courses.length,1);
+  assert.deepEqual((await saved(await f.call('/courses','GET',undefined,f.admin))).courses.map(item => item.id),[course]);
   assert.deepEqual((await saved(await f.call('/courses','GET',undefined,f.other))).courses,[]);
   assert.equal((await f.call(target,'GET',undefined,f.other)).status,404);
   const enrolled = (await saved(await f.call(target + '/enrol','POST',{}))).course;
@@ -311,6 +311,18 @@ test('PLFC staff publish privately and learners progress through a revised pract
   const exported = await f.ownExport();
   assert.deepEqual(exported.practicals.map(p => p.status),['revise','passed']);
   assert.equal(exported.enrolments[0].progress.length,enrolled.lessons.length);
+
+  const { course: webmasterCourse } = await saved(await f.call(target + '/enrol','POST',{},f.admin));
+  assert.notEqual(webmasterCourse.enrolmentId,enrolled.enrolmentId);
+  assert.ok(webmasterCourse.lessons[0].body);
+  assert.deepEqual(webmasterCourse.progress,[]);
+  for (const [index,lesson] of draft.lessons.entries()) {
+    const answers = Object.fromEntries(lesson.questions.map(question => [question.id,question.correct_choice_id]));
+    await saved(await f.call(target + '/progress','POST',{number:index+1,answers},f.admin));
+  }
+  await saved(await f.call(target + '/practical','POST',practical,f.admin));
+  const ownPractical = await f.call(`/course-staff/practical/${webmasterCourse.enrolmentId}/1`,'PATCH',{decision:'passed',feedback:''},f.admin);
+  assert.equal(ownPractical.status,403);
 
   await saved(await f.call(versionPath,'PATCH',{action:'revise'},f.admin));
   const secondPath = `/course-staff/drafts/${course}/2`;

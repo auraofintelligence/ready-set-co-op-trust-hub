@@ -723,6 +723,9 @@
 
   async function loadCourses(page = 1) {
     const result = await courseApi(`courses?page=${page}`);
+    const emptyMessage = state.identity?.webmaster
+      ? 'There are no published courses yet. Go back to administration and open Course builder to preview drafts from any training group.'
+      : 'Published courses open to all account holders or to your groups will appear here.';
     renderLearningPage('portal-courses-catalogue', page, result.more, result.courses, item => {
       const card = record(item.title, undefined, 'h5');
       card.classList.add('course-learner-card');
@@ -743,7 +746,7 @@
         drawCourse((await courseApi(courseSlug(item))).course);
       }))));
       return card;
-    }, loadCourses, 'Published courses open to all account holders or to your groups will appear here.', appendCourseCard);
+    }, loadCourses, emptyMessage, appendCourseCard);
   }
 
   function lessonMedia(container, course, lesson, number) {
