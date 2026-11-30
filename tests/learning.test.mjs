@@ -322,6 +322,41 @@ test('PLFC staff publish privately and learners progress through a revised pract
   assert.equal((await saved(await f.call('/completions'))).completions[0].revision,1);
 });
 
+test('an account-wide release is available without group access while group releases stay private', async t => {
+  const f = fixture(t);
+  const course = 'intro-guest-services';
+  const site = 'ready-setco-training';
+  const draft = `/course-staff/drafts/${course}/1`;
+  const target = `/courses/${course}/1`;
+  f.sqlite.prepare(`INSERT INTO member_site_roles (site_id,account_id,role,created_at,updated_at,updated_by,write_id)
+    VALUES (?,?,'committee',?,?,?,?)`).run(site,f.other.accountId,NOW,NOW,f.admin.accountId,crypto.randomUUID());
+  const { total } = f.sqlite.prepare(`SELECT count(*) AS total FROM learning_course_versions v JOIN learning_courses c ON c.id=v.course_id
+    WHERE v.audience='account' AND v.state='draft' AND c.site_id=?`).get(site);
+  assert.equal(total,41);
+  const entry = f.sqlite.prepare('SELECT audience,edit_version AS editVersion FROM learning_course_versions WHERE course_id=? AND revision=1').get(course);
+  assert.equal(entry.audience,'account');
+  const release = { action:'publish',editVersion:entry.editVersion };
+  assert.equal((await f.call(target)).status,404);
+  assert.equal((await f.call(draft,'PATCH',release,f.other)).status,403);
+  await saved(await f.call(draft,'PATCH',release,f.admin));
+  assert.equal((await f.call(target,'GET',undefined,null)).status,401);
+  for (const account of [f.member,f.admin]) {
+    const { courses } = await saved(await f.call('/courses','GET',undefined,account));
+    assert.deepEqual(courses.map(item => [item.id,item.audience]),[[course,'account']]);
+    const { course: enrolled } = await saved(await f.call(target+'/enrol','POST',{},account));
+    assert.ok(enrolled.enrolmentId);
+  }
+  assert.equal((await f.call('/courses/plfc-officer-handover/1')).status,404);
+  await saved(await f.call(draft,'PATCH',{ action:'revise' },f.admin));
+  const second = `/course-staff/drafts/${course}/2`;
+  const { title,description,lessons_json,practical } = f.sqlite.prepare(
+    'SELECT title,description,lessons_json,practical FROM learning_course_versions WHERE course_id=? AND revision=2'
+  ).get(course);
+  assert.equal((await f.call(second,'PATCH',{ action:'save',editVersion:1,title,description,
+    lessons:JSON.parse(lessons_json),practical,audience:'group' },f.other)).status,403);
+  assert.throws(() => f.sqlite.prepare("UPDATE learning_course_versions SET audience='group' WHERE course_id=? AND revision=1").run(course),/versioned/);
+});
+
 test('course builder saves draft content and rejects stale changes and unrelated staff', async t => {
   const f = fixture(t);
   const siteId = 'plfc-training';
@@ -398,4 +433,19 @@ test('lesson media stays private and practice is checked before progress is writ
   f.sqlite.prepare('UPDATE member_site_roles SET role=? WHERE account_id=?').run('none',f.member.accountId);
   assert.equal((await f.call(screenshot)).status,404);
   assert.equal((await f.call(captionPath)).status,404);
+
+  await saved(await f.call(`${staffDraft}/${courseId}/1`,'PATCH',{action:'revise'},f.admin));
+  const second = `${staffDraft}/${courseId}/2`;
+  await saved(await f.call(second,'PATCH',{action:'save',editVersion:1,title:draft.title,description:draft.description,
+    lessons:draft.lessons,practical:draft.practical,audience:'account'},f.admin));
+  await saved(await f.call(second,'PATCH',{action:'publish',editVersion:2},f.admin));
+  const open = `/courses/${courseId}/2`;
+  assert.equal((await f.call(open+'/captions/1')).status,404);
+  await saved(await f.call(open+'/enrol','POST',{}));
+  assert.equal(await (await f.call(open+'/captions/1')).text(),captions);
+  assert.equal((await f.call(screenshot,'HEAD')).status,200);
+  assert.equal((await f.call(captionPath)).status,404);
+  await saved(await f.call(open+'/progress','POST',{number:1,answers:{'q-01':'a'}}));
+  const practical = await saved(await f.call(open+'/practical','POST',{response:'Record the owner and deadline.',previousAttempt:0}));
+  assert.equal(practical.course.assessment.status,'submitted');
 });

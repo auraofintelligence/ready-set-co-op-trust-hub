@@ -222,7 +222,7 @@ test('members start a private course, mark a lesson and submit the practical fro
     { response:'A fictional handover with named actions.',previousAttempt:0 });
 });
 
-test('the Webmaster can edit a PLFC draft and publish from the scoped course builder', async t => {
+test('the Webmaster can choose an audience and publish from the course builder', async t => {
   const draft = { id:'plfc-officer-handover',category:'committee',revision:1,title:'PLFC handover',description:'Prepare for an officer handover.',
     state:'draft',editVersion:1,lessons:[
       {title:'Handover list',body:'Read the minutes.'},{title:'First week',body:'Check the open actions.'}
@@ -235,7 +235,7 @@ test('the Webmaster can edit a PLFC draft and publish from the scoped course bui
     if (path === '/api/learning/course-staff/groups/plfc-training') return json({group,versions:[draft,tour],categories,queue:[]});
     if (path === '/api/learning/course-staff/drafts/plfc-officer-handover/1') {
       assert.equal(body.editVersion,draft.editVersion);
-      if (body.action === 'save') { draft.title = body.title; draft.editVersion++; }
+      if (body.action === 'save') { draft.title = body.title; draft.audience = body.audience; draft.editVersion++; }
       if (body.action === 'publish') draft.state = 'published';
       return json({id:draft.id,revision:1});
     }
@@ -254,10 +254,13 @@ test('the Webmaster can edit a PLFC draft and publish from the scoped course bui
   const control = label => [...editor.querySelectorAll('button')].find(button => button.textContent === label);
   const lessons = [...editor.querySelectorAll('.course-lesson-piece')];
   assert.deepEqual(lessons.map(lesson => lesson.hidden),[false,true]);
-  assert.equal(editor.querySelector('details, select'),null);
+  assert.equal(editor.querySelector('details, select:not([name="audience"])'),null);
   editor.querySelector('button[aria-label="Lesson 2, First week"]').click();
   assert.deepEqual(lessons.map(lesson => lesson.hidden),[true,false]);
   control('Course details').click();
+  const audience = form.elements.namedItem('audience');
+  assert.equal(audience.value,'group');
+  f.set(form,'audience','account');
   f.set(form,'title','PLFC officer handover');
   control('Save draft').click();
   await f.idle();
@@ -266,9 +269,11 @@ test('the Webmaster can edit a PLFC draft and publish from the scoped course bui
   assert.match(editor.textContent,/Draft saved/);
   control('Preview as a learner').click();
   assert.equal(form.querySelector('.course-workspace').hidden,true);
-  control('Publish to this group').click();
+  assert.equal(draft.audience,'account');
+  control('Publish to all account holders').click();
   await f.idle();
   assert.match(versions.textContent,/Published/);
+  assert.match(versions.textContent,/All account holders/);
 });
 
 test('the lesson editor exports a portable prompt and imports AI text and questions into the draft', async t => {

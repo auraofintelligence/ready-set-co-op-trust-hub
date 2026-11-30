@@ -60,7 +60,7 @@ function accessMap() {
     '<section><h2>Group and organiser tools</h2>' + tabs(portalTabs.officers) + '<p>' +
     link('manage.html', pageLabel('manage.html')) + ' opens for authorised organisers and committee accounts with linked governance access.</p></section></div>';
   const table = '<section class="process-access"><h2>Which tools open for each role?</h2><div class="process-table-region" tabindex="0" role="region" aria-label="Access table">' +
-    '<table><caption>Access depends on the group or responsibility assigned to the account</caption><thead><tr><th scope="col">Tools</th>' +
+    '<table><caption>Some tools open with an account. Others require group access or an assigned role.</caption><thead><tr><th scope="col">Tools</th>' +
     accessRoles.map(([, label]) => '<th scope="col">' + escape(label) + '</th>').join('') +
     '</tr></thead><tbody>' + accessTools.map(([tool, roles]) => '<tr><th scope="row">' + escape(tool) + '</th>' +
       accessRoles.map(([id]) => roles.includes(id) ? '<td data-access="yes"><span aria-hidden="true">✓</span><span class="process-visually-hidden">Available</span></td>' :

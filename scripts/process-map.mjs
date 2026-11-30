@@ -132,15 +132,16 @@ export const portalTabs = {
 
 export const accessRoles = [
   ['visitor', 'Visitor', 'Use the public site, try a lesson and send an enquiry.'],
-  ['participant', 'Account holder', 'Work on your own details, learning, checks and applications.'],
-  ['group-member', 'Group participant', 'Open the private notices and released courses for your group.'],
+  ['participant', 'Account holder', 'Take courses open to all account holders and manage your details, checks and applications.'],
+  ['group-member', 'Group participant', 'Open private notices and take courses available to people with access to your group.'],
   ['committee', 'Group committee', 'Manage the group assigned to you. A Webmaster records the access grant.'],
-  ['webmaster', 'Webmaster', 'Manage accounts, published roles, evidence review and group access.'],
+  ['webmaster', 'Webmaster', 'Manage accounts, course audiences, published roles, evidence review and group access. Take courses through the participant view.'],
 ];
 
 export const accessTools = [
   ['Public guides, sample lesson and enquiries', ['visitor', 'participant', 'group-member', 'committee', 'webmaster']],
   ['Own profile, checks, applications and security', ['participant', 'group-member', 'committee', 'webmaster']],
+  ['Released courses open to all account holders', ['participant', 'group-member', 'committee', 'webmaster']],
   ['Private group notices for the groups you can see', ['group-member', 'committee', 'webmaster']],
   ['Released courses for a group you belong to', ['group-member', 'committee']],
   ['Group applications, notices and linked governance records', ['committee', 'webmaster']],
@@ -153,7 +154,7 @@ export const accessTools = [
 
 export const standingRules = [
   'During the pilot, Luke Hayes, trading as Strange But True, operates the site and the Webmaster handles access, reviews and referrals, so there is one simple place where decisions happen. Once the co-op forms, members would decide which of these move to their board, officers and group committees. Each handover is recorded with its original operator, the receiving co-op, what moves, consent and the date it takes effect.',
-  'An account opens your own tools. Group access is assigned for a named group. Acting or deputy duties need an explicit access grant.',
+  'An account opens your own tools and courses released to all account holders. Group courses require access to the named group. Acting or deputy duties need an explicit access grant.',
   'Employers keep payroll and employment records. Volunteer hosts keep their own volunteer, safety and screening registers. A training provider keeps formal student and assessment records.',
   'The portal records evidence decisions and when they were made. Keep passport scans, bank details and tax file numbers in the appropriate authorised system.',
   'A check can expire before its record is due for disposal. Retention depends on the reason for keeping the record, who holds it and when its clock starts.',
@@ -188,7 +189,7 @@ export const workflows = [
     ['Read the group notices or follow up on your application', 'participant'],
   ] },
   { id: 'learn', title: 'Take a short course', branch: 'learn', href: 'portal.html?view=learning', keywords: 'study training course lesson questions completion experience', steps: [
-    ['Open a course available to you', 'participant'],
+    ['Choose a course open to all account holders or to a group you can access', 'participant'],
     ['Work through the lessons and any required practice', 'participant'],
     ['Review practical work where a sign-off is required', 'assessor'],
     ['Show the completion in your profile when the requirements are met', 'site'],
@@ -226,11 +227,12 @@ export const workflows = [
     ['Accept the invitation and set up sign-in if needed', 'participant'],
     ['Open tools for the assigned group', 'site'],
   ] },
-  { id: 'publish-course', title: 'Build a course for a group', branch: 'learn', href: 'portal.html#panel-course-staff', keywords: 'author editor publish quiz course builder video assessment', steps: [
+  { id: 'publish-course', title: 'Build and publish a course', branch: 'learn', href: 'portal.html#panel-course-staff', keywords: 'author editor publish quiz course builder video assessment audience account holder', steps: [
     ['Create a draft in the learning group', 'committee'],
     ['Add lessons, guides and checks that fit the topic', 'committee'],
     ['Preview the learning and confirm it is ready', 'committee'],
-    ['Release the approved version to the group', 'committee'],
+    ['For a group course, publish to people with group access', 'committee'],
+    ['For a course open to all account holders, set the audience and publish', 'webmaster'],
   ] },
   { id: 'group-notice', title: 'Share a group notice', branch: 'groups', href: 'portal.html#panel-committee', keywords: 'post bulletin edit archive notice group committee', steps: [
     ['Choose the group you manage', 'committee'],
@@ -281,7 +283,7 @@ export const workflows = [
 export const branches = [
   ['start', 'Get started', 'Find your way in, try a lesson or ask a question.'],
   ['work', 'Work & volunteer', 'See what a role requires, get checked and take the next step.'],
-  ['learn', 'Learn & teach', 'Take short courses or build training for a group.'],
+  ['learn', 'Learn & teach', 'Take a short course or build training for a group or all account holders.'],
   ['groups', 'Run a group', 'Find group tools, committee access and the co-op formation work.'],
 ];
 

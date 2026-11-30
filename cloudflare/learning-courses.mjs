@@ -29,7 +29,11 @@ function gate(identity, now, site, access) {
   const roles = access === 'staff' ? "'committee'" : "'participant','committee'";
   const siteRole = `EXISTS (SELECT 1 FROM member_site_roles role
     WHERE role.account_id=actor.id AND role.site_id=${site} AND role.role IN (${roles}))`;
-  const permission = access === 'staff' ? `(actor.webmaster=1 OR ${siteRole})` : siteRole;
+  const permission = {
+    staff: `(actor.webmaster=1 OR ${siteRole})`,
+    webmaster: 'actor.webmaster=1',
+    learn: `(v.audience='account' OR ${siteRole})`
+  }[access];
   const session = identity.sessionHash
     ? " AND EXISTS (SELECT 1 FROM member_sessions session WHERE session.token_hash=? AND session.account_id=actor.id AND session.expires_at>? AND session.auth_version=actor.auth_version)"
     : '';
@@ -40,7 +44,7 @@ function gate(identity, now, site, access) {
 }
 
 const courseSelect = `c.id,c.site_id AS siteId,c.category_id AS category,c.provider_name AS provider,
-  v.revision,v.title,v.description,v.state,v.lessons_json,v.practical,v.edit_version AS editVersion,v.published_at AS publishedAt`;
+  v.revision,v.title,v.description,v.state,v.audience,v.lessons_json,v.practical,v.edit_version AS editVersion,v.published_at AS publishedAt`;
 
 function courseFrom(row) {
   const { lessons_json, ...course } = row;
@@ -50,7 +54,7 @@ function courseFrom(row) {
 async function catalogue(db, identity, now, currentPage) {
   const learner = gate(identity, now, 'c.site_id', 'learn');
   const rows = (await db.prepare(`SELECT c.id,c.category_id AS category,g.name AS categoryName,c.provider_name AS provider,
-      v.revision,v.title,v.description,e.id AS enrolmentId,p.status AS practicalStatus,
+      v.revision,v.title,v.description,v.audience,e.id AS enrolmentId,p.status AS practicalStatus,
       v.practical<>'' AS requiresAssessment, completion.completed_at AS completedAt,
       (SELECT COUNT(*) FROM learning_lesson_progress l WHERE l.enrolment_id=e.id) AS lessonsDone,
       json_array_length(v.lessons_json) AS lessonCount
@@ -105,6 +109,7 @@ async function completeLesson(db, identity, now, course, data) {
   const learner = gate(identity, now, 'c.site_id', 'learn');
   const row = await db.prepare(`INSERT INTO learning_lesson_progress (enrolment_id,lesson_number,completed_at)
     SELECT e.id,?,? FROM learning_enrolments e JOIN learning_courses c ON c.id=e.course_id
+    JOIN learning_course_versions v ON v.course_id=e.course_id AND v.revision=e.revision
     WHERE e.id=? AND e.account_id=? AND ${learner.sql}
     ON CONFLICT (enrolment_id,lesson_number) DO NOTHING RETURNING lesson_number`)
     .bind(number, now, course.enrolmentId, identity.accountId, ...learner.values).first();
@@ -124,6 +129,7 @@ async function submitPractical(db, identity, now, course, data) {
   const learner = gate(identity, now, 'c.site_id', 'learn');
   const row = await db.prepare(`INSERT INTO learning_practicals (enrolment_id,attempt,response,submitted_at)
     SELECT e.id,?,?,? FROM learning_enrolments e JOIN learning_courses c ON c.id=e.course_id
+    JOIN learning_course_versions v ON v.course_id=e.course_id AND v.revision=e.revision
     WHERE e.id=? AND e.account_id=? AND ${learner.sql}
     AND ((?=0 AND NOT EXISTS (SELECT 1 FROM learning_practicals p WHERE p.enrolment_id=e.id)) OR
       EXISTS (SELECT 1 FROM learning_practicals p WHERE p.enrolment_id=e.id AND p.attempt=? AND p.status='revise'
@@ -181,6 +187,15 @@ function draftFields(data) {
   return { title,description,practical,lessons: JSON.stringify(lessons) };
 }
 
+function draftAudience(data, identity, current = 'group') {
+  if (!Object.hasOwn(data, 'audience')) return current;
+  if (!['group','account'].includes(data.audience)) fail(400, 'course_fields', 'Choose who can take this course.');
+  if (data.audience !== current && !identity.webmaster) {
+    fail(403, 'course_audience_permission', 'The Webmaster manages course audiences.');
+  }
+  return data.audience;
+}
+
 async function confirmScreenshots(db, siteId, lessonsJson) {
   const screenshots = [...new Set(JSON.parse(lessonsJson).flatMap(lesson => lesson.screenshot ? [lesson.screenshot.id] : []))];
   if (!screenshots.length) return;
@@ -190,10 +205,11 @@ async function confirmScreenshots(db, siteId, lessonsJson) {
 }
 
 async function startDraft(db, identity, now, data) {
-  fields(data, ['id','siteId','category','title','description','lessons','practical']);
+  fields(data, ['id','siteId','category','title','description','lessons','practical','audience']);
   const siteId = id(data.siteId), courseId = id(data.id, UUID), category = id(data.category);
   const draft = draftFields(data);
-  const staff = gate(identity, now, 's.id', 'staff');
+  const audience = draftAudience(data, identity);
+  const staff = gate(identity, now, 's.id', audience === 'account' ? 'webmaster' : 'staff');
   if (!(await db.prepare(`SELECT s.id FROM member_sites s WHERE s.id=? AND ${staff.sql}`).bind(siteId,...staff.values).first())) missing();
   await confirmScreenshots(db,siteId,draft.lessons);
   if (!(await db.prepare('SELECT id FROM learning_categories WHERE id=?').bind(category).first())) {
@@ -203,36 +219,37 @@ async function startDraft(db, identity, now, data) {
     db.prepare(`INSERT INTO learning_courses (id,category_id,site_id,provider_name)
       SELECT ?,?,s.id,s.name FROM member_sites s WHERE s.id=? AND ${staff.sql} ON CONFLICT (id) DO NOTHING RETURNING id`)
       .bind(courseId, category, siteId, ...staff.values),
-    db.prepare(`INSERT INTO learning_course_versions (course_id,revision,state,title,description,lessons_json,practical,edited_by)
-      SELECT c.id,1,'draft',?,?,?,?,? FROM learning_courses c JOIN member_sites s ON s.id=c.site_id
+    db.prepare(`INSERT INTO learning_course_versions (course_id,revision,state,title,description,lessons_json,practical,edited_by,audience)
+      SELECT c.id,1,'draft',?,?,?,?,?,? FROM learning_courses c JOIN member_sites s ON s.id=c.site_id
       WHERE c.id=? AND c.site_id=? AND c.category_id=? AND ${staff.sql}
       AND NOT EXISTS (SELECT 1 FROM learning_course_versions WHERE course_id=c.id) RETURNING revision`)
-      .bind(draft.title,draft.description,draft.lessons,draft.practical,identity.accountId,courseId,siteId,category,...staff.values)
+      .bind(draft.title,draft.description,draft.lessons,draft.practical,identity.accountId,audience,courseId,siteId,category,...staff.values)
   ]);
   if (!created.results.length && !version.results.length) {
-    const existing = await db.prepare(`SELECT v.title,v.description,v.lessons_json,v.practical FROM learning_courses c
+    const existing = await db.prepare(`SELECT v.title,v.description,v.lessons_json,v.practical,v.audience FROM learning_courses c
       JOIN member_sites s ON s.id=c.site_id JOIN learning_course_versions v ON v.course_id=c.id
       WHERE c.id=? AND c.site_id=? AND c.category_id=? AND v.revision=1 AND ${staff.sql}`)
       .bind(courseId,siteId,category,...staff.values).first();
     if (!existing || existing.title !== draft.title || existing.description !== draft.description ||
-        existing.lessons_json !== draft.lessons || existing.practical !== draft.practical) conflict();
+        existing.lessons_json !== draft.lessons || existing.practical !== draft.practical || existing.audience !== audience) conflict();
   }
   return okay({ id: courseId, revision: 1 });
 }
 
 async function editDraft(db, identity, now, courseId, revision, data) {
-  fields(data, ['action','editVersion','title','description','lessons','practical']);
+  fields(data, ['action','editVersion','title','description','lessons','practical','audience']);
   const staff = gate(identity, now, 'c.site_id', 'staff');
   const existing = await db.prepare(`SELECT ${courseSelect} FROM learning_courses c JOIN learning_course_versions v ON v.course_id=c.id
     WHERE c.id=? AND v.revision=? AND ${staff.sql}`).bind(courseId,revision,...staff.values).first();
   if (!existing) missing();
   const access = `EXISTS (SELECT 1 FROM learning_courses c WHERE c.id=? AND ${staff.sql})`;
   const args = [courseId,...staff.values];
+  const webmaster = gate(identity, now, 'c.site_id', 'webmaster');
   if (data.action === 'revise') {
     if (existing.state !== 'published') conflict();
     const result = await db.prepare(`INSERT INTO learning_course_versions
-      (course_id,revision,state,title,description,lessons_json,practical,edited_by)
-      SELECT course_id,revision+1,'draft',title,description,lessons_json,practical,?
+      (course_id,revision,state,title,description,lessons_json,practical,edited_by,audience)
+      SELECT course_id,revision+1,'draft',title,description,lessons_json,practical,?,audience
       FROM learning_course_versions WHERE course_id=? AND revision=? AND state='published' AND ${access}
       ON CONFLICT (course_id,revision) DO NOTHING RETURNING revision`).bind(identity.accountId,courseId,revision,...args).first();
     if (!result) conflict();
@@ -242,21 +259,28 @@ async function editDraft(db, identity, now, courseId, revision, data) {
   if (existing.state !== 'draft' || expected !== existing.editVersion) conflict();
   if (data.action === 'save') {
     const draft = draftFields(data);
+    const audience = draftAudience(data, identity, existing.audience);
     await confirmScreenshots(db,existing.siteId,draft.lessons);
-    const saved = await db.prepare(`UPDATE learning_course_versions SET title=?,description=?,lessons_json=?,practical=?,
-      edit_version=edit_version+1,edited_by=? WHERE course_id=? AND revision=? AND state='draft' AND edit_version=? AND ${access} RETURNING revision`)
-      .bind(draft.title,draft.description,draft.lessons,draft.practical,identity.accountId,courseId,revision,expected,...args).first();
+    const saved = await db.prepare(`UPDATE learning_course_versions SET title=?,description=?,lessons_json=?,practical=?,audience=?,
+      edit_version=edit_version+1,edited_by=? WHERE course_id=? AND revision=? AND state='draft' AND edit_version=?
+      AND ${access} AND (audience=? OR ${webmaster.sql}) RETURNING revision`)
+      .bind(draft.title,draft.description,draft.lessons,draft.practical,audience,identity.accountId,
+        courseId,revision,expected,...args,audience,...webmaster.values).first();
     if (!saved) conflict();
   } else if (data.action === 'publish') {
+    const open = existing.audience === 'account';
+    if (open && !identity.webmaster) fail(403, 'course_audience_permission', 'The Webmaster publishes courses for all account holders.');
+    const publishAccess = open ? `${access} AND ${webmaster.sql}` : access;
+    const publishArgs = open ? [...args,...webmaster.values] : args;
     const draft = draftFields(courseFrom(existing));
     await confirmScreenshots(db,existing.siteId,draft.lessons);
     const [ , released] = await db.batch([
-      db.prepare(`UPDATE learning_course_versions SET state='retired' WHERE course_id=? AND state='published' AND ${access}
+      db.prepare(`UPDATE learning_course_versions SET state='retired' WHERE course_id=? AND state='published' AND ${publishAccess}
         AND EXISTS (SELECT 1 FROM learning_course_versions WHERE course_id=? AND revision=? AND state='draft' AND edit_version=?)`)
-        .bind(courseId,...args,courseId,revision,expected),
+        .bind(courseId,...publishArgs,courseId,revision,expected),
       db.prepare(`UPDATE learning_course_versions SET state='published',published_by=?,published_at=?
-        WHERE course_id=? AND revision=? AND state='draft' AND edit_version=? AND ${access} RETURNING revision`)
-        .bind(identity.accountId,now,courseId,revision,expected,...args)
+        WHERE course_id=? AND revision=? AND state='draft' AND edit_version=? AND ${publishAccess} RETURNING revision`)
+        .bind(identity.accountId,now,courseId,revision,expected,...publishArgs)
     ]);
     if (!released.results.length) conflict();
   } else fail(400, 'course_fields', 'Choose a course action.');
@@ -298,14 +322,14 @@ async function uploadScreenshot(db, identity, now, siteId, screenshotId, request
 
 async function courseScreenshot(db, identity, now, screenshotId, head) {
   const staff = gate(identity,now,'a.site_id','staff');
-  const learner = gate(identity,now,'a.site_id','learn');
+  const learner = gate(identity,now,'c.site_id','learn');
   const row = await db.prepare(`SELECT a.mime,a.byte_count${head ? '' : ',a.content_base64'} FROM learning_screenshots a
-    WHERE a.id=? AND (${staff.sql} OR (${learner.sql} AND EXISTS (
+    WHERE a.id=? AND (${staff.sql} OR EXISTS (
       SELECT 1 FROM learning_enrolments e JOIN learning_courses c ON c.id=e.course_id
       JOIN learning_course_versions v ON v.course_id=e.course_id AND v.revision=e.revision
       JOIN json_each(v.lessons_json) lesson ON json_extract(lesson.value,'$.screenshot.id')=a.id
-      WHERE e.account_id=? AND c.site_id=a.site_id AND v.state IN ('published','retired')
-    )))`).bind(screenshotId,...staff.values,...learner.values,identity.accountId).first();
+      WHERE e.account_id=? AND c.site_id=a.site_id AND v.state IN ('published','retired') AND ${learner.sql}
+    ))`).bind(screenshotId,...staff.values,identity.accountId,...learner.values).first();
   if (!row) missing();
   const body = head ? null : Uint8Array.from(atob(row.content_base64), char => char.charCodeAt(0));
   return new Response(body,{headers:{ 'Content-Type':row.mime,'Content-Length':String(row.byte_count) }});

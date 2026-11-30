@@ -717,6 +717,10 @@
     $('tab-course-staff').hidden = true;
   }
 
+  function courseAudienceLabel(audience) {
+    return audience === 'account' ? 'All account holders' : 'Group access required';
+  }
+
   async function loadCourses(page = 1) {
     const result = await courseApi(`courses?page=${page}`);
     renderLearningPage('portal-courses-catalogue', page, result.more, result.courses, item => {
@@ -724,6 +728,7 @@
       card.classList.add('course-learner-card');
       card.prepend(courseSprite(courseArtwork(item)));
       card.append(node('p', `${item.provider} · ${item.categoryName} · Version ${item.revision}`, 'portal-hint'));
+      card.append(node('p', courseAudienceLabel(item.audience), 'portal-hint'));
       card.append(node('p', item.description));
       if (item.completedAt) card.append(badge(item.requiresAssessment ? 'Assessed and completed' : 'Guide completed', 'passed'));
       else if (item.practicalStatus) card.append(badge(practicalStates[item.practicalStatus], item.practicalStatus));
@@ -738,7 +743,7 @@
         drawCourse((await courseApi(courseSlug(item))).course);
       }))));
       return card;
-    }, loadCourses, 'Courses will appear here when your training group publishes them.', appendCourseCard);
+    }, loadCourses, 'Published courses open to all account holders or to your groups will appear here.', appendCourseCard);
   }
 
   function lessonMedia(container, course, lesson, number) {
@@ -973,6 +978,7 @@
       status.append(badge(`${item.state === 'draft' ? 'Draft' : 'Published'} · Version ${item.revision}`, item.state));
       card.append(art,status,node('h5',item.title),
         node('p', `${item.lessons.length} ${item.lessons.length === 1 ? 'lesson' : 'lessons'} · ${item.practical ? 'Assessed course' : 'Read-through guide'}`, 'portal-hint'));
+      card.append(node('p', courseAudienceLabel(item.audience), 'portal-hint'));
       card.append(node('p', item.description));
       const controls = [button(item.state === 'draft' ? 'Edit draft' : 'Preview course', () => openCourseEditor(item), 'primary')];
       if (item.state === 'published') {
@@ -1392,6 +1398,21 @@
     settings.append(node('h3','Course details'),courseField('title','Course title',140,0,item?.title),
       courseField('description','What will people learn?',360,3,item?.description));
     if (category) settings.append(category);
+    if (state.identity.webmaster) {
+      const label = node('label','Who can take this course?');
+      const audience = node('select');
+      audience.name = 'audience';
+      for (const scope of ['group','account']) {
+        const option = node('option',scope === 'group' ? 'People with access to this group' : courseAudienceLabel(scope));
+        option.value = scope;
+        audience.append(option);
+      }
+      audience.value = item?.audience ?? 'group';
+      label.append(audience);
+      settings.append(label);
+    } else {
+      settings.append(node('p',courseAudienceLabel(item?.audience),'portal-hint'));
+    }
     const practical = node('section',undefined,'course-work-paper course-field-stack');
     practical.append(node('h3','Practical task'),node('p','Add a task and what the assessor should check for an assessed course. Leave the task blank for a read-through guide.','portal-hint'),
       courseField('practical','What should learners do, and what will you look for?',1200,7,item?.practical,false));
@@ -1469,6 +1490,7 @@
     }
     function readDraft() {
       return {title:value(form,'title'),description:value(form,'description'),practical:value(form,'practical'),
+        ...(state.identity.webmaster ? {audience:value(form,'audience')} : {}),
         lessons:[...lessons.children].map(lesson => lesson.readLesson())};
     }
     function togglePreview() {
@@ -1488,21 +1510,24 @@
         }));
       } catch (error) { setStatus(error.message,'error'); return; }
       const view = previewCourse({ ...saved,...draft },Math.max(0,[...lessons.children].indexOf(active)));
-      const publish = button('Publish to this group',() => {
-        if (!saved || courses.editorDirty) return;
-        const group = courses.groups.find(item => item.id === courses.site)?.name ?? 'this group';
-        if (!window.confirm(`Publish version ${saved.revision} to ${group}?`)) return;
+      const broad = (draft.audience ?? saved?.audience) === 'account';
+      const target = broad ? 'all account holders' : courses.groups.find(item => item.id === courses.site)?.name ?? 'this group';
+      const needsWebmaster = broad && !state.identity.webmaster;
+      const publish = button(broad ? 'Publish to all account holders' : 'Publish to this group',() => {
+        if (!saved || courses.editorDirty || needsWebmaster) return;
+        if (!window.confirm(`Publish version ${saved.revision} to ${target}?`)) return;
         run(async () => {
           await courseApi(draftSlug(saved),{method:'PATCH',data:{action:'publish',editVersion:saved.editVersion}});
           closeCourseEditor();
           await loadCourseStaff();
           $('course-builder-title').focus();
-        },'Course published to the selected group.');
+        },`Course published to ${target}.`);
       },'primary');
-      publish.disabled = !saved || courses.editorDirty;
-      const comment = publish.disabled ? node('p','Save the draft before publishing.','portal-hint') : null;
+      publish.disabled = !saved || courses.editorDirty || needsWebmaster;
+      const comment = needsWebmaster ? 'The Webmaster publishes courses for all account holders.' :
+        publish.disabled ? 'Save the draft before publishing.' : '';
       preview.replaceChildren(view,actionRow(publish));
-      if (comment) preview.append(comment);
+      if (comment) preview.append(node('p',comment,'portal-hint'));
       preview.hidden = false;
       workspace.hidden = true;
       save.hidden = true;
