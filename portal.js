@@ -670,6 +670,7 @@
 
   const categoryArtwork = {
     'site-tours': 'preview', 'member-start': 'library', committee: 'handover', volunteers: 'volunteer',
+    'sandy-sessions': 'practical',
     'community-media': 'video', noticeboard: 'screenshot', 'working-holiday': 'practical',
     employers: 'handover', grants: 'write', events: 'practical', 'digital-stewardship': 'settings',
     'digital-skills': 'ai'
@@ -721,6 +722,15 @@
     return audience === 'account' ? 'All account holders' : 'Group access required';
   }
 
+  function courseProviderLink(course) {
+    const link = safeLink(course.providerUrl, `Visit ${course.provider}`);
+    if (link) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    return link;
+  }
+
   async function loadCourses(page = 1) {
     const result = await courseApi(`courses?page=${page}`);
     const emptyMessage = state.identity?.webmaster
@@ -730,7 +740,9 @@
       const card = record(item.title, undefined, 'h5');
       card.classList.add('course-learner-card');
       card.prepend(courseSprite(courseArtwork(item)));
-      card.append(node('p', `${item.provider} · ${item.categoryName} · Version ${item.revision}`, 'portal-hint'));
+      const details = node('p', undefined, 'portal-hint');
+      details.append(courseProviderLink(item) ?? item.provider, ` · ${item.categoryName} · Version ${item.revision}`);
+      card.append(details);
       card.append(node('p', courseAudienceLabel(item.audience), 'portal-hint'));
       card.append(node('p', item.description));
       if (item.completedAt) card.append(badge(item.requiresAssessment ? 'Assessed and completed' : 'Guide completed', 'passed'));
@@ -861,7 +873,10 @@
       $('portal-courses-reader').replaceChildren();
       $('portal-courses-catalogue').querySelector('button')?.focus();
     });
-    card.append(heading, node('p', course.description), actionRow(close));
+    const provider = courseProviderLink(course);
+    const actions = actionRow(close);
+    if (provider) actions.prepend(provider);
+    card.append(heading, node('p', course.description), actions);
     const target = courseSlug(course);
     if (!course.enrolmentId) {
       const outline = node('ol');
@@ -983,6 +998,8 @@
         node('p', `${item.lessons.length} ${item.lessons.length === 1 ? 'lesson' : 'lessons'} · ${item.practical ? 'Assessed course' : 'Read-through guide'}`, 'portal-hint'));
       card.append(node('p', courseAudienceLabel(item.audience), 'portal-hint'));
       card.append(node('p', item.description));
+      const provider = courseProviderLink(item);
+      if (provider) card.append(provider);
       const controls = [button(item.state === 'draft' ? 'Edit draft' : 'Preview course', () => openCourseEditor(item), 'primary')];
       if (item.state === 'published') {
         controls.push(button('Draft next version', () => {
@@ -1045,7 +1062,10 @@
     outline.append(node('h3','Course outline'),...controls);
     show(Math.min(initial,entries.length-1));
     row.append(outline,content);
-    preview.append(node('p',course.description,'portal-hint'),row);
+    preview.append(node('p',course.description,'portal-hint'));
+    const provider = courseProviderLink(course);
+    if (provider) preview.append(provider);
+    preview.append(row);
     return preview;
   }
 

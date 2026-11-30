@@ -32,10 +32,16 @@ The training group manages the course and reviews practicals. In **Course detail
 | Training group | Drafts | Coverage |
 | --- | ---: | --- |
 | Point Lookout Fishing Club | 15 | Site tour, the five named offices, Webmaster, six membership categories, a shared officer handover and volunteer onboarding |
-| Sandy Sports | 23 | Proposal tour, How Sandy Sports works, prospective officers and committee, sport, film and facilities leads, founding participation, membership and volunteer induction, Film Club member guide, Island News contributor and editor, and live broadcast crew |
+| Sandy Sports | 27 | Proposal tour, officer and committee preparation, sport, film and facilities leads, member and volunteer induction, Island News and live broadcast crew, plus four session and outreach drafts |
 | Straddie Noticeboard Network | 8 | Site tour, community contributors, business publishers, reviewers, feed stewards, venue hosts, screen caretakers and visitor welcome volunteers |
 | Minjerribah Screen & Media Network | 10 | Site tour, story contributors, trainees, production, research, camera and sound, editing and captions, permissions, screenings and venue hosts |
 | Ready SETCO Skills & Work | 54 | 13 existing drafts on work, employer participation, volunteering, grants, and other group responsibilities, plus 41 pathway introductions |
+
+Course cards and previews link to the club or project website. Lesson links go straight to the pages used for the activity.
+
+### Sandy Sports sessions and outreach
+
+In **Course builder**, choose **Sandy Sports training** and open **Sandy Sports sessions & outreach**. The four drafts cover founding court days, beginner sand sport sessions, a sand-trap chip-a-thon on the shared arena, and turning the public interest survey into a trial programme. The first three use practice questions and an assessed run sheet or session plan. The survey guide is self-paced. The Webmaster planning page provides examples for authorised staff. The lessons link to the public calendar, sport guides and survey for learners.
 
 ### Introductory short courses
 
@@ -95,6 +101,8 @@ A disclosure audit records the recipient, consent and evidence versions at the t
 ## Implementation
 
 Migration `0019_learner_pathways.sql` refreshes the 69 starter drafts with a task-specific entry, process links and follow-up. It keeps the editable course version, teaching format and assessment status, and leaves previously authored or released content intact.
+
+Migration `0029_sandy_sessions.sql` adds the four Sandy Sports drafts with group access. The five training group websites are mapped by group ID in `cloudflare/learning-courses.mjs` and used in Course builder and Learning & work.
 
 Migration `0009_learning_profiles.sql` seeds categories and draft records. Migration `0010_learning_courses.sql` creates the private tutor and learner workflow and adds the PLFC training group. Migration `0012_project_course_drafts.sql` adds the other private training groups, adds draft courses and names the catalogue categories. Migrations `0013` to `0016` expand the original course drafts. Migration `0017_meeting_media_and_sandy_workflows.sql` adds the Sandy walkthrough and specialised film, news, broadcast and meeting training and refreshes the relevant role drafts. Migration 0018_sandy_meeting_recording_protocol.sql updates the affected courses to follow Sandy’s draft Rule 4B. These curriculum migrations advance edit versions and preserve releases and authored drafts. They create no accounts or group memberships. ReadySETCO's existing authenticated Worker routes `/api/learning/*`, and the signed-in portal uses the same-origin session. Draft writes require a current edit version. Evidence and practical requests are retry-safe. Evidence decisions and practical passes record their outcomes atomically. Released course content is protected against in-place edits.
 

@@ -123,7 +123,7 @@ test('the five training groups start with private, editable drafts and completio
   const f = fixture(t);
   assert.equal((await f.call('/drafts')).status, 403);
   const { drafts, categories } = await saved(await f.call('/drafts', 'GET', undefined, f.admin));
-  assert.equal(drafts.filter(draft => !draft.id.startsWith('intro-')).length,69);
+  assert.equal(drafts.filter(draft => !draft.id.startsWith('intro-')).length,73);
   assert.ok(drafts.some(item => item.id === 'plfc-officer-handover' && item.lessons.length >= 3));
   assert.ok(['site-tours','member-start','committee','grants'].every(id => categories.some(item => item.id === id)));
   const counts = { 'plfc-training':15, 'sandy-sports-training':23, 'noticeboard-training':8, 'msmn-training':10, 'ready-setco-training':13 };
@@ -132,10 +132,17 @@ test('the five training groups start with private, editable drafts and completio
   let lessons = 0;
   for (const [site,count] of Object.entries(counts)) {
     assert.ok(groups.some(group => group.id === site));
-    const { versions: firstPage } = await saved(await f.call(`/course-staff/groups/${site}`,'GET',undefined,f.admin));
-    const versions = firstPage.filter(version => !version.id.startsWith('intro-'));
+    const result = await saved(await f.call(`/course-staff/groups/${site}`,'GET',undefined,f.admin));
+    const pages = [...result.versions];
+    if (site === 'sandy-sports-training') {
+      assert.equal(result.moreVersions,true);
+      const next = await saved(await f.call(`/course-staff/groups/${site}?page=2`,'GET',undefined,f.admin));
+      pages.push(...next.versions);
+    }
+    const versions = pages.filter(version => !version.id.startsWith('intro-') && version.category !== 'sandy-sessions');
     assert.equal(versions.length,count);
     assert.equal(versions[0].category,'site-tours');
+    assert.ok(versions.every(version => version.providerUrl?.startsWith('https://')));
     if (site === 'sandy-sports-training') {
       const walkthrough = versions.find(version => version.id === 'sandy-how-it-works');
       assert.equal(walkthrough.category,'site-tours');
@@ -145,6 +152,22 @@ test('the five training groups start with private, editable drafts and completio
       const crew = versions.find(version => version.id === 'sandy-live-broadcast-crew');
       assert.match(crew.practical,/uplink failure while the capture continues/);
       assert.match(crew.lessons[4].body,/complete public meeting replay/);
+      const sessionDrafts = pages.filter(version => version.category === 'sandy-sessions');
+      assert.deepEqual(sessionDrafts.map(version => version.id).sort(),[
+        'sandy-beginner-sand-sessions','sandy-founding-court-days','sandy-sand-trap-chip-a-thon','sandy-survey-to-sessions'
+      ]);
+      assert.equal(sessionDrafts.filter(version => version.practical).length,3);
+      for (const version of sessionDrafts) {
+        assert.equal(version.state,'draft');
+        assert.equal(version.audience,'group');
+        assert.equal(version.providerUrl,'https://sandy-sports-club.auraofintelligence.workers.dev/');
+        assert.equal(version.lessons.length,3);
+        for (const lesson of version.lessons) {
+          assert.deepEqual(draftLesson(lesson),lesson);
+          assert.match(lesson.body,/ \| https:\/\/sandy-sports-club\.auraofintelligence\.workers\.dev\//);
+        }
+        assert.equal((await f.call(`/courses/${version.id}/1`,'GET',undefined,f.admin)).status,404);
+      }
     }
     if (site === 'ready-setco-training') {
       const media = versions.find(version => version.id === 'meeting-media-operator');
@@ -277,11 +300,15 @@ test('PLFC staff publish privately and learners progress through a revised pract
   assert.ok(draft.practical);
   const versionPath = `/course-staff/drafts/${course}/1`;
   await saved(await f.call(versionPath, 'PATCH', { action:'publish',editVersion:draft.editVersion }, f.admin));
-  assert.equal((await saved(await f.call('/courses'))).courses.length,1);
+  const { courses: catalogue } = await saved(await f.call('/courses'));
+  assert.equal(catalogue.length,1);
+  const plfcSite = 'https://plfc-clubhouse.auraofintelligence.workers.dev/';
+  assert.equal(catalogue[0].providerUrl, plfcSite);
   assert.deepEqual((await saved(await f.call('/courses','GET',undefined,f.admin))).courses.map(item => item.id),[course]);
   assert.deepEqual((await saved(await f.call('/courses','GET',undefined,f.other))).courses,[]);
   assert.equal((await f.call(target,'GET',undefined,f.other)).status,404);
   const enrolled = (await saved(await f.call(target + '/enrol','POST',{}))).course;
+  assert.equal(enrolled.providerUrl, plfcSite);
   assert.equal((await saved(await f.call(target + '/enrol','POST',{}))).course.enrolmentId,enrolled.enrolmentId);
   const practical = { response:'Fictional meeting, three actions and a follow-up date.',previousAttempt:0 };
   assert.equal((await f.call(target + '/practical','POST',practical)).status,409);

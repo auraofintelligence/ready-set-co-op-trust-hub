@@ -3,6 +3,13 @@ import { DRAFT_LIMIT, SCREENSHOT_GROUP_LIMIT, UUID, fields, text, draftLesson, l
 
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const PAGE_SIZE = 25;
+const providerSites = new Map([
+  ['plfc-training', 'https://plfc-clubhouse.auraofintelligence.workers.dev/'],
+  ['sandy-sports-training', 'https://sandy-sports-club.auraofintelligence.workers.dev/'],
+  ['noticeboard-training', 'https://straddie-noticeboard-cloudflare.auraofintelligence.workers.dev/'],
+  ['msmn-training', 'https://auraofintelligence.github.io/minjerribah-screen-media-network/'],
+  ['ready-setco-training', 'https://ready-setco.auraofintelligence.workers.dev/'],
+]);
 const okay = body => Response.json(body);
 const fail = (status, code, message) => { throw new LearningRequestError(status, code, message); };
 const missing = () => fail(404, 'course_not_found', 'This course or activity is unavailable for your account.');
@@ -48,12 +55,12 @@ const courseSelect = `c.id,c.site_id AS siteId,c.category_id AS category,c.provi
 
 function courseFrom(row) {
   const { lessons_json, ...course } = row;
-  return { ...course, lessons: JSON.parse(lessons_json) };
+  return { ...course, providerUrl: providerSites.get(course.siteId) ?? null, lessons: JSON.parse(lessons_json) };
 }
 
 async function catalogue(db, identity, now, currentPage) {
   const learner = gate(identity, now, 'c.site_id', 'learn');
-  const rows = (await db.prepare(`SELECT c.id,c.category_id AS category,g.name AS categoryName,c.provider_name AS provider,
+  const rows = (await db.prepare(`SELECT c.id,c.site_id AS siteId,c.category_id AS category,g.name AS categoryName,c.provider_name AS provider,
       v.revision,v.title,v.description,v.audience,e.id AS enrolmentId,p.status AS practicalStatus,
       v.practical<>'' AS requiresAssessment, completion.completed_at AS completedAt,
       (SELECT COUNT(*) FROM learning_lesson_progress l WHERE l.enrolment_id=e.id) AS lessonsDone,
@@ -67,7 +74,9 @@ async function catalogue(db, identity, now, currentPage) {
     WHERE (v.state='published' OR (v.state='retired' AND e.id IS NOT NULL)) AND ${learner.sql}
     ORDER BY g.position,v.title,c.id,v.revision DESC LIMIT ? OFFSET ?`)
     .bind(identity.accountId, ...learner.values, PAGE_SIZE + 1, (currentPage - 1) * PAGE_SIZE).all()).results;
-  return okay({ courses: rows.slice(0, PAGE_SIZE), more: rows.length > PAGE_SIZE });
+  const courses = rows.slice(0, PAGE_SIZE).map(({ siteId, ...course }) =>
+    ({ ...course, providerUrl: providerSites.get(siteId) ?? null }));
+  return okay({ courses, more: rows.length > PAGE_SIZE });
 }
 
 async function lessonCourse(db, identity, now, courseId, revision) {

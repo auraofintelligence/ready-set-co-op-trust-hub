@@ -182,7 +182,7 @@ test('a public event pathway opens after sign-in and only writes with an explici
 
 test('members start a private course, mark a lesson and submit the practical from Learning & work', async t => {
   const course = { id:'plfc-officer-handover', revision:1, title:'PLFC handover', description:'Practise an officer handover.',
-    categoryName:'Committee roles and handovers', provider:'PLFC', lessonCount:1, lessonsDone:0, enrolmentId:null,
+    categoryName:'Committee roles and handovers', provider:'PLFC', providerUrl:'https://plfc.example.test/', lessonCount:1, lessonsDone:0, enrolmentId:null,
     lessons:[{ title:'First meeting',body:'Prepare a handover list.' }], practical:'Write a fictional handover.',
     progress:[], assessment:null, practicalStatus:null };
   const target = '/api/learning/courses/plfc-officer-handover/1';
@@ -210,7 +210,12 @@ test('members start a private course, mark a lesson and submit the practical fro
   await f.idle();
   f.$('tab-learning').click();
   await f.idle();
+  const siteLink = f.$('portal-courses-catalogue').querySelector('a');
+  assert.equal(siteLink.href,course.providerUrl);
+  assert.equal(siteLink.target,'_blank');
+  assert.equal(siteLink.rel,'noopener noreferrer');
   await click('portal-courses-catalogue','Open course');
+  assert.equal(f.$('portal-courses-reader').querySelector('a').href,course.providerUrl);
   await click('portal-courses-reader','Start course');
   await click('portal-courses-reader','Mark lesson complete');
   const form = f.$('portal-courses-reader').querySelector('form');
@@ -224,7 +229,7 @@ test('members start a private course, mark a lesson and submit the practical fro
 
 test('the Webmaster can choose an audience and publish from the course builder', async t => {
   const draft = { id:'plfc-officer-handover',category:'committee',revision:1,title:'PLFC handover',description:'Prepare for an officer handover.',
-    state:'draft',editVersion:1,lessons:[
+    state:'draft',provider:'PLFC',providerUrl:'https://plfc.example.test/',editVersion:1,lessons:[
       {title:'Handover list',body:'Read the minutes.'},{title:'First week',body:'Check the open actions.'}
     ],practical:'Draft a fictional handover.' };
   const group = { id:'plfc-training',name:'Point Lookout Fishing Club training' };
@@ -248,6 +253,7 @@ test('the Webmaster can choose an audience and publish from the course builder',
   assert.deepEqual([...versions.querySelectorAll('.course-shelf-heading')].map(heading => heading.textContent),
     ['Office-holder handovers','Site tours & first steps']);
   assert.ok(versions.querySelector('.course-sprite--handover'));
+  assert.equal(versions.querySelector('a').href,draft.providerUrl);
   versions.querySelector('button').click();
   const editor = f.$('portal-courses-editor');
   const form = f.$('portal-courses-editor').querySelector('form');
@@ -269,6 +275,7 @@ test('the Webmaster can choose an audience and publish from the course builder',
   assert.match(editor.textContent,/Draft saved/);
   control('Preview as a learner').click();
   assert.equal(form.querySelector('.course-workspace').hidden,true);
+  assert.equal(editor.querySelector('.course-learn-preview a').href,draft.providerUrl);
   assert.equal(draft.audience,'account');
   control('Publish to all account holders').click();
   await f.idle();
