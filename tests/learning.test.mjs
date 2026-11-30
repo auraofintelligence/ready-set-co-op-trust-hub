@@ -123,7 +123,7 @@ test('the five training groups start with private, editable drafts and completio
   const f = fixture(t);
   assert.equal((await f.call('/drafts')).status, 403);
   const { drafts, categories } = await saved(await f.call('/drafts', 'GET', undefined, f.admin));
-  assert.equal(drafts.filter(draft => !draft.id.startsWith('intro-')).length,73);
+  assert.equal(drafts.filter(draft => !draft.id.startsWith('intro-')).length,72);
   assert.ok(drafts.some(item => item.id === 'plfc-officer-handover' && item.lessons.length >= 3));
   assert.ok(['site-tours','member-start','committee','grants'].every(id => categories.some(item => item.id === id)));
   const counts = { 'plfc-training':15, 'sandy-sports-training':23, 'noticeboard-training':8, 'msmn-training':10, 'ready-setco-training':13 };
@@ -154,9 +154,9 @@ test('the five training groups start with private, editable drafts and completio
       assert.match(crew.lessons[4].body,/complete public meeting replay/);
       const sessionDrafts = pages.filter(version => version.category === 'sandy-sessions');
       assert.deepEqual(sessionDrafts.map(version => version.id).sort(),[
-        'sandy-beginner-sand-sessions','sandy-founding-court-days','sandy-sand-trap-chip-a-thon','sandy-survey-to-sessions'
+        'sandy-beginner-sand-sessions','sandy-sand-trap-chip-a-thon','sandy-survey-to-sessions'
       ]);
-      assert.equal(sessionDrafts.filter(version => version.practical).length,3);
+      assert.equal(sessionDrafts.filter(version => version.practical).length,2);
       for (const version of sessionDrafts) {
         assert.equal(version.state,'draft');
         assert.equal(version.audience,'group');
