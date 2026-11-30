@@ -14,7 +14,8 @@ const legend = '<ul class="process-legend" aria-label="Who acts">' + Object.entr
   .map(([type, label]) => '<li class="process-chip actor-' + type + '">' + escape(label) + '</li>').join('') + '</ul>';
 const sprite = file => '<img class="studio-thumb" src="assets/site-studio/' + file + '.webp" width="360" height="360" alt="">';
 const icons = { start: 'portal-key', work: 'interest-employment', learn: 'interest-training', groups: 'portal-committee' };
-const footnotes = '<section class="process-footnotes" aria-labelledby="standing-rules"><h2 id="standing-rules">How access and records are handled</h2>' + list(standingRules.map(escape)) + '</section>';
+const footnotes = '<section class="process-footnotes" aria-labelledby="standing-rules"><h2 id="standing-rules">How access and records are handled</h2>' +
+  list(standingRules.map(rule => escape(rule).replace('Strange But True', strangeButTrueMarkup({ middle: 'But' })))) + '</section>';
 
 function mindMap() {
   const nodes = branches.map(([id, title, description]) =>
