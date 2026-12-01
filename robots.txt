@@ -1,22 +1,25 @@
-# Search discovery grants no additional reuse, commercial or AI-training rights.
-# The project's existing licence and third-party terms continue to apply.
+# ready-set-co-op-trust-hub - search discovery and existing rights
 # Licence: https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/main/LICENCE.md
-# Shared-host crawl rules: https://auraofintelligence.github.io/robots.txt
+# Search discovery grants no additional reuse, commercial or AI-training rights.
+# Crawler preferences are not authentication or access controls.
 
 User-agent: *
-Allow: /
+Disallow: /api
 Disallow: /manage
-Disallow: /api/
+Disallow: /portal
+Allow: /
 
 User-agent: OAI-SearchBot
-Allow: /
+Disallow: /api
 Disallow: /manage
-Disallow: /api/
+Disallow: /portal
+Allow: /
 
 User-agent: Claude-SearchBot
-Allow: /
+Disallow: /api
 Disallow: /manage
-Disallow: /api/
+Disallow: /portal
+Allow: /
 
 User-agent: GPTBot
 Disallow: /
@@ -27,4 +30,4 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
-Sitemap: https://ready-setco.auraofintelligence.workers.dev/sitemap.xml
+Sitemap: https://readysetco-op.com/sitemap.xml
