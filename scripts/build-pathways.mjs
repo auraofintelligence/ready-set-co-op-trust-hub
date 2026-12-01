@@ -139,6 +139,6 @@ await writeFile(url('portal.html'), portal.replace(selector, (_match, start, end
 const sitemap = await readFile(url('sitemap.xml'),'utf8');
 const current = sitemap.replace(/^ *<url><loc>[^\n]*\/pathway-[a-z0-9-]+\.html<\/loc><\/url>\r?\n/gm,'');
 const added = pathways.map(({id}) =>
-  `  <url><loc>https://ready-setco.auraofintelligence.workers.dev/${pathwayFile(id)}</loc></url>`).join('\n');
+  `  <url><loc>https://readysetco-op.com/${pathwayFile(id)}</loc></url>`).join('\n');
 await writeFile(url('sitemap.xml'),current.replace('</urlset>', added+'\n</urlset>'));
 await import('./refresh-shell.mjs');
