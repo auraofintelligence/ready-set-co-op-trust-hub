@@ -6,42 +6,48 @@ ready SET Co-op (Ready SETCO in earlier documents) is a proposed member-owned co
 
 It is a proposed **minimum viable community for a fair go in the age of superintelligence**: start with the people, capabilities, equipment and coordination that a community needs, then repeat the useful foundations in other places with locally chosen priorities and peer relationships. The long-term direction is Joyful Responsible Abundance, not a centrally imposed community programme.
 
-**Open information and private participation, 27 November 2026:** the five-page formation and governance hub remains open on the existing Cloudflare site. This repository also contains a member portal with username and password as the default, optional passkeys, durable personal profiles and applications, local group notices, committee permissions and Webmaster account controls. The directory contains 67 entries, with 24 pages in the core public reading sequence, 41 work and event pathways and two private entry points. Automatic deployment from `main` updates the existing Worker and database.
+**Open information, participation and learning, documentation updated 1 December 2026:** the five-page formation and governance hub remains open on the existing Cloudflare site. This repository also contains a member portal with username and password as the default, optional passkeys, durable personal profiles and applications, local group notices, committee permissions, a course builder, learner progress and completions, evidence reviews and Webmaster account controls. The directory contains 67 entries, with 24 pages in the core public reading sequence, 41 work and event pathways and two private entry points. Automatic deployment from `main` updates the existing Worker and database.
 
-**Webmaster access:** Luke Hayes has established the initial Webmaster account, confirmed by the operator on 27 November 2026. Use the existing account at [the portal](https://ready-setco.auraofintelligence.workers.dev/portal.html). Webmaster sign-in opens administration; a participant profile is optional and is accessed through a separate participant view. The existing operator is Luke Hayes, trading as Strange But True, with public contact **sbt4183@gmail.com**.
+**Webmaster access:** Luke Hayes has established the initial Webmaster account, confirmed by the operator on 27 November 2026. Use the existing account at [the portal](https://readysetco-op.com/portal.html). Webmaster sign-in opens administration; a participant profile is optional and is accessed through a separate participant view. The existing operator is Luke Hayes, trading as Strange But True, with public contact **sbt4183@gmail.com**.
 
 **Setup is already complete for this service.** The one-time `#setup` route is for a fresh installation only. Keep the existing private Worker runtime secret, `READY_AUTH_SECRET`, configured. This dashboard update does not recreate the Webmaster, change their password or require another Cloudflare setup. Future deployments can follow [member access and operations](docs/MEMBER-SERVICES.md).
 
 **Committee invitations, 28 November 2026:** the Webmaster administration view now has a dedicated invitation register. Choose a person and local group, prepare their private invitation link, and follow its pending, expired, accepted or cancelled status. The Webmaster can replace unused links, cancel invitations or explicitly reopen a cancelled invitation. The recipient sees the group and committee access before accepting; access is granted when their account activation succeeds.
 
-**Courses, learning and work profiles:** the private portal provides courses for all account holders and courses for people with access to a specific group, with saved progress and completion records. Course builder contains 113 guides and assessed drafts across five training groups, including 41 introductory short courses and three Sandy Sports drafts on sessions and outreach. Course cards link to the club or project website. The introductory drafts are set for all account holders once the Webmaster publishes them. The Webmaster can preview drafts from every group and test any released course in the participant view. Profiles also record participation preferences and requests to check qualifications and skills. See [learning and work records](docs/LEARNING-AND-WORK.md). Visitors can [try a sample volunteer lesson](https://ready-setco.auraofintelligence.workers.dev/join.html#try-a-lesson) before signing in or sending an enquiry.
+**Courses, learning and work profiles:** the private portal provides courses for all account holders and courses for people with access to a specific group, with saved progress and completion records. Course builder contains 113 guides and assessed drafts across five training groups, including 41 introductory short courses and three Sandy Sports drafts on sessions and outreach. Course cards link to the club or project website. The introductory drafts are set for all account holders once the Webmaster publishes them. The Webmaster can preview drafts from every group and test any released course in the participant view. Profiles also record participation preferences and requests to check qualifications and skills. See [learning and work records](docs/LEARNING-AND-WORK.md). Visitors can [try a sample volunteer lesson](https://readysetco-op.com/join.html#try-a-lesson) before signing in or sending an enquiry.
 
 Strange But True is the initial sole trader operator. ready SET Co-op remains proposed; cooperative formation, formal member admission, employment arrangements and service handovers require their actual decisions and agreements.
 
-**How it works and role referrals.** The public [process map](https://ready-setco.auraofintelligence.workers.dev/how-it-works.html) shows the steps, whose turn it is and what each account role can open. The [work and volunteer records guide](https://ready-setco.auraofintelligence.workers.dev/work-records.html) explains what organisers and hosts need to keep. In the portal, a committee can draft roles for its group, a Webmaster can open them, and a person can request a verified referral to the named host.
+**How it works and role referrals.** The public [process map](https://readysetco-op.com/how-it-works.html) shows the steps, whose turn it is and what each account role can open. The [work and volunteer records guide](https://readysetco-op.com/work-records.html) explains what organisers and hosts need to keep. In the portal, a committee can draft roles for its group, a Webmaster can open them, and a person can request a verified referral to the named host.
+
+## Role in Aura of Intelligence
+
+This is the sustainable employment, training and co-operative organising component of **[Aura of Intelligence](https://auraofintelligence.github.io/)**, Luke Nathan Hayes's single master system for Joyful Responsible Abundance. It connects local businesses, community organisations, paid workers, volunteers and learners through proposed shared services, practical courses, private experience and evidence records, and locally chosen projects. The course platform supports the connected club, noticeboard and screen-media work; legal formation and each organisation's decisions retain their own authority.
+
+[Open the website](https://readysetco-op.com/) · [Explore the master system's project map](https://auraofintelligence.github.io/project-atlas/)
 
 ## Open the co-op hub
 
 | Live page | What it helps with |
 | --- | --- |
-| [Formation & governance](https://ready-setco.auraofintelligence.workers.dev/formation.html) | Follow the twelve-step formation pathway and compare distributing and non-distributing cooperative structures |
-| [Queensland law & rules](https://ready-setco.auraofintelligence.workers.dev/cooperative-law.html) | Find the legal sources, official model rules and guidance on disclosure, membership, voting and reporting |
-| [Running the cooperative](https://ready-setco.auraofintelligence.workers.dev/governance.html) | Plan membership, responsibilities, decisions, finance, records and service handover |
-| [Formation planning tools](https://ready-setco.auraofintelligence.workers.dev/formation-planner.html) | Prepare a device-held draft, explore a first-year budget and download seven preparation workbooks |
-| [Other communities](https://ready-setco.auraofintelligence.workers.dev/cooperative-network.html) | Adapt the foundations locally and explore the proposed Missing Middle network |
+| [Formation & governance](https://readysetco-op.com/formation.html) | Follow the twelve-step formation pathway and compare distributing and non-distributing cooperative structures |
+| [Queensland law & rules](https://readysetco-op.com/cooperative-law.html) | Find the legal sources, official model rules and guidance on disclosure, membership, voting and reporting |
+| [Running the cooperative](https://readysetco-op.com/governance.html) | Plan membership, responsibilities, decisions, finance, records and service handover |
+| [Formation planning tools](https://readysetco-op.com/formation-planner.html) | Prepare a device-held draft, explore a first-year budget and download seven preparation workbooks |
+| [Other communities](https://readysetco-op.com/cooperative-network.html) | Adapt the foundations locally and explore the proposed Missing Middle network |
 
-The [Members & decisions](https://ready-setco.auraofintelligence.workers.dev/members.html) page connects this preparation to founding participation. The public tools help people prepare and discuss; saving a plan does not register a cooperative or admit a member.
+The [Members & decisions](https://readysetco-op.com/members.html) page connects this preparation to founding participation. The public tools help people prepare and discuss; saving a plan does not register a cooperative or admit a member.
 
 ## Two public entry points, one repository
 
 | Site | Role |
 | --- | --- |
-| [ready SET Co-op on Cloudflare](https://ready-setco.auraofintelligence.workers.dev/index.html) | Current public site and live co-op hub, with same-origin Worker API, dedicated D1 register and public place data |
+| [ready SET Co-op on Cloudflare](https://readysetco-op.com/index.html) | Current public site and live co-op hub, with same-origin Worker API, dedicated D1 register and public place data |
 | [ready SET Co-op Trust Hub on GitHub Pages](https://auraofintelligence.github.io/ready-set-co-op-trust-hub/) | Public project information and source-linked research from this repository; operational requests point to the Cloudflare API |
 
 Both sites are maintained from this repository. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The GitHub Pages edition is not a second operational database.
 
-All 67 pages share one header. The [site directory](https://ready-setco.auraofintelligence.workers.dev/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
+All 67 pages share one header. The [site directory](https://readysetco-op.com/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
 
 The existing GitHub connection now builds and deploys `main` to the same Cloudflare Worker. See [automatic deployment below](#automatic-cloudflare-deployment) for the current commands and verified release, and [the operating guide](docs/AUTOMATIC-DEPLOYMENT.md) for connection settings and troubleshooting.
 
@@ -63,24 +69,40 @@ The site is not a recruitment agency advertising confirmed vacancies, a register
 
 The 24 pages in the core public reading sequence comprise 21 current pages, including the five hub pages linked above, and three labelled earlier research pages. The remaining current pages are listed here. The member portal and organiser workspace are separate entries outside the public reading sequence; private records require an authorised sign-in.
 
-The **Co-op hub** menu groups Start a co-op, Queensland co-op law, Governance & decisions, Formation planner, Co-op network, Members & participation and Member portal & sign in. **About** groups the project introduction, sources, site directory and three labelled earlier research pages. Events, Training & work, Notices & media, Grants, Support and Map have direct menu links, with **Take part** as the participation action.
+The **Co-op** menu groups formation, Queensland co-op law, governance, the formation planner, other communities, members and the project introduction. **Resources** groups notices/media, grants, permissions, work records, How it works and the site directory. Map, Training & work and Events are direct routes; Take part and the Member portal are separate actions.
 
 | Page | Purpose |
 | --- | --- |
-| [Home](https://ready-setco.auraofintelligence.workers.dev/index.html) | Local invitation, learning, work, shared services and founding participation |
-| [Events & experiences](https://ready-setco.auraofintelligence.workers.dev/events.html) | Proposed AI conferences, music, outdoor cinema, visitor experiences and guest services |
-| [Training & work](https://ready-setco.auraofintelligence.workers.dev/jobs.html) | AI and digital confidence, practical training, mentors, paid work and voluntary C-Hours |
-| [Notices, news & media](https://ready-setco.auraofintelligence.workers.dev/media-assets.html) | Noticeboard first project, checked information, stories, media skills and disruption/recovery support |
-| [Grants](https://ready-setco.auraofintelligence.workers.dev/grant-roadmap.html) | Project readiness, evidence, scope, budget, applicant and delivery planning |
-| [Permissions & support](https://ready-setco.auraofintelligence.workers.dev/boundaries.html) | Consent, permissions, responsibilities, compliance and practical safeguards |
-| [Map](https://ready-setco.auraofintelligence.workers.dev/map.html) | Find useful places, submit quick pins or detailed observations, suggest corrections and export public records |
-| [Members & decisions](https://ready-setco.auraofintelligence.workers.dev/members.html) | Formation, member choice, decision records and future operational handover |
-| [About](https://ready-setco.auraofintelligence.workers.dev/about.html) | Repeatable community foundations, the Missing Middle and longer-term stewardship |
-| [Take part](https://ready-setco.auraofintelligence.workers.dev/join.html) | Durable expressions of interest, consent and submission receipts |
-| [Sources & connected work](https://ready-setco.auraofintelligence.workers.dev/ecosystem-links.html) | Related public projects and research foundations |
-| [Site directory](https://ready-setco.auraofintelligence.workers.dev/site-map.html) | Website navigation, distinct from the geographic map |
+| [Home](https://readysetco-op.com/index.html) | Local invitation, learning, work, shared services and founding participation |
+| [Events & experiences](https://readysetco-op.com/events.html) | Proposed AI conferences, music, outdoor cinema, visitor experiences and guest services |
+| [Training & work](https://readysetco-op.com/jobs.html) | AI and digital confidence, practical training, mentors, paid work and voluntary C-Hours |
+| [Notices, news & media](https://readysetco-op.com/media-assets.html) | Noticeboard first project, checked information, stories, media skills and disruption/recovery support |
+| [Grants](https://readysetco-op.com/grant-roadmap.html) | Project readiness, evidence, scope, budget, applicant and delivery planning |
+| [Permissions & support](https://readysetco-op.com/boundaries.html) | Consent, permissions, responsibilities, compliance and practical safeguards |
+| [Map](https://readysetco-op.com/map.html) | Find useful places, submit quick pins or detailed observations, suggest corrections and export public records |
+| [Members & decisions](https://readysetco-op.com/members.html) | Formation, member choice, decision records and future operational handover |
+| [About](https://readysetco-op.com/about.html) | Repeatable community foundations, the Missing Middle and longer-term stewardship |
+| [Take part](https://readysetco-op.com/join.html) | Durable expressions of interest, consent and submission receipts |
+| [Sources & connected work](https://readysetco-op.com/ecosystem-links.html) | Related public projects and research foundations |
+| [How it works](https://readysetco-op.com/how-it-works.html), [Workflows](https://readysetco-op.com/workflows.html) and [Site map & access](https://readysetco-op.com/access-map.html) | Process maps, responsible actors, handovers and role-specific access |
+| [Work & volunteer records](https://readysetco-op.com/work-records.html) | Employer and volunteer-host evidence and recordkeeping guidance |
+| [Site directory](https://readysetco-op.com/site-map.html) | Website navigation, distinct from the geographic map |
 
-The earlier [Trust Ladder](https://ready-setco.auraofintelligence.workers.dev/trust-ladder.html), [Ballow Road](https://ready-setco.auraofintelligence.workers.dev/ballow-road.html) and [Horizon](https://ready-setco.auraofintelligence.workers.dev/horizon.html) pages preserve earlier research. They do not establish venue access, property ownership, a member-approved programme or installed infrastructure. The protected organiser page is not in the public reading tour.
+The earlier [Trust Ladder](https://readysetco-op.com/trust-ladder.html), [Ballow Road](https://readysetco-op.com/ballow-road.html) and [Horizon](https://readysetco-op.com/horizon.html) pages preserve earlier research. They do not establish venue access, property ownership, a member-approved programme or installed infrastructure. The protected organiser page is not in the public reading tour.
+
+## Courses, evidence and process maps
+
+The [member portal](https://readysetco-op.com/portal.html) hosts **Learning & work**, **Your courses** and the authorised **Course builder**. Learners can enrol, resume their release, practise a task and retain progress and completion records. Read-through guides and assessed courses have different completion routes; practical work goes to an independent human assessor. Course completion records describe the learning undertaken within this platform. Employers, issuers and registered training providers retain responsibility for formal qualifications, licences and required checks.
+
+Course authors can write lessons, attach screenshots with descriptions, add video, transcripts and captions, prepare practice questions and import a reviewed JSON lesson draft from a model of their choice. Draft, published and superseded course versions remain distinct. A course can be released for **all account holders** or **people with access to its group**. Assigned committees author and assess their group courses. The Webmaster can preview drafts from every training group and enrol in every released course for troubleshooting.
+
+The draft catalogue covers Point Lookout Fishing Club office-holder handovers and volunteer onboarding; Sandy Sports committee, session, film and news roles; Straddie Noticeboard contributor and screen-care roles; Minjerribah Screen & Media Network production skills; and Ready SET Co-op work, employer, grant-writing and introductory pathways. Drafts become available to learners only when an authorised person publishes them.
+
+Private experience records and consented evidence reviews support employment, working-holiday enquiries, volunteering and training. Reviewers record their method, outcome and expiry where applicable; self-review is blocked. Recording an interest or completing a course does not itself establish a job, approved visa work or an accredited qualification.
+
+Public [How it works](https://readysetco-op.com/how-it-works.html), [Workflows](https://readysetco-op.com/workflows.html) and [Site map & access](https://readysetco-op.com/access-map.html) pages show the people, steps, handovers and role-based entrances. Their shared source is [scripts/process-map.mjs](scripts/process-map.mjs). [Work & volunteer records](https://readysetco-op.com/work-records.html) introduces the separate employer and host recordkeeping guidance.
+
+See [Learning and work records](docs/LEARNING-AND-WORK.md) for the current catalogue, permissions and workflow, and [lesson production](docs/LEARNING-PLATFORM-BEST-PRACTICES.md) for AI-assisted drafting, human screen capture, review and release.
 
 ## Employment, learning and local capability
 
@@ -90,7 +112,7 @@ The proposed starting areas include AI and digital literacy, conference/event op
 
 Paid work needs a named legal employer or contractor, an agreed task, pay and conditions, suitable training and a responsible supervisor. The starting business is [Strange But True](https://auraofintelligence.github.io/strange-but-true/), operated by Luke Nathan Hayes (ABN 81 913 657 174, as published on the site). Future responsibilities may move to the cooperative only through an agreed and documented process.
 
-The [working holiday pathway](https://ready-setco.auraofintelligence.workers.dev/jobs.html#backpacker-work) leads to a distinct enquiry interest in the participation form. It is designed to help people explore lawful tourism, hospitality and guest-services work as roles develop. The page contains dated visa-transition guidance checked on 19 November 2026; verify the current Home Affairs requirements, actual employer, activity and location before relying on it. The site does not approve visa days or promise a job.
+The [working holiday pathway](https://readysetco-op.com/jobs.html#backpacker-work) leads to a distinct enquiry interest in the participation form. It is designed to help people explore lawful tourism, hospitality and guest-services work as roles develop. The page contains dated visa-transition guidance checked on 19 November 2026; verify the current Home Affairs requirements, actual employer, activity and location before relying on it. The site does not approve visa days or promise a job.
 
 ### Voluntary C-Hours
 
@@ -150,11 +172,14 @@ The [community media pathway](docs/COMMUNITY-MEDIA-PATHWAY.md) proposes separate
 
 ## Functional member portal
 
-[Open the member portal](https://ready-setco.auraofintelligence.workers.dev/portal.html). It is part of the same Worker and dedicated D1 database.
+[Open the member portal](https://readysetco-op.com/portal.html). It is part of the same Worker and dedicated D1 database.
 
 | Area | Working implementation |
 | --- | --- |
 | Accounts | Username and password registration and sign-in by default, optional passkeys, password changes, eight-hour private sessions, optional one-use recovery codes, manual invitations and recovery links, account disable and session revocation |
+| Learning & work | Private pathway interests, availability, experience notes, consented evidence reviews and own-data exports |
+| Courses | Enrolment, versioned lessons, practice feedback, guide completion and independently assessed practicals |
+| Course builder | Scoped authoring, screenshots/video/transcripts, reviewed AI draft import, learner preview, publication audiences and assessment |
 | Personal records | Participant profile, contact and future-handover consent, versioned updates and own-data export; a Webmaster does not need to complete this profile to administer the service |
 | Participation | Apply to a published local group, track responses, supply requested information, withdraw, and read saved history |
 | Local groups | Private notices, meeting information and document links; committee authoring and archival |
@@ -235,7 +260,9 @@ Each handover retains the original operator, receiving legal entity, approved sc
 | Member accounts and services | `cloudflare/accounts.mjs`, `cloudflare/member-services.mjs`, `portal.html/js/css`, migrations `0005` through `0008`; passwords, optional passkeys, sessions, recovery, committee invitations, profiles, applications, local roles and notices |
 | Records and private governance | `cloudflare/repository.mjs`, `cloudflare/map-records.mjs` and `cloudflare/governance.mjs`, using SQLite-compatible queries and transactions |
 | Persistent database | Dedicated D1 database `ready-setco-operations`, bound as `DB` |
-| Migrations | `migrations/0001_intake.sql` through `0008_committee_invitations.sql`, tracked by Wrangler |
+| Learning platform | `cloudflare/learning.mjs`, `cloudflare/learning-courses.mjs` and `cloudflare/learning-course-content.mjs`; course content, evidence reviews and learner records |
+| Process maps | `scripts/process-map.mjs`, generated public process/access pages and shared route descriptions |
+| Migrations | SQL migrations in `migrations/`, including intake, member services, learning profiles, courses, media, curricula and versioned course audiences; tracked by Wrangler |
 | Local operation | Node.js 24+ native SQLite and loopback-only server using the same Worker interfaces |
 | Static deployment | Allowlisted `dist/` bundle built by `scripts/build.mjs`; private data, server source and local credentials excluded |
 | Production deployment | `wrangler.jsonc`, `scripts/check-deploy-target.mjs` and the `build:cloudflare` / `deploy` package scripts |
@@ -282,7 +309,7 @@ Migrations must remain compatible with the running Worker. A successful migratio
 
 Phone-first design uses readable body text, large touch targets, visible focus, safe-area spacing, reduced-motion preferences and the purple, blue, yellow and green tide identity.
 
-The 20 public-page reading sequence includes the three labelled earlier research pages. Larger-text/high-contrast and language controls appear on public pages. Larger-text mode preserves the content and forms, with 24px body text, larger headings and a single-column layout. Browser preferences can be selected with `?view=easy` or `?view=normal`.
+The 24-page core public reading sequence includes the three labelled earlier research pages. Larger-text/high-contrast and language controls appear on public pages. Larger-text mode preserves the content and forms, with 24px body text, larger headings and a single-column layout. Browser preferences can be selected with `?view=easy` or `?view=normal`.
 
 Optional browser read-aloud starts only on request and excludes form inputs, hidden material, dialogs and status messages. Browser translation and assistive tools support the public reading experience; neither adds an autonomous AI assistant.
 
