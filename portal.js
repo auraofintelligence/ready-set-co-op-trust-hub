@@ -2199,7 +2199,7 @@
   readFragment();
   if (location.hostname === 'auraofintelligence.github.io') {
     $('portal-status').replaceChildren(node('span', 'Account access is on the existing Cloudflare service. '));
-    const link = node('a', 'Open the member portal'); const target = new URL('https://ready-setco.auraofintelligence.workers.dev/portal.html');
+    const link = node('a', 'Open the member portal'); const target = new URL('https://readysetco-op.com/portal.html');
     if (state.token) target.hash = `${state.authMode}=${encodeURIComponent(state.token)}`;
     else if (state.authMode === 'setup') target.hash = 'setup';
     link.href = target.href; $('portal-status').append(link);

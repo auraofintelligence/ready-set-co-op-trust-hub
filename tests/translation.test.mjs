@@ -29,7 +29,7 @@ test('public translation links use only a fixed public page, excluding queries, 
     const target = new URL(link.href);
     assert.equal(target.origin, 'https://translate.google.com');
     assert.equal(target.searchParams.get('tl'), 'fr');
-    assert.equal(target.searchParams.get('u'), 'https://ready-setco.auraofintelligence.workers.dev/about.html');
+    assert.equal(target.searchParams.get('u'), 'https://readysetco-op.com/about.html');
     assert.equal(link.target, '_blank');
     assert.equal(link.referrerPolicy, 'no-referrer');
     assert.doesNotMatch(link.href, /secret|private|draft|email/);
@@ -86,7 +86,7 @@ for (const [file, formId] of [['join', 'interest-form'], ['map', 'place-form']])
       assert.equal(input.value, 'Private unsent draft');
       const notice = dom.window.document.querySelector('.translated-form-notice');
       assert.ok(notice.querySelector('h2'));
-      assert.equal(notice.querySelector('a').href, `https://ready-setco.auraofintelligence.workers.dev/${file}.html`);
+      assert.equal(notice.querySelector('a').href, `https://readysetco-op.com/${file}.html`);
       assert.equal(notice.querySelector('a').target, '_blank');
     } finally { dom.window.close(); }
   });

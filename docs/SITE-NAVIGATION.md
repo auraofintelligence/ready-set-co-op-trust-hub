@@ -10,7 +10,7 @@ The core site has 20 pages in its public reading sequence. Training & work and E
 | Below the old desktop breakpoint, a Menu control opened a full-width section. The bottom dock repeated several of those links. | A compact panel opens from the Menu control on narrow screens. The two desktop groups use dropdowns anchored to their labels. |
 | Sign-in sat at the bottom of the Co-op hub dropdown. | Member portal has a first-level link. Take part leads to enquiries and the sample lesson. |
 | The numbered site directory read like the footer tour and repeated the enquiry explanation. | The directory groups every page by what the visitor wants to do. It also links directly to working holiday work, the sample lesson and the enquiry form. |
-| The footer offered several links from the main menu and repeated the directory link. | One footer information group holds About, Sources, Site directory and Contact. Previous and Next still offer the public reading sequence. |
+| The footer offered several links from the main menu and repeated the directory link. | One footer information group holds About, Sources, How it works, Site directory, Straddie Noticeboard Network (SNN), Licence and Contact. Previous and Next still offer the public reading sequence. |
 
 ## Full page map
 

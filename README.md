@@ -43,7 +43,7 @@ The [Members & decisions](https://readysetco-op.com/members.html) page connects 
 | Site | Role |
 | --- | --- |
 | [ready SET Co-op on Cloudflare](https://readysetco-op.com/index.html) | Current public site and live co-op hub, with same-origin Worker API, dedicated D1 register and public place data |
-| [ready SET Co-op Trust Hub on GitHub Pages](https://auraofintelligence.github.io/ready-set-co-op-trust-hub/) | Public project information and source-linked research from this repository; operational requests point to the Cloudflare API |
+| [ready SET Co-op Trust Hub on GitHub Pages](https://readysetco-op.com/) | Public project information and source-linked research from this repository; operational requests point to the Cloudflare API |
 
 Both sites are maintained from this repository. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The GitHub Pages edition is not a second operational database.
 
@@ -122,7 +122,7 @@ A future personal Aura of Intelligence or agent could help a person document a c
 
 ## First proposed shared project: Straddie Noticeboard Network
 
-The [current Cloudflare Noticeboard Network](https://straddie-noticeboard-cloudflare.auraofintelligence.workers.dev/) is a separate implementation and the first proposed project for cooperative stewardship. Its current public service and publisher arrangements must be considered separately from ready SET Co-op formation.
+The [current Cloudflare Noticeboard Network](https://snn.readysetco-op.com/) is a separate implementation and the first proposed project for cooperative stewardship. Its current public service and publisher arrangements must be considered separately from ready SET Co-op formation.
 
 The intended everyday network connects residents, businesses, clubs, community groups and visitors through useful local notices, events, service information, websites and shared screens. It incorporates the disruption and recovery principles of [Aura Disaster Resilience](https://auraofintelligence.github.io/aura-disaster-resilience/): preserve the original issuer, issue and checked times, expiry and the difference between current, cached and demonstration information. Official emergency authorities retain responsibility for emergency directions.
 
@@ -345,7 +345,7 @@ The build prepares the public asset bundle; the portability script performs a lo
 | Project | Role |
 | --- | --- |
 | [Strange But True](https://auraofintelligence.github.io/strange-but-true/) | Starting legal operator, service development and project doorway |
-| [Straddie Noticeboard Network](https://straddie-noticeboard-cloudflare.auraofintelligence.workers.dev/) | First proposed shared project, distinct operational platform |
+| [Straddie Noticeboard Network](https://snn.readysetco-op.com/) | First proposed shared project, distinct operational platform |
 | [Point Lookout Fishing Club digital clubhouse](https://plfc-clubhouse.auraofintelligence.workers.dev/) | Example of a separate community club platform with its own committee authority |
 | [Minjerribah Screen & Media Network](https://auraofintelligence.github.io/minjerribah-screen-media-network/) | Media skills and creative collaboration |
 | [Ready SET Co-op Cultural Intelligence Node](https://auraofintelligence.github.io/ready-set-co-op-cultural-intelligence-node/) | Proposed local compute, cultural collaboration and training context |

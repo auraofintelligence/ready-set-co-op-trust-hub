@@ -15,7 +15,7 @@
   const file = filename.endsWith('.html') ? filename
     : (location.pathname.endsWith('/') || filename === 'ready-set-co-op-trust-hub' ? 'index.html' : '');
   if (!publicPages.has(file)) return;
-  const originalUrl = `https://ready-setco.auraofintelligence.workers.dev/${file === 'index.html' ? '' : file}`;
+  const originalUrl = `https://readysetco-op.com/${file === 'index.html' ? '' : file}`;
   const formPage = file === 'join.html' || file === 'map.html';
 
   const languages = [

@@ -7,7 +7,7 @@ import { applyPublicDetails, publicPageFiles } from './public-page-details.mjs';
 import { brand, directorySection, footerLinks, siteHeader } from './site-navigation.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const origin = 'https://ready-setco.auraofintelligence.workers.dev';
+const origin = 'https://readysetco-op.com';
 function seedPublicShell(doc, file) {
   if (!doc.querySelector('link[rel="canonical"]')) {
     const url = origin + '/' + (file === 'index.html' ? '' : file);

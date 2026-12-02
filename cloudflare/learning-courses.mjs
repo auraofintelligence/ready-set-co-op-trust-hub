@@ -5,10 +5,10 @@ const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const PAGE_SIZE = 25;
 const providerSites = new Map([
   ['plfc-training', 'https://plfc-clubhouse.auraofintelligence.workers.dev/'],
-  ['sandy-sports-training', 'https://sandy-sports-club.auraofintelligence.workers.dev/'],
-  ['noticeboard-training', 'https://straddie-noticeboard-cloudflare.auraofintelligence.workers.dev/'],
+  ['sandy-sports-training', 'https://sandysportsclub.com/'],
+  ['noticeboard-training', 'https://snn.readysetco-op.com/'],
   ['msmn-training', 'https://auraofintelligence.github.io/minjerribah-screen-media-network/'],
-  ['ready-setco-training', 'https://ready-setco.auraofintelligence.workers.dev/'],
+  ['ready-setco-training', 'https://readysetco-op.com/'],
 ]);
 const okay = body => Response.json(body);
 const fail = (status, code, message) => { throw new LearningRequestError(status, code, message); };

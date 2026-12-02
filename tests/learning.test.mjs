@@ -160,7 +160,7 @@ test('the five training groups start with private, editable drafts and completio
       for (const version of sessionDrafts) {
         assert.equal(version.state,'draft');
         assert.equal(version.audience,'group');
-        assert.equal(version.providerUrl,'https://sandy-sports-club.auraofintelligence.workers.dev/');
+        assert.equal(version.providerUrl,'https://sandysportsclub.com/');
         assert.equal(version.lessons.length,3);
         for (const lesson of version.lessons) {
           assert.deepEqual(draftLesson(lesson),lesson);

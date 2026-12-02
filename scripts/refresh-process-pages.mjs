@@ -90,7 +90,7 @@ function recordsPage() {
 }
 
 function html(file, title, description, body) {
-  const filePath = 'https://ready-setco.auraofintelligence.workers.dev/' + file;
+  const filePath = 'https://readysetco-op.com/' + file;
   return '<!doctype html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
     '<title>' + escape(title) + ' | ready SET Co-op</title><meta name="description" content="' + escape(description) + '">' +
     '<meta name="theme-color" content="#101020"><link rel="canonical" href="' + filePath + '"><link rel="icon" href="assets/ready-setco-tide.ico">' +

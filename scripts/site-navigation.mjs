@@ -18,7 +18,7 @@ export function siteHeader(file) {
 }
 
 export function footerLinks(file) {
-  return `<nav class="footer-links" aria-label="Site information">${footerRoutes.map(target => link(file, target)).join('')}<a href="mailto:sbt4183@gmail.com">Contact Ready SETCO</a></nav>`;
+  return `<nav class="footer-links" aria-label="Site information">${footerRoutes.map(target => link(file, target)).join('')}<a href="https://snn.readysetco-op.com/">Straddie Noticeboard Network (SNN)</a><a href="LICENCE.md">Licence</a><a href="mailto:sbt4183@gmail.com">Contact Ready SETCO</a></nav>`;
 }
 
 export function directorySection(file = 'site-map.html') {

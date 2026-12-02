@@ -16,7 +16,17 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "none",
-    "run_worker_first": ["/api/*", "/manage", "/manage.html", "/manage/*", "/portal", "/portal.html", "/portal/*", "/", "/map.html"]
+    "run_worker_first": [
+      "/api/*",
+      "/manage",
+      "/manage.html",
+      "/manage/*",
+      "/portal",
+      "/portal.html",
+      "/portal/*",
+      "/",
+      "/map.html"
+    ]
   },
   "d1_databases": [
     {
@@ -25,6 +35,15 @@
       "database_id": "da54bed9-19e4-4559-91a0-605661217183",
       "migrations_dir": "migrations"
     }
+  ],
+  "routes": [
+    {
+      "pattern": "readysetco-op.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.readysetco-op.com",
+      "custom_domain": true
+    }
   ]
 }
-
