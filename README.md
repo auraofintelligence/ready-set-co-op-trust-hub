@@ -20,6 +20,23 @@ Strange But True is the initial sole trader operator. ready SET Co-op remains pr
 
 **How it works and role referrals.** The public [process map](https://readysetco-op.com/how-it-works.html) shows the steps, whose turn it is and what each account role can open. The [work and volunteer records guide](https://readysetco-op.com/work-records.html) explains what organisers and hosts need to keep. In the portal, a committee can draft roles for its group, a Webmaster can open them, and a person can request a verified referral to the named host.
 
+## Community interfaces for future agents
+
+Updated 2 December 2026. The domain and subdomain below are the community-facing entrances to these connected projects.
+
+| Community interface | Address | Purpose | Source repository |
+| --- | --- | --- | --- |
+| ready SET Co-op | [readysetco-op.com](https://readysetco-op.com/) | Co-op proposal, participation, training and work, member portal, courses and process maps | [ready-set-co-op-trust-hub](https://github.com/auraofintelligence/ready-set-co-op-trust-hub) |
+| Straddie Noticeboard Network (SNN) | [snn.readysetco-op.com](https://snn.readysetco-op.com/) | Noticeboard proposal, demonstration boards and screens, notice drafting and community information | [straddie-noticeboard-cloudflare](https://github.com/auraofintelligence/straddie-noticeboard-cloudflare) |
+
+Use these addresses in public links, onboarding instructions, navigation, canonical URLs and future documentation. Accounts, courses and administration open through [the ready SET Co-op portal](https://readysetco-op.com/portal.html). Link between the two community interfaces where their activities connect.
+
+The existing `workers.dev` hostnames are technical aliases of the same deployments; retain them for diagnostics and compatibility. GitHub is the source and development home. Earlier GitHub Pages editions are historical entry points. Direct the community to the domain and subdomain above.
+
+Both projects remain proposals. Available website tools, draft courses and demonstration notices do not establish an operating screen network, cooperative registration, confirmed work placements or nationally recognised training. Preserve the stated stage of each feature.
+
+Continue publishing through each repository's existing `main` → Cloudflare build connection. Preserve the `ready-setco` and `straddie-noticeboard-cloudflare` Worker identities and the existing Ready SETCO D1 database. Check GitHub `main` before resuming a local checkout: it can be ahead of this PC. Compare and preserve local edits before synchronising.
+
 ## Role in Aura of Intelligence
 
 This is the sustainable employment, training and co-operative organising component of **[Aura of Intelligence](https://auraofintelligence.github.io/)**, Luke Nathan Hayes's single master system for Joyful Responsible Abundance. It connects local businesses, community organisations, paid workers, volunteers and learners through proposed shared services, practical courses, private experience and evidence records, and locally chosen projects. The course platform supports the connected club, noticeboard and screen-media work; legal formation and each organisation's decisions retain their own authority.
@@ -38,14 +55,14 @@ This is the sustainable employment, training and co-operative organising compone
 
 The [Members & decisions](https://readysetco-op.com/members.html) page connects this preparation to founding participation. The public tools help people prepare and discuss; saving a plan does not register a cooperative or admit a member.
 
-## Two public entry points, one repository
+## Hosting and earlier public editions
 
 | Site | Role |
 | --- | --- |
-| [ready SET Co-op on Cloudflare](https://readysetco-op.com/index.html) | Current public site and live co-op hub, with same-origin Worker API, dedicated D1 register and public place data |
-| [ready SET Co-op Trust Hub on GitHub Pages](https://readysetco-op.com/) | Public project information and source-linked research from this repository; operational requests point to the Cloudflare API |
+| [ready SET Co-op community interface](https://readysetco-op.com/) | Primary community website, member portal and tools, served by the existing Cloudflare Worker and dedicated D1 database |
+| [Earlier Trust Hub edition on GitHub Pages](https://auraofintelligence.github.io/ready-set-co-op-trust-hub/) | Earlier public entry point; use the community domain for current participation and account workflows |
 
-Both sites are maintained from this repository. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The GitHub Pages edition is not a second operational database.
+This repository maintains the ready SET Co-op site. SNN has its own repository and Worker, as listed above. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The earlier GitHub Pages edition has no separate operational database.
 
 All 67 pages share one header. The [site directory](https://readysetco-op.com/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
 
@@ -122,7 +139,7 @@ A future personal Aura of Intelligence or agent could help a person document a c
 
 ## First proposed shared project: Straddie Noticeboard Network
 
-The [current Cloudflare Noticeboard Network](https://snn.readysetco-op.com/) is a separate implementation and the first proposed project for cooperative stewardship. Its current public service and publisher arrangements must be considered separately from ready SET Co-op formation.
+The [current Cloudflare Noticeboard Network](https://snn.readysetco-op.com/) is a separate implementation and the first proposed project for cooperative stewardship. Its demonstration tools and any future publisher or hosting agreements are separate from ready SET Co-op formation. It is a proposed network, with permanent installations and editorial operations still to be agreed.
 
 The intended everyday network connects residents, businesses, clubs, community groups and visitors through useful local notices, events, service information, websites and shared screens. It incorporates the disruption and recovery principles of [Aura Disaster Resilience](https://auraofintelligence.github.io/aura-disaster-resilience/): preserve the original issuer, issue and checked times, expiry and the difference between current, cached and demonstration information. Official emergency authorities retain responsibility for emergency directions.
 
@@ -381,7 +398,7 @@ The earlier automated organisation relationship block is retained below for hist
 
 - First substantive build: 21 May 2026.
 - GitHub repository: [ready-set-co-op-trust-hub](https://github.com/auraofintelligence/ready-set-co-op-trust-hub).
-- Public site: [visit the public site](https://auraofintelligence.github.io/ready-set-co-op-trust-hub/).
+- Public site: [ready SET Co-op community interface](https://readysetco-op.com/).
 
 ## Related public projects
 
