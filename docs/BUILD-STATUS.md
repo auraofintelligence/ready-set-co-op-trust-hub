@@ -19,6 +19,12 @@ Template:
 ```
 
 ### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
+- Changed: at Luke's request, added a note near the top of `docs/cheatsheets/README.md` and `docs/cheatsheets/webmaster.md`, and in the index's "Writing a new handover guide" section. The note says the tasks and steps are working demonstrations, meant to change through continual learning and process management, not fixed rules. It asks whoever finds a better way to update the guide and log what changed and why. It says the safety rules (push to `main` goes live, no secrets in the repo, keep "proposed" wording) still apply until Luke changes them. Branch `docs/webmaster-cheatsheet`, local only. Not pushed.
+- Checked: `npm run check` and `npm test`.
+- Not done / unsure: Luke has not approved a push.
+- Next: Luke reviews the guides.
+
+### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
 - Changed: rewrote `docs/cheatsheets/webmaster.md` and `docs/cheatsheets/README.md` as onboarding and handover guides, at Luke's request. An earlier draft wording about who does which roles today was dropped before it was committed. The Webmaster guide now has "Your first day", "Your first week", "Tasks you'll do regularly" and "Handing over to the next person". The index lists each role with a one line "what this role takes on" and marks which guides exist. `AGENTS.md` is unchanged from the previous commit. Branch `docs/webmaster-cheatsheet`, local only. Not pushed.
 - Checked: `npm run check` and `npm test` (see "Checks" below).
 - Not done / unsure: Luke has not approved a push.

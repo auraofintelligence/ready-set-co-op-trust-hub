@@ -6,6 +6,17 @@ Ready SET Co-op is a proposed cooperative. These guides describe how the site an
 
 Each guide is written as an onboarding handover for whoever picks up the role.
 
+**These tasks are working demonstrations.**
+
+The tasks and steps in these guides show how the role can run today. They are not fixed rules. They are meant to change and improve through continual learning and process management.
+
+If you find a better way, update the guide. Then add a log entry in `docs/BUILD-STATUS.md` saying what changed and why.
+
+The safety rules still apply until Luke changes them:
+- A push to `main` goes live.
+- No secrets in the repo.
+- Keep the "proposed" wording.
+
 Start with [BUILD-STATUS.md](../BUILD-STATUS.md). It says where the build is up to.
 
 ## How to use this index
@@ -96,3 +107,4 @@ The operator is Luke Hayes, trading as Strange But True (`AGENTS.md`, `README.md
 4. Use real commands, files and citations. Do not invent steps.
 5. Keep the "proposed" wording.
 6. Add the guide to the table above, and log it in BUILD-STATUS.md.
+7. Treat the new guide's tasks as working demonstrations too. They can change through continual learning and process management. The safety rules above still apply until Luke changes them.

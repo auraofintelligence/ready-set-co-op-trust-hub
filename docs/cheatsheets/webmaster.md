@@ -7,6 +7,17 @@ Ready SET Co-op is still a proposed cooperative. Keep that wording in anything y
 
 This guide is a handover. It tells you how to pick up the role, what you will do often, and how to pass it on.
 
+**These tasks are working demonstrations.**
+
+The tasks and steps in these guides show how the role can run today. They are not fixed rules. They are meant to change and improve through continual learning and process management.
+
+If you find a better way, update the guide. Then add a log entry in `docs/BUILD-STATUS.md` saying what changed and why.
+
+The safety rules still apply until Luke changes them:
+- A push to `main` goes live.
+- No secrets in the repo.
+- Keep the "proposed" wording.
+
 Last checked against the repo: 11 Dec 2026.
 
 ## Start here (30 seconds)
