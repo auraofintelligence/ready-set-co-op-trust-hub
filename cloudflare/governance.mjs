@@ -1,3 +1,5 @@
+import { ROOM_WORKSPACE_ID, SEAT_KEYS } from './co-op-room-data.mjs';
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const JURISDICTIONS = ['QLD', 'NSW', 'VIC', 'TAS', 'SA', 'WA', 'ACT', 'NT', 'other'];
 const TYPES = ['undecided', 'distributing', 'non-distributing-shares', 'non-distributing-no-shares'];
@@ -7,12 +9,12 @@ const WORKSPACE_FIELDS = ['name', 'locality', 'jurisdiction', 'cooperativeType',
 const RECORD_FIELDS = ['title', 'status', 'owner', 'dueDate', 'sourceRef', 'evidenceRef', 'body', 'details'];
 const enumOf = (...values) => ({ values });
 const DETAILS = {
-  task: { milestone: 600, dependency: 600, completionCriteria: 1500 },
+  task: { milestone: 600, dependency: 600, completionCriteria: 1500, seat: enumOf(...SEAT_KEYS), claimedBy: 160, roleRef: 600, ruleRef: 600, proposedStep: 'boolean', progress: enumOf('open', 'claimed', 'done') },
   rule: { section: 600, proposedText: 3000, rationale: 1000, modelRuleReference: 600 },
   meeting: { meetingType: enumOf('formation', 'board', 'general', 'agm', 'other'), scheduledDate: 'date', noticeDate: 'date', location: 600, chair: 600, minuteTaker: 600, agenda: 2000, attendanceCount: 'integer', quorumRequirement: 600, quorumConfirmed: 'boolean', minutesRef: 600 },
   decision: { resolutionType: enumOf('ordinary', 'special', 'board', 'formation-rules', 'other'), meetingRef: 600, motion: 2000, eligibleVotes: 'integer', votesFor: 'integer', votesAgainst: 'integer', abstentions: 'integer', outcome: enumOf('proposed', 'carried', 'not-carried', 'deferred', 'withdrawn'), decisionDate: 'date', thresholdBasis: 600, conflicts: 1000 },
   membership: { memberRef: 600, memberName: 600, memberType: enumOf('individual', 'body-corporate'), applicationDate: 'date', admissionDate: 'date', participationReviewDate: 'date', activeMembershipBasis: 1000, membershipStage: enumOf('prospective', 'applicant', 'admitted', 'resigned', 'cancelled'), decisionRef: 600, consentRef: 600 },
-  role: { roleName: 600, holderName: 600, appointmentDate: 'date', termEnd: 'date', appointmentRef: 600, delegation: 1500, conflicts: 1000 },
+  role: { roleName: 600, holderName: 600, appointmentDate: 'date', termEnd: 'date', appointmentRef: 600, delegation: 1500, conflicts: 1000, seatKey: enumOf(...SEAT_KEYS), seatState: enumOf('proposed'), legalSource: 600, sourceUrl: 600, requirement: 1500, duties: 1500 },
   finance: { category: enumOf('budget', 'shares', 'fees', 'reserves', 'reporting', 'other'), amountCents: 'money', currency: enumOf('AUD'), period: 600, basis: 1000, restrictions: 1000, approvalRef: 600 },
   handover: { fromEntity: 600, toEntity: 600, scope: 1500, effectiveDate: 'date', consentRef: 600, acceptanceRef: 600, liabilities: 1000, recordsPlan: 1000 },
   policy: { topic: 600, versionLabel: 600, reviewDate: 'date', approvalRef: 600, scope: 1500 },
@@ -25,7 +27,7 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 const rows = result => result?.results ?? [];
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });
 
-class GovernanceError extends Error {
+export class GovernanceError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
 function fail(status, code, message) { throw new GovernanceError(status, code, message); }
@@ -97,10 +99,13 @@ function recordData(data, kind, workspace, create = false) {
   if (approved && !result.evidenceRef) fail(400, 'evidence_required', 'Record the decision or completion evidence before selecting this status.');
   if (kind === 'decision' && result.details.outcome === 'carried' && (!result.evidenceRef || !result.details.decisionDate || !result.details.meetingRef)) fail(400, 'decision_evidence_required', 'A carried resolution needs its decision date, meeting or ballot reference and evidence reference.');
   if (kind === 'membership' && result.details.membershipStage === 'admitted' && (!['registered', 'operating'].includes(workspace.stage) || !result.details.admissionDate || !result.details.decisionRef || !result.evidenceRef)) fail(400, 'admission_evidence_required', 'An admitted membership record needs registered cooperative details, an admission date and its decision evidence.');
+  // A Co-op Room seat describes a proposed office. It is never an appointment and never grants access.
+  if (kind === 'role' && result.details.seatKey && (approved || ['holderName', 'appointmentDate', 'termEnd', 'appointmentRef'].some(key => result.details[key]))) fail(400, 'seat_not_appointment', 'A seat is a proposed office, not an appointment. Record any real appointment separately with its evidence.');
   if (kind === 'handover' && approved && ['fromEntity', 'toEntity', 'effectiveDate', 'consentRef', 'acceptanceRef'].some(key => !result.details[key])) fail(400, 'handover_evidence_required', 'Record both legal parties, the effective date, consent and acceptance references for the handover.');
   if (encoder.encode(JSON.stringify(result)).byteLength > 10 * 1024) fail(413, 'record_too_large', 'Keep each record under 10 KB; use references to longer documents.');
   return result;
 }
+export const governanceRecordData = (data, kind, workspace, create = false) => recordData(data, kind, workspace, create);
 function workspaceFromRow(row) {
   if (!row) return null;
   return { id: row.id, ...JSON.parse(row.data_json), jurisdictionReview: row.jurisdiction === 'QLD' ? 'qld-guide-available' : 'local-review-required', version: row.version, createdAt: row.created_at, createdBy: row.created_by, updatedAt: row.updated_at, updatedBy: row.updated_by };
@@ -220,7 +225,7 @@ async function exportWorkspace(db, workspaceId, now) {
   return json({ schemaVersion: 1, exportedAt: now, workspace: workspaceFromRow(rows(result[0])[0]), records: rows(result[1]).map(recordFromRow), workspaceRevisions: rows(result[2]).map(revisionFromRow), recordRevisions: rows(result[3]).map(revisionFromRow) }, 200, { 'Content-Disposition': `attachment; filename="ready-setco-governance-${workspaceId}.json"` });
 }
 
-export async function handleGovernanceRequest(request, env, { actor, now, readJSON, workspaceScope=null }) {
+export async function handleGovernanceRequest(request, env, { actor, now, readJSON, workspaceScope=null, webmaster=true }) {
   const url = new URL(request.url);
   if (!url.pathname.startsWith('/api/admin/governance')) return null;
   try {
@@ -245,6 +250,7 @@ export async function handleGovernanceRequest(request, env, { actor, now, readJS
     }
     const workspaceId = id(workspaceKey);
     if(workspaceScope!==null&&!workspaceScope.includes(workspaceId))fail(404,'not_found','The formation workspace was not found.');
+    if (workspaceId === ROOM_WORKSPACE_ID && !webmaster && !['GET', 'HEAD'].includes(request.method)) fail(403, 'room_webmaster_only', 'Only the Webmaster can change the Co-op Room for now.');
     const workspaceRow = await getWorkspace(db, workspaceId,actor), workspace = workspaceFromRow(workspaceRow);
     if (!resource) {
       noQuery(url);

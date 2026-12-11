@@ -2,6 +2,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { createRepository, PARTICIPANT_STATUSES } from './repository.mjs';
 import { handleMapRequest } from './map-records.mjs';
 import { handleGovernanceRequest } from './governance.mjs';
+import { handleRoomRequest } from './co-op-room.mjs';
 import { resolveAccountSession, handleAccountRequest } from './accounts.mjs';
 import { handleMemberServiceRequest, memberGovernanceScope } from './member-services.mjs';
 import { handleWorkRequest } from './work-roles.mjs';
@@ -263,7 +264,8 @@ export function createWorker({ keyResolver, now = () => new Date().toISOString()
     async fetch(request, env) {
       const url = new URL(request.url);
       const api = url.pathname === '/api' || url.pathname.startsWith('/api/');
-      const privatePage = /^\/manage(?:\.html|\/.*)?$/i.test(url.pathname);
+      const roomPage = /^\/co-op-room(?:\.html|\/.*)?$/i.test(url.pathname);
+      const privatePage = roomPage || /^\/manage(?:\.html|\/.*)?$/i.test(url.pathname);
       const portalPage = /^\/portal(?:\.html|\/.*)?$/i.test(url.pathname);
       let corsOrigin;
       try {
@@ -296,6 +298,8 @@ export function createWorker({ keyResolver, now = () => new Date().toISOString()
           if (identity) {
             workspaceScope=await memberGovernanceScope(env.DB,identity);
             const governanceRoute=url.pathname.startsWith('/api/admin/governance');
+            // The Co-op Room page is Webmaster only until prospective members are invited.
+            if (roomPage && !identity.webmaster) return secure(new Response(null,{status:303,headers:{Location:'/portal.html'}}),{privatePage:true});
             if (!identity.webmaster && (!workspaceScope.length || (!privatePage && !governanceRoute))) fail(403,'forbidden','This account does not have access to this organiser area.');
             actor=`account:${identity.accountId}`;
           } else {
@@ -331,7 +335,12 @@ export function createWorker({ keyResolver, now = () => new Date().toISOString()
           const repository = createRepository(env.DB);
           if (url.pathname.startsWith('/api/admin/governance')) {
             if (!['GET', 'HEAD'].includes(request.method)) requireSameOrigin(request, url, { required: true });
-            const response = await handleGovernanceRequest(request, env, { actor, workspaceScope, now: now(), readJSON: () => readJSON(request) });
+            const response = await handleGovernanceRequest(request, env, { actor, workspaceScope, webmaster: identity?.webmaster === true, now: now(), readJSON: () => readJSON(request) });
+            if (response) return secure(response, { api });
+          }
+          if (/^\/api\/admin\/room(?:\/|$)/.test(url.pathname)) {
+            if (!['GET', 'HEAD'].includes(request.method)) requireSameOrigin(request, url, { required: true });
+            const response = await handleRoomRequest(request, env, { identity, actor, now: now(), readJSON: () => readJSON(request) });
             if (response) return secure(response, { api });
           }
           if (url.pathname.startsWith('/api/map/') || url.pathname.startsWith('/api/admin/map/')) {
@@ -379,6 +388,7 @@ export function createWorker({ keyResolver, now = () => new Date().toISOString()
         if (assetUrl.pathname === '/') assetUrl.pathname = '/index.html';
         if (assetUrl.pathname === '/portal') assetUrl.pathname = '/portal.html';
         if (assetUrl.pathname === '/manage') assetUrl.pathname = '/manage.html';
+        if (assetUrl.pathname === '/co-op-room') assetUrl.pathname = '/co-op-room.html';
         const assetRequest = assetUrl.href === url.href ? request : new Request(assetUrl, request);
         return secure(await env.ASSETS.fetch(assetRequest), { privatePage:privatePage||portalPage, passwordCrypto:portalPage, allowLocation: url.pathname === '/map.html' });
       } catch (error) {

@@ -24,6 +24,7 @@ export const directoryGroups = [
   { id: 'private-page', title: 'Accounts and private workspaces', pages: [
     ['portal.html', 'Member portal', 'Sign in or create an account. Open your group information, courses and tools available to your role.'],
     ['manage.html', 'Organiser workspace', 'Authorised organisers can manage formation records, enquiries and map reviews.'],
+    ['co-op-room.html', 'Co-op Room', 'Private working room for forming Ready SET Co-op. Webmaster only for now.'],
   ] },
   { id: 'about-site', title: 'About Ready SET Co-op', pages: [
     ['index.html', 'Home', 'See what Ready SET Co-op is building and find the main ways to get involved.'],

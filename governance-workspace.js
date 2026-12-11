@@ -200,7 +200,9 @@
       markDirty('record',false); renderRecords(); recordForm.elements.namedItem('title').focus();
     }
     function collectDetails() {
-      const details={};
+      // Keep saved details this form does not show (for example Co-op Room seat and task fields).
+      const shown=new Set(FIELDS[kind].map(field=>field.key)),details={};
+      for(const [key,value] of Object.entries(selected?.details||{})) if(!shown.has(key)) details[key]=value;
       for (const field of FIELDS[kind]) {
         const input=recordForm.elements.namedItem(`detail_${field.key}`);
         if (field.type==='checkbox') {details[field.key]=input.checked;continue;}

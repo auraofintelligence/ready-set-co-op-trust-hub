@@ -16,7 +16,7 @@ for (const directory of ['scripts', 'cloudflare']) {
     if (entry.isFile() && /\.mjs$/.test(entry.name)) sourceFiles.push(path.join(root, directory, entry.name));
   }
 }
-for (const name of ['join.js', 'manage.js', 'portal.js', 'work-portal.js', 'process-search.js', 'password-crypto-worker.js', 'operations-config.js', 'script.js', 'map.js', 'map-icons.js', 'reading.js', 'translation.js', 'formation-data.js', 'formation.js', 'governance-workspace.js']) {
+for (const name of ['join.js', 'manage.js', 'co-op-room.js', 'portal.js', 'work-portal.js', 'process-search.js', 'password-crypto-worker.js', 'operations-config.js', 'script.js', 'map.js', 'map-icons.js', 'reading.js', 'translation.js', 'formation-data.js', 'formation.js', 'governance-workspace.js']) {
   await readFile(path.join(root, name));
   sourceFiles.push(path.join(root, name));
 }
@@ -28,7 +28,7 @@ for (const source of sourceFiles) {
 const configuration = JSON.parse(await readFile(path.join(root, 'wrangler.jsonc'), 'utf8'));
 if (configuration.name !== 'ready-setco' || configuration.assets?.directory !== './dist' ||
     !configuration.assets.run_worker_first.includes('/api/*') ||
-    !['/manage', '/manage.html', '/manage/*', '/', '/map.html'].every(route => configuration.assets.run_worker_first.includes(route)) ||
+    !['/manage', '/manage.html', '/manage/*', '/co-op-room', '/co-op-room.html', '/co-op-room/*', '/', '/map.html'].every(route => configuration.assets.run_worker_first.includes(route)) ||
     configuration.d1_databases?.[0]?.binding !== 'DB') {
   throw new Error('The operations routes and dedicated database binding must remain configured.');
 }
