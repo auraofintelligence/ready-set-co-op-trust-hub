@@ -1,11 +1,12 @@
 # Webmaster handover guide
 
-For: whoever is taking on the Webmaster role for Ready SET Co-op.
+For: whoever looks after the Ready SET Co-op website and welcomes the first members.
+Written for someone who does not code.
 Also for: any AI helping that person.
 
-Ready SET Co-op is still a proposed cooperative. Keep that wording in anything you write.
+Ready SET Co-op is still a proposed cooperative. Keep that wording in anything you say or write.
 
-This guide is a handover. It tells you how to pick up the role, what you will do often, and how to pass it on.
+This guide is about running the website and onboarding people. It is not about coding. Luke barely codes and asks AI agents to do it. For coding, see [How to ask an AI agent to change the site](#how-to-ask-an-ai-agent-to-change-the-site).
 
 **These tasks are working demonstrations.**
 
@@ -14,316 +15,315 @@ The tasks and steps in these guides show how the role can run today. They are no
 If you find a better way, update the guide. Then add a log entry in `docs/BUILD-STATUS.md` saying what changed and why.
 
 The safety rules still apply until Luke changes them:
-- A push to `main` goes live.
-- No secrets in the repo.
-- Keep the "proposed" wording.
+- Nothing goes live on the public website unless Luke says OK.
+- Never share passwords, recovery codes or private links in the repo, in public, or with the wrong person.
+- Keep the "proposed" wording. Do not promise things that are not built yet.
 
-Last checked against the repo: 11 Dec 2026.
+Last checked against the website code: 11 Dec 2026.
 
-## Start here (30 seconds)
+## Start here
 
-1. Read the top of [../BUILD-STATUS.md](../BUILD-STATUS.md). It says what happened last and what is next.
-2. Run `git pull --ff-only`.
-3. Check the live site: https://readysetco-op.com/api/health should show `{"status":"ok"}`.
-4. When you finish, add a log entry to BUILD-STATUS.md.
+1. Open [../BUILD-STATUS.md](../BUILD-STATUS.md). Read the session log at the top and the open threads. It says what happened last and what is next.
+2. Open the live site: https://readysetco-op.com/
+3. Sign in to the Member portal as Webmaster: https://readysetco-op.com/portal.html
+4. Look at new enquiries, map suggestions and anything waiting for review.
 
 ## The one big rule
 
-A push to `main` goes live.
-It also changes the live database.
-Never push to `main` without a clear OK from Luke.
+A change to the website code goes live when it is put on the main copy of the site.
+Luke must say OK first.
+You do not need to do this yourself. Ask an AI agent, and ask it to show you first.
 
-Source: `docs/AUTOMATIC-DEPLOYMENT.md`.
+The day to day jobs in this guide (replying, inviting, reviewing, publishing courses) happen inside the portal. They do not need any code.
 
-## Your first day
+## The people who come to the site
 
-Work through these in order.
+Many business owners on Straddie are not comfortable with technology. Keep things simple, short and friendly. Offer to help in person or by phone if that suits them.
 
-1. **Read the rules.** Read `AGENTS.md` and the rebuild brief, `docs/REBUILD-BRIEF.md`. They explain the purpose, the audience and the wording rules.
-2. **Read where the build is up to.** Open [../BUILD-STATUS.md](../BUILD-STATUS.md). Read the session log, the state of the build and the open threads.
-3. **Check the code.** Run `git log --oneline -15`. See what changed recently.
-4. **Set up your device.** Follow "Local setup" below. Then run `npm run check` and `npm test`.
-5. **Look at the live site.** Open https://readysetco-op.com/ and https://readysetco-op.com/api/health.
-6. **Sign in as Webmaster.** Go to https://readysetco-op.com/portal.html. Administration opens by default (`docs/MEMBER-SERVICES.md`).
-7. **Look around the portal.** Find the Webmaster area, Committee invitations, Learning and evidence desk, Course builder and the link "Formation & organiser records" (`manage.html`).
-8. **Save your own recovery codes** from Account security, and keep them private. There is no email recovery (`README.md`, `docs/MEMBER-AUTH.md`).
-9. **Do not change anything live on day one.** Read first. Ask Luke before any change that would reach `main`.
-10. **Log it.** Add a log entry to BUILD-STATUS.md saying you started and what you found.
+There are four main paths:
 
-## Your first week
-
-1. Review any new enquiries and map suggestions. See "Task: review enquiries and map pins".
-2. Look at the course drafts in Course builder. Do not publish anything without Luke's OK.
-3. Make one small change on a branch, on your own device. Run the checks. Do not push to `main` without Luke's OK.
-4. Read the operating docs: `docs/MEMBER-SERVICES.md`, `docs/MEMBER-AUTH.md`, `docs/AUTOMATIC-DEPLOYMENT.md`, `docs/CLOUDFLARE-OPERATIONS.md`.
-
-## Tasks you'll do regularly
-
-- **After time away:** follow "Coming back after time away" below.
-- **Review enquiries** from the Take part form.
-- **Review map suggestions:** publish, reject, correct or archive.
-- **Review evidence** in the Learning and evidence desk.
-- **Manage accounts:** invitations, recovery links, disable or re-enable.
-- **Manage courses:** edit drafts, choose audiences, publish when cleared.
-- **Change site wording or pages** when Luke asks.
-- **Check deploys** after a push to `main`.
-- **Log each session** in BUILD-STATUS.md.
-
-Each task is written out below.
+1. **Members and cofounders.** Local businesses, clubs, community organisations and community leaders who are invited to help found the co-op.
+2. **People looking for work or training.** Local Australians, and working holiday makers visiting the island.
+3. **Local businesses that do not want to be members.** They may want staff, or they may want to register interest in the Straddie Noticeboard Network.
+4. **Everyone else.** Visitors who just want to look around, try the sample lesson, or suggest a place for the map.
 
 ## Where things are
 
-- Live site: https://readysetco-op.com/
-- Health check: https://readysetco-op.com/api/health
-- Member portal (sign in as Webmaster): https://readysetco-op.com/portal.html
-- Organiser workspace: `manage.html`. Open it from the Webmaster area of the portal (button "Formation & organiser records").
-- Noticeboard Network (a separate repo and Worker): https://snn.readysetco-op.com/
-- Code: https://github.com/auraofintelligence/ready-set-co-op-trust-hub
-- Server code: `cloudflare/` folder. Entry point `cloudflare/worker.mjs`.
-- Database updates: `migrations/` folder.
-- Settings: `wrangler.jsonc`.
-- Page text: `.html` files in the top folder.
-- Helper scripts: `scripts/` folder.
-- Tests: `tests/` folder.
-- More docs: `docs/` folder.
+- **Live site:** https://readysetco-op.com/
+- **Member portal:** https://readysetco-op.com/portal.html. Sign in here. As Webmaster you see the **Webmaster** tab.
+- **Formation & organiser records:** the link inside the Webmaster tab opens the organiser workspace (`manage.html`). It holds **Expressions of interest** (enquiries) and **Review map suggestions**.
+- **Take part form:** https://readysetco-op.com/join.html. This is where people send an enquiry.
+- **Training & work:** https://readysetco-op.com/jobs.html
+- **Notices, news & media:** https://readysetco-op.com/media-assets.html. This page describes the Straddie Noticeboard Network.
+- **Noticeboard Network site:** https://snn.readysetco-op.com/. The page is up, but the network is not ready yet.
 
-## In plain words: what Cloudflare is doing
+Tabs in the portal that you will use:
+- **Webmaster**: accounts, invitations, group access, the Learning and evidence desk, and local group settings.
+- **Committee**: work and volunteer roles, applications to review, and group notices.
+- **Course builder**: course drafts and publishing.
+- **Account security**: your own password and recovery codes.
 
-- A **Worker** is the server program. It runs `cloudflare/worker.mjs`.
-- **D1** is the database. This site has its own, called `ready-setco-operations`.
-- **Workers Builds** is the robot that watches GitHub `main`. When `main` changes it tests, builds and deploys.
-- **`wrangler.jsonc`** names the Worker (`ready-setco`) and the database. Do not change those names. The IDs in it are not secrets and are meant to be committed (`docs/CLOUDFLARE-OPERATIONS.md`).
-- Real secrets (like `READY_AUTH_SECRET`) live in the Cloudflare dashboard only. Never put one in Git, a file or a chat.
+## Your first day
 
-## Local setup (any device)
+1. Read [../BUILD-STATUS.md](../BUILD-STATUS.md).
+2. Sign in to the portal. Look around the tabs listed above. Do not change anything yet.
+3. Open **Formation & organiser records**. Look at **Expressions of interest**.
+4. Go to **Account security** and make sure your own recovery codes are saved somewhere private. There is no email recovery.
+5. Read "What is not built yet" below, so you do not promise anything.
 
-You need Node.js 24 or newer (`.nvmrc` says 24).
+## Your first week
 
-```sh
-git clone https://github.com/auraofintelligence/ready-set-co-op-trust-hub
-cd ready-set-co-op-trust-hub
-npm ci
-```
+1. Work through any new enquiries. See "Welcoming and answering new enquiries".
+2. Check map suggestions.
+3. Look at course drafts in Course builder. Do not publish without Luke's OK.
+4. Talk with Luke about who the first members and cofounders will be.
 
-If a command says it cannot find a package (for example jsdom), run `npm ci` again. The `node_modules` folder is not in Git.
+## Welcoming and answering new enquiries
 
-Local data stays on that device. Local SQLite is separate from the live database (`docs/CLOUDFLARE-OPERATIONS.md`).
+Enquiries come from the **Take part** form. People choose how they are taking part and what interests them.
 
-Unpushed work only exists on the device where you did it.
+To see them:
+1. Sign in to the portal as Webmaster.
+2. Choose **Formation & organiser records**.
+3. Go to **Expressions of interest**.
+4. You can search by name, email or organisation, and filter by stage.
 
-## The commands
+To follow up one person:
+1. Choose the person. The **Review participant** panel opens.
+2. Contact them in the way they agreed to (usually email or phone).
+3. Set **Next stage**: Interest received, Contacted, Pilot partner agreed, Interested in founding, or Withdrawn.
+4. Add **Private follow-up notes**.
+5. Choose **Save review**. Every change is kept in the history.
 
-All are in `package.json`.
+Things to remember:
+- An enquiry is not membership, a job or a placement.
+- **Download private register** saves a copy that holds personal details. Keep it private.
 
-- `npm run check`: checks code syntax, every page link, the menu, the directory and private file rules. Takes about 2 seconds.
-- `npm test`: runs all tests. About 40 seconds. Last run: 211 passed, 0 failed.
-- `npm run build`: makes the public files in `dist/`. `dist/` is rebuilt every time and is not saved in Git.
-- `npm run build:cloudflare`: runs check, test and build together. It does not deploy. It is what the robot runs.
-- `npm start`: runs the site on your own device at http://127.0.0.1:8792. It makes a local database in `.local/`. It prints a one time admin token at start. Use that token only on the local `manage.html`.
-- `npm run deploy`: **do not run by hand.** It changes the live database and deploys the live site. The robot runs it after a push to `main`. A manual release needs Luke's explicit OK first (`docs/CLOUDFLARE-OPERATIONS.md`).
+### Path 1: members and cofounders
 
-Read-only is always safe: `git status`, `git log`, `git diff`, `npm run check`, `npm test`.
+- Thank them for their interest.
+- Explain that Ready SET Co-op is still forming. Membership is decided through a separate process later.
+- Invite them to a conversation with Luke about helping to shape it.
+- If they want to help found it, the stage **Interested in founding** fits.
 
-## How a deploy happens
+### Path 2: people looking for work or training
 
-1. Someone pushes to `main`.
-2. Cloudflare installs packages.
-3. It runs `npm run build:cloudflare` (check, test, build).
-4. It runs `npm run deploy`: checks the target, applies new migrations to the live database, then deploys the Worker and pages.
-5. A failed check or migration stops the deploy.
-6. A migration that worked stays applied even if the later upload fails.
-7. There is no lock. Do not push twice in a row without waiting.
+- Ask what kind of work or training they want, and when they are available.
+- Point them to **Training & work** (jobs.html).
+- Say clearly that roles are still being developed. Do not promise a job.
 
-Source: `docs/AUTOMATIC-DEPLOYMENT.md`, `README.md` (Automatic Cloudflare deployment).
+### Path 3: local businesses that do not want to be members
 
-To follow a deploy: open the **Workers Builds: ready-setco** check on the commit in GitHub. Then open the live health URL and the pages you changed.
+- They do not have to join to ask for help.
+- Ask what they need: staff, training for their team, or interest in the Noticeboard Network.
+- See "Helping a local business find staff" and "Registering interest in the Noticeboard Network" below.
 
-Preview builds are switched off in Cloudflare, per `docs/AUTOMATIC-DEPLOYMENT.md`. This repo has no `.github/workflows` folder.
+## Turning an enquiry into an account
 
-## Task: change words on a page
+An account lets a person keep their details, take courses and apply to a local group. An account is not membership.
 
-1. Find the file (for example `events.html`).
-2. Check first whether it is **generated**. If so, edit the source, then run the generator. Edits to a generated file are overwritten.
-3. Run `npm run check`.
-4. Keep the wording "proposed" or "still forming". Do not imply members, property, funding or approvals that do not exist (`AGENTS.md`).
+A person can make their own account on the portal with **Create an account**.
 
-Generated pages and their sources:
+Or you can invite them:
+1. Open the **Webmaster** tab.
+2. Open **Invite a participant**.
+3. Enter their **Name**, **Contact email** and **Username**.
+4. Choose **Prepare invitation link**.
+5. A private link appears. **It is not emailed.** Copy it and pass it to the person yourself, through a way you both agreed.
+6. The person opens the link, chooses a password and saves their recovery codes.
 
-- Five formation pages (`formation.html`, `cooperative-law.html`, `governance.html`, `formation-planner.html`, `cooperative-network.html`): `scripts/build-formation-pages.mjs` and `formation-data.js`. Run `node scripts/build-formation-pages.mjs` then `node scripts/refresh-shell.mjs`.
-- The 41 `pathway-*.html` pages, plus the pathway cards and `sitemap.xml` entries: `scripts/pathways.mjs`. Run `node scripts/build-pathways.mjs`.
-- `how-it-works.html`, `workflows.html`, `access-map.html`, `work-records.html`: `scripts/process-map.mjs` and `scripts/refresh-process-pages.mjs`.
-- The shared header, menu and footer on every page: `scripts/refresh-shell.mjs`, using `scripts/site-navigation.mjs`.
-- Strange but True colour markup and the Previous/Next sequence: `scripts/refresh-public-details.mjs`.
+For someone who will help run a group (committee):
+1. Open **Committee invitations**.
+2. Open **Create a committee invitation**.
+3. Enter **Name**, **Contact email**, **Username** and **Local group**.
+4. Choose **Create committee invitation**.
+5. Pass the private link on yourself. It lasts 24 hours.
+6. If the link expires, use **Renew private link**.
 
-If unsure, change the file, run `git diff`, run `npm run check`, and check the change stuck after running the generator.
+If the person already has an account, do not make a second one. Find the account under **Existing accounts**, open it with **Manage account**, then use **Group responsibilities** to give access.
 
-Source: `README.md` (Accessible design and maintenance), `docs/SITE-NAVIGATION.md`.
+## First steps for a new member or cofounder
 
-## Task: add a new page
+1. Help them sign in and save their recovery codes.
+2. Ask them to fill in **My details**.
+3. Show them **Learning & work** and the courses there.
+4. If a group is accepting applications, they can use **My applications** to apply to a local group.
+5. Explain again that portal access and legal membership are separate. Membership needs its own agreement later.
 
-1. Copy a similar page as a starting point.
-2. Add the page to `directoryGroups` in `scripts/process-map.mjs`. The check fails if a page is missing from the directory.
-3. Add it to `sitemap.xml`. The check only forces this for pathway pages, but the other public pages are listed there.
-4. If it should be in the reading order, add it to the public page sequence (also in `scripts/process-map.mjs`).
-5. Run `node scripts/refresh-shell.mjs` and `node scripts/refresh-public-details.mjs`.
-6. Run `npm run check`. It tells you what is missing.
-7. Phone first: body text 16px or more, tap targets 44px or more (`AGENTS.md`).
+Where this path hits something unfinished:
+- The co-op is not registered yet, so nobody can be admitted as a legal member yet.
+- Group applications only work for groups that are open to applications.
 
-## Task: add a database change (migration) safely
+## Helping a local business find staff
 
-A migration is a numbered SQL file in `migrations/`. The newest is `0030_remove_founding_court_day.sql`. The next is `0031_...`.
+1. Find the business enquiry in **Expressions of interest**.
+2. Contact them. Ask about the role: tasks, hours, location, pay, and who would supervise.
+3. Explain that the employer roster is still being developed. For now, start with a conversation about a real role.
+4. The site has a referral process for work and volunteer roles:
+   - A group committee can draft a role in the **Committee** tab, under **Work and volunteer roles**.
+   - The Webmaster opens the role with **Open for referrals**.
+   - A person asks for a referral, with their consent.
+   - The Webmaster reviews it in the **Referral review queue**, also in the **Committee** tab. You can share it with the named host, ask for information, or decline it.
+5. The business keeps its own employment, pay and safety records.
 
-Rules:
+Do not promise that a suitable person is available.
 
-1. Add a new file. **Never edit an old one.** Wrangler does not run a recorded file again. To fix an old change, add a new migration (example: 0030 removed a course that earlier migrations added).
-2. Make it additive: new tables, new columns, new rows. Avoid dropping or renaming.
-3. Use `IF NOT EXISTS` where you can. It lets a half done change finish (`docs/AUTOMATIC-DEPLOYMENT.md`).
-4. The database change goes live before the new code. So the new SQL must still work with the old running code.
-5. Write SQLite compatible SQL only (`docs/CLOUDFLARE-OPERATIONS.md`).
-6. Do not insert real people, members, directors or legal status (`docs/GOVERNANCE-API.md`).
-7. Many tests read every file in `migrations/` in order. Run `npm test`.
-8. Run `npm start` once. It applies migrations to your local test database.
-9. Get Luke's OK before it reaches `main`. After the deploy, check the live pages.
+## Registering interest in the Noticeboard Network
 
-## Task: course drafts and publishing
+The Straddie Noticeboard Network is **not ready yet**. Its pages are up, but notices cannot be published to a live screen network yet.
 
-Sources: `docs/LEARNING-AND-WORK.md`, `docs/LEARNING-PLATFORM-BEST-PRACTICES.md`.
+1. Thank the business for its interest.
+2. Say clearly that the network is still being planned, and that registering interest does not sign them up for anything.
+3. Record their interest in the enquiry notes, and set the stage to **Contacted** once you have replied.
+4. Tell them you will let them know when it is ready. Do not give a date unless Luke gives you one.
 
-The first drafts are added by migrations (`0012` to `0030`) with status `draft`. Five training groups: Point Lookout Fishing Club, Sandy Sports, Straddie Noticeboard Network, Minjerribah Screen & Media Network, Ready SET Co-op Skills & Work.
+## Helping job seekers and working holiday makers
 
-To publish:
+- Treat local Australians and working holiday makers the same. Neither group comes first.
+- Ask what work or training they want, and when they are free.
+- Point them to **Training & work**. Working holiday makers can read the working holiday section there.
+- Once they have an account, they can fill in **Your work and learning profile** in **Learning & work**.
+- They can ask for a private check of a skill or qualification under **Evidence reviews**.
 
-1. Sign in to the portal as Webmaster. Open **Course builder**.
-2. Choose the training group, then the course. Choose **Edit draft**.
-3. Check the content. For the club courses, the club should clear the material first (`docs/LEARNING-AND-WORK.md`).
-4. Choose **Preview as a learner**.
-5. In **Course details**, choose the audience: **People with access to this group** or **All account holders**.
-6. Choose **Publish**. Save your draft first.
-7. For group only courses, give learners **Participant** access under Webmaster, then Manage account, then Group responsibilities.
-8. In the participant view, you can test any released course.
+Visa rules:
+- **Never promise** that a job will count for a visa or that a visa will be approved.
+- Home Affairs makes visa decisions.
+- Point people to the official Home Affairs links on the Training & work page, and suggest they check the current rules.
+
+## Reviewing map pins
+
+People can suggest a place or a correction on the map. Nothing is public until someone reviews it.
+
+1. Open **Formation & organiser records**.
+2. Go to **Review map suggestions**.
+3. Under **Show**, choose **Awaiting review**.
+4. Open a suggestion. Check the place, its position and its source.
+5. Add a **Private review note** if useful.
+6. Choose **Publish this information** or **Decline suggestion**.
+7. To take a published place off the map, use **Remove a published place**. The history is kept.
+
+If someone else changed the same place, the page may refuse your change. Reload and try again.
+
+## Evidence reviews
+
+People can ask for a check of a qualification, licence, skill, workplace English or working holiday work rights.
+
+1. Open the **Webmaster** tab.
+2. Open **Learning and evidence desk**.
+3. Choose **Load evidence queue**.
+4. Open a request with **Review evidence**.
+5. Choose a **Decision**: Verify evidence, Request more information, or Decline evidence. For a verified record, you can choose Revoke verification.
+6. Choose the **Method**, add an **Expiry date** if needed, and write a **Decision note**. The person can see the note.
+7. Choose **Save decision**.
+
+You cannot review your own evidence.
+
+## Publishing courses
+
+1. Sign in and open **Course builder**.
+2. Choose the training group, then the course.
+3. Choose **Edit draft**. Read the course.
+4. For club courses (for example Point Lookout Fishing Club), the club should clear the material first.
+5. Choose **Preview as a learner**.
+6. In **Course details**, check **Who can take this course?**: People with access to this group, or All account holders.
+7. Save the draft first. Then choose **Publish to this group** or **Publish to all account holders**.
+8. For group courses, give learners **Participant** access: **Webmaster**, then the account, then **Group responsibilities**.
 
 Notes:
+- Only the Webmaster can publish courses for all account holders.
+- A finished course records what the learner did on the site. It is not a licence or a nationally recognised qualification.
+- Do not publish without Luke's OK while the courses are still drafts.
 
-- Practical tasks go to an independent human assessor. A person cannot assess their own practical.
-- A completion only records what the learner did inside the site. It is not a licence or a nationally recognised qualification.
-- Edits made in Course builder are saved in the live database. The migrations in Git only hold the starting drafts. Do not expect the repo to show later edits.
+## Account recovery without email
 
-## Task: review enquiries and map pins
+The site does not send emails. A contact email alone cannot unlock an account.
 
-Open the portal, sign in as Webmaster, then open **Formation & organiser records** (`manage.html`). Source: `README.md`, `manage.html`.
+If someone is locked out:
+1. Ask them to use **Recover access** on the sign in page with a saved recovery code.
+2. If they have no code, check who is asking, in a way you trust.
+3. In the **Webmaster** tab, find the account under **Existing accounts** and open it with **Manage account**.
+4. Choose **Prepare private recovery link**.
+5. Pass the link to that person yourself, privately.
 
-**Enquiries (Expressions of interest)**
+Other account actions on the same screen:
+- **Prepare activation link**
+- **Sign out all account sessions**
+- **Revoke unused account links**
+- Set **Account status** to Disabled or Active, then **Save account access**.
 
-- Pick a person, change status, add notes. Every change is kept in an audit trail.
-- An enquiry is not membership, a job or a placement.
-- Export is available. Exports hold personal details. Keep them private.
+Keep at least one active Webmaster. If every Webmaster is locked out, there is no way back in from the website. Ask Luke.
 
-**Map suggestions (Review map suggestions)**
+## A simple weekly routine
 
-- Choose a decision: publish, reject, correct or archive.
-- Nothing is public until someone publishes it.
-- If someone else edited the same place, the page refuses a stale change. Reload and try again.
-- The public map file only holds published places. The private export holds the full history.
+1. Read [../BUILD-STATUS.md](../BUILD-STATUS.md) for anything new.
+2. Check **Expressions of interest** for new enquiries. Reply and update the stage.
+3. Check **Review map suggestions**.
+4. Check the **Learning and evidence desk**.
+5. Check the **Referral review queue** in the **Committee** tab.
+6. Look at course drafts if any are waiting.
+7. Check invitations that are still pending or expired.
+8. Write a short note in BUILD-STATUS.md if anything changed or needs Luke.
 
-**Other review desks in the portal Webmaster area**
+## What is not built yet
 
-- Evidence reviews (Learning and evidence desk). You cannot review your own.
-- Work roles and referrals. The Webmaster opens roles and approves referrals (`scripts/process-map.mjs`).
+Do not promise these.
 
-## Task: accounts, invitations and recovery
+- Emails from the site. No invitation, welcome or password reset emails.
+- The Straddie Noticeboard Network. The pages are up, but the network is not ready.
+- The C-Hour ledger for volunteer hours.
+- Payments and payroll.
+- Legal votes or ballots.
+- File storage. Documents are shared as links.
+- Legal membership or admission.
+- Checks of accredited training.
+- Visa approval.
+- Guaranteed job placements.
+- The employer roster (still being developed).
+- A tested live backup.
+- Real places already on the map. Places are added by suggestion and review.
+- A registered cooperative.
 
-In the portal Webmaster area. Sources: `docs/MEMBER-SERVICES.md`, `docs/MEMBER-AUTH.md`.
+The navigation can also be confusing. If people get lost, help them, and tell Luke which page confused them.
 
-- **Committee invitations**: create an invitation (name, email, username, group). The private link lasts 24 hours and is shown once. **It is not emailed.** Pass it on yourself.
-- **Existing accounts**: for someone who already has an account, use group responsibilities. Do not make a second account.
-- Recovery: no email recovery exists. Use a recovery code, or prepare a private recovery link after you have checked who is asking.
-- You can disable an account and re-enable it later.
-- Keep at least one active Webmaster. The server enforces this.
-- If every Webmaster is locked out there is no back door. It needs a database owner repair (`docs/MEMBER-AUTH.md`). Keep recovery codes safe.
+## How to ask an AI agent to change the site
 
-## What is NOT built yet
+1. Tell the agent to read `AGENTS.md`, `docs/BUILD-STATUS.md` and [technical-guide-for-ai-agents.md](technical-guide-for-ai-agents.md) first.
+2. Describe the change in plain words. Say which page, what it says now, and what you want instead. A screenshot or a photo helps.
+3. Say who it is for, for example "local business owners who are not used to websites".
+4. Ask the agent to run the tests (`npm run check` and `npm test`).
+5. Ask the agent to show you the change before anything goes live.
+6. Only say OK to going live when you are happy. Going live is Luke's decision.
+7. Ask the agent to add a log entry to BUILD-STATUS.md.
 
-Do not describe these as working. Sources: `AGENTS.md`, `README.md`, `docs/MEMBER-SERVICES.md`, `docs/LEARNING-AND-WORK.md`.
+Example message:
 
-- Email sending and email password reset. No invitation or recovery emails.
-- The notice publishing and syncing network. Noticeboard demos exist in the separate SNN repo, not here.
-- The C-Hour ledger, automatic verification and personal AI agent.
-- Payments, payroll, legal votes or ballots, file storage.
-- Legal admission, active membership or voting checks. The site records evidence only.
-- Checks of accredited training. Visa approval. Job placements.
-- The employer roster (called proposed).
-- A tested live backup or move to local island servers.
-- Real places pre loaded on the map. The site does not seed real places. The map fills by suggestion and review (`README.md`).
-- The media service for photo and 360 degree records (`docs/COMMUNITY-MEDIA-PATHWAY.md`).
-- A registered cooperative. Nothing is registered yet.
-
-## Things that look odd but are intended
-
-Do not "fix" these without Luke.
-
-- Everything says "proposed" or "still forming" (`AGENTS.md`).
-- Dates in 2026 are real. It is Dec 2026 as of this sheet.
-- `dist/`, `node_modules/`, `.local/` and `cloudflare/vendor/` are not in Git. They are built (`.gitignore`).
-- Some pages are made by scripts. See the list above.
-- The password rules have no minimum length on purpose (`README.md`).
-- `workers.dev` addresses are kept as technical aliases (`README.md`).
-- Contact address sbt4183@gmail.com is the public contact for the operator.
-- "Webmaster" in club course titles means the club's website officer. It is not the co-op Webmaster.
-- Old research pages (`trust-ladder.html`, `ballow-road.html`, `horizon.html`) are kept on purpose as marked research.
-- Old migrations stay as they are, even ones that look wrong now.
-
-## Before you push checklist
-
-Tick every line.
-
-- [ ] I am on the right branch (`git branch`).
-- [ ] I pulled first (`git pull --ff-only`) and read `git log`.
-- [ ] `npm run check` passes.
-- [ ] `npm test` passes.
-- [ ] `npm run build` passes.
-- [ ] I read `git diff`. Only the files I meant to change are in it.
-- [ ] No secrets, tokens, `.env`, `.dev.vars`, `.local/` or exports are in the change.
-- [ ] Wording still says proposed. No new claim about members, venues, funding, partners or approvals.
-- [ ] New migration (if any): new number, additive, tested locally.
-- [ ] I added a log entry to `docs/BUILD-STATUS.md`.
-- [ ] Luke said OK. A push to `main` goes live.
-- [ ] After the push I will check the Workers Builds result and the health URL.
+> Please read AGENTS.md, docs/BUILD-STATUS.md and docs/cheatsheets/technical-guide-for-ai-agents.md. On the Take part page, please make the first paragraph shorter and simpler for business owners. Run the tests and show me before anything goes live. Do not put it live without my OK.
 
 ## Coming back after time away
 
-1. Open `docs/BUILD-STATUS.md`. Read the log at the top and the open threads.
-2. `git status`. If there are changes you do not remember, look with `git diff` before anything else.
-3. `git fetch`, then `git pull --ff-only`. GitHub `main` can be ahead of your device (`README.md`).
-4. `git log --oneline -15`. See what changed and who or what changed it.
-5. `npm ci` if `package-lock.json` changed.
-6. `npm run check` then `npm test`.
-7. Check the live site: https://readysetco-op.com/api/health should show `{"status":"ok"}`.
-8. Check the latest commit on GitHub has a green **Workers Builds: ready-setco** check.
-9. Sign in to the portal as Webmaster. Look at new enquiries, map suggestions and course work.
-10. Add a log entry to BUILD-STATUS.md saying you were back and what you found.
+1. Read [../BUILD-STATUS.md](../BUILD-STATUS.md): the log at the top and the open threads.
+2. Open the live site and look around.
+3. Sign in to the portal. Check new enquiries, map suggestions, evidence reviews and referrals.
+4. Ask an AI agent if anything on the site looks wrong or has changed in a way you do not understand.
 
 ## Handing over to the next person
 
-The repo treats a handover as a recorded event. Keep the original operator, the receiving person or entity, the scope, consent and effective date. Do not silently relabel earlier records (`AGENTS.md`, `docs/SBT-TO-SETCO-HANDOVER.md`).
-
 Before you hand over:
 
-1. **Get the decision in writing.** Record who is handing over, who receives the role, what is handed over and the date it takes effect.
-2. **Bring the status up to date.** Update `docs/BUILD-STATUS.md`: the state of the build, open threads, and a log entry.
-3. **Bring this guide up to date.** Fix anything that has changed.
-4. **Show them the code.** Make sure `main` on GitHub has everything. Unpushed work only exists on one device. Check `git status` on each device you used.
-5. **Walk through the first day steps above** together.
-6. **Plan access.** The Webmaster account is set up already. Any new access must be arranged by Luke or the current operator. Never share passwords in chat or email, and never put secrets in Git.
-7. **Keep records safe.** Private exports hold personal details. Pass them only to authorised people, in authorised storage (`docs/MEMBER-SERVICES.md`).
-8. **Keep at least one active Webmaster.** The server enforces this (`docs/MEMBER-AUTH.md`).
-9. **Check the live site together** after the handover: health URL and the portal.
+1. **Get the decision in writing.** Record who is handing over, who receives the role, what is handed over and the date.
+2. **Bring BUILD-STATUS.md up to date.**
+3. **Bring this guide up to date.**
+4. **Walk through the first day steps together.**
+5. **Plan access with Luke.** Never share passwords in chat or email.
+6. **Keep private records safe.** Exports hold personal details. Pass them only to authorised people.
+7. **Keep at least one active Webmaster.**
+8. **Check the live site and the portal together.**
 
-If a future cooperative takes over services from Strange But True, that is a separate agreed process with its own record (`docs/SBT-TO-SETCO-HANDOVER.md`).
+Keep the original operator, the receiving person, what moved, consent and the date. Do not quietly relabel earlier records.
 
-## Working with several AIs
+## Working with AI agents
 
-- Code you did not write is not a mistake.
-- Do not rewrite it without a failing test or Luke's say so.
-- Read the log in BUILD-STATUS.md before changing anything.
-- Add a log entry when you finish. Say which AI you are, what device, what changed and what is next.
-- If two notes disagree, trust the code and tests, then the newest dated note, then ask Luke. `AGENTS.md` says current human instructions govern new work.
+- Luke works with several AI agents.
+- Tell the agent what you want in plain words.
+- Ask it to show you before anything goes live.
+- If two notes disagree, ask Luke.

@@ -16,6 +16,7 @@ Luke works with several AIs on this repo, and he works from different devices. R
 
 - Read [docs/BUILD-STATUS.md](docs/BUILD-STATUS.md) first. It has the session log and open threads.
 - Then read the cheat sheet for the role you are helping: [docs/cheatsheets/README.md](docs/cheatsheets/README.md) (Webmaster: [docs/cheatsheets/webmaster.md](docs/cheatsheets/webmaster.md)).
+- If you are doing coding or technical work, read [docs/cheatsheets/technical-guide-for-ai-agents.md](docs/cheatsheets/technical-guide-for-ai-agents.md). It has setup, commands, deploys, migrations, generators and the before you push checklist. The Webmaster guide is for running the website and onboarding members, not for coding.
 - Code or text you did not write is not a mistake. Another AI or Luke may have written it for a reason.
 - Do not rewrite or "fix" existing work without a clear failing test or Luke's say so.
 - Run `git log` and read the status log before you change anything.

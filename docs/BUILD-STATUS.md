@@ -19,6 +19,12 @@ Template:
 ```
 
 ### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
+- Changed: at Luke's request, split the Webmaster handover guide. All coding and technical content moved to the new `docs/cheatsheets/technical-guide-for-ai-agents.md`, written for the AI agents Luke asks to do the coding. Rewrote `docs/cheatsheets/webmaster.md` in plain language for someone who does not code: running the website and onboarding the first members and cofounders, local job seekers, working holiday makers, and local businesses that do not want to be members (staff, or interest in the Straddie Noticeboard Network, which is not ready yet). Button and page names come from the portal and organiser workspace code. Updated `docs/cheatsheets/README.md` and the "For AI assistants" lines in `AGENTS.md` to point AIs to the technical guide. Branch `fix/ready-capital-r`, local only. Not pushed.
+- Checked: `npm run check` (includes the name spelling check) and `npm test`.
+- Not done / unsure: Luke has not reviewed the new guides or approved a push.
+- Next: Luke reads the new Webmaster guide.
+
+### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
 - Changed: added `migrations/0031_name_ready_set_co_op.sql`, at Luke's request, so the name text seeded into the database matches the site ("Ready SET Co-op", no "SETCO"). It is a pure text change that replaces only the name inside `member_sites.name`, `learning_courses.provider_name` and the title, description, lessons and practical text of DRAFT `learning_course_versions`. Released course versions and the append-only `member_service_history` are left alone on purpose. Ids, slugs and URLs are not touched. Old migrations are not edited. Branch `fix/ready-capital-r`, local only. Not pushed, and nothing was run against the live database.
 - Checked: all 31 migrations apply on a fresh local database (`npm start`) and in a real local D1 rehearsal (`scripts/verify-portability.mjs`). `npm run check` and `npm test` (211 passed).
 - Not done / unsure: if a course was already released on the live site, its text keeps the old name until a new draft is made, because released versions are protected. Luke has not approved a push. A push to `main` applies this migration to the live database.
@@ -87,7 +93,7 @@ Facts checked today:
 
 ### What is not built
 
-See "What is NOT built yet" in [cheatsheets/webmaster.md](cheatsheets/webmaster.md). The main ones: email sending and reset, the notice publishing network, the C-Hour ledger, payments and payroll, legal membership checks.
+See "What is not built yet" in [cheatsheets/webmaster.md](cheatsheets/webmaster.md). The main ones: email sending and reset, the notice publishing network, the C-Hour ledger, payments and payroll, legal membership checks.
 
 ## Most recent work (from git log)
 

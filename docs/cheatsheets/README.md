@@ -27,9 +27,12 @@ Start with [BUILD-STATUS.md](../BUILD-STATUS.md). It says where the build is up 
 
 ## Guides that exist
 
+The Webmaster guide is about website processes and onboarding. The technical guide is for the AI agents Luke asks to do the coding.
+
 | Role | What this role takes on | Handover guide |
 | --- | --- | --- |
-| Webmaster | Runs the site and its tools: accounts, access, reviews, courses, code and releases. | [webmaster.md](webmaster.md) |
+| Webmaster | Runs the website and its tools, and welcomes and onboards the first members and other visitors. Written for someone who does not code. | [webmaster.md](webmaster.md) |
+| AI agents doing coding work | Make code and content changes for Luke, test them, and show Luke before anything goes live. | [technical-guide-for-ai-agents.md](technical-guide-for-ai-agents.md) |
 
 ## Guides to come
 
@@ -97,14 +100,14 @@ The co-op's own board, directors and officers are not named in the repo yet. The
 
 When members choose their offices, add them here.
 
-The operator is Luke Hayes, trading as Strange But True (`AGENTS.md`, `README.md`). Luke's operator and Webmaster duties are covered in [webmaster.md](webmaster.md).
+The operator is Luke Hayes, trading as Strange But True (`AGENTS.md`, `README.md`). Luke's operator and Webmaster duties are covered in [webmaster.md](webmaster.md). Coding and technical work is in [technical-guide-for-ai-agents.md](technical-guide-for-ai-agents.md).
 
 ## Writing a new handover guide
 
 1. Read the source files listed for the role.
 2. Write it to the person picking up the role.
 3. Use these parts: Your first day, Tasks you'll do regularly, the task steps, and Handing over to the next person.
-4. Use real commands, files and citations. Do not invent steps.
+4. Use real button names, files and citations. Do not invent steps. Put coding and technical steps in the technical guide for AI agents, not in a guide for people who do not code.
 5. Keep the "proposed" wording.
 6. Add the guide to the table above, and log it in BUILD-STATUS.md.
 7. Treat the new guide's tasks as working demonstrations too. They can change through continual learning and process management. The safety rules above still apply until Luke changes them.
