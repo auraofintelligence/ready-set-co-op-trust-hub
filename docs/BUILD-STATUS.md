@@ -19,6 +19,12 @@ Template:
 ```
 
 ### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
+- Changed: added `migrations/0031_name_ready_set_co_op.sql`, at Luke's request, so the name text seeded into the database matches the site ("Ready SET Co-op", no "SETCO"). It is a pure text change that replaces only the name inside `member_sites.name`, `learning_courses.provider_name` and the title, description, lessons and practical text of DRAFT `learning_course_versions`. Released course versions and the append-only `member_service_history` are left alone on purpose. Ids, slugs and URLs are not touched. Old migrations are not edited. Branch `fix/ready-capital-r`, local only. Not pushed, and nothing was run against the live database.
+- Checked: all 31 migrations apply on a fresh local database (`npm start`) and in a real local D1 rehearsal (`scripts/verify-portability.mjs`). `npm run check` and `npm test` (211 passed).
+- Not done / unsure: if a course was already released on the live site, its text keeps the old name until a new draft is made, because released versions are protected. Luke has not approved a push. A push to `main` applies this migration to the live database.
+- Next: Luke reviews the migration, then decides on a push.
+
+### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
 - Changed: name spelling, at Luke's request. The name is now written "Ready SET Co-op" everywhere in human-readable text: capital R, and no "SETCO" short form. Fixed lowercase "ready" in page text, titles, the logo text, the passkey name shown to people, docs, README, AGENTS.md, the cheat sheets and generators. Replaced the short form with "Ready SET Co-op" and fixed the grammar around it (for example the index page and README no longer mention a short form). Added a "Name spelling (always)" rule to `AGENTS.md` and a check in `scripts/check-site.mjs` so `npm run check` fails if a page shows lowercase "ready SET" or the short form in its text or title. Web addresses, domains, file names, code names and database names are unchanged. Old migrations were not edited; they still seed earlier spellings into the database (for example the training group name "Ready SETCO Skills & Work"). Branch `fix/ready-capital-r`, local only. Not pushed.
 - Checked: `npm run check`, `npm test` (211 passed) and `npm run build`. Reran the generators on a copy: no old spelling came back.
 - Not done / unsure: Luke decides whether a new migration should update the seeded text. Luke has not approved a push.
@@ -132,7 +138,7 @@ Each one comes from the repo. None is done yet.
    - Decide: connect and test email, or keep saying it is not available.
 6. **Name spelling.** Done on 11 Dec 2026 on branch `fix/ready-capital-r` (local only).
    - Luke asked for one name everywhere: "Ready SET Co-op", capital R. No lowercase "ready" and no "SETCO" short form in display text.
-   - Old migrations still hold the earlier spellings in seeded database text. See the log entry for this change.
+   - Old migrations still hold the earlier spellings, but the new migration `0031_name_ready_set_co_op.sql` (local only, not pushed) fixes the seeded database text. See the log entries for this change.
 7. **"Member portal" wording** appears in the menu while there are no members yet. `members.html` explains that an account starts participation and formal membership comes later. Luke may want clearer labels.
 8. **Check before resuming a device.** `README.md` says GitHub `main` can be ahead of a local checkout.
 
