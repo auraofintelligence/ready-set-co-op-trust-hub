@@ -2,6 +2,19 @@
 
 Read [the accepted rebuild brief](docs/REBUILD-BRIEF.md), README.md and any relevant operating documentation before changing this site. The brief records Luke's direction agreed on 19 November 2026. Current human instructions govern new work where earlier research differs.
 
+## For AI assistants
+
+Luke works with several AIs on this repo, and he works from different devices. Read this section first.
+
+- Read [docs/BUILD-STATUS.md](docs/BUILD-STATUS.md) first. It has the session log and open threads.
+- Then read the cheat sheet for the role you are helping: [docs/cheatsheets/README.md](docs/cheatsheets/README.md) (Webmaster: [docs/cheatsheets/webmaster.md](docs/cheatsheets/webmaster.md)).
+- Code or text you did not write is not a mistake. Another AI or Luke may have written it for a reason.
+- Do not rewrite or "fix" existing work without a clear failing test or Luke's say so.
+- Run `git log` and read the status log before you change anything.
+- A push to `main` goes live and applies database migrations. Do not push without Luke's clear OK.
+- Never put secrets, tokens or exports in the repo.
+- When you finish, add a log entry at the top of the session log in `docs/BUILD-STATUS.md`: date, which AI, device, what changed and what is next.
+
 ## Purpose and scope
 
 - Write for local residents, businesses, clubs and community groups with no prior knowledge of Luke or this project. Introduce the full name, Ready Sustainable Employment and Training Cooperative, near the top of the homepage. Explain its practical purpose, proposed/member-shaped status and how people can take part before wider framework language. Introduce Luke and Strange but True by their role; do not assume familiarity. Keep the deeper Sensorium, fractal and superintelligence framing in the background and About material.

@@ -1,0 +1,133 @@
+# Build status: where we are up to
+
+Ready SET Co-op is a proposed cooperative. Nothing here means it is registered.
+
+This is the one file to read first when you come back. Luke and every AI helping him add to the log below at the end of each session.
+
+## Session log (newest first)
+
+Add your entry at the top of this list. Keep it short.
+
+Template:
+
+```
+### YYYY-MM-DD (day), who / which AI, device
+- Changed: what files or settings, and the commit or branch
+- Checked: what you ran (npm run check, npm test, live health check)
+- Not done / unsure: anything left open
+- Next: what should happen next
+```
+
+### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
+- Changed: added `docs/cheatsheets/README.md`, `docs/cheatsheets/webmaster.md`, this file, and a "For AI assistants" section in `AGENTS.md`. Branch `docs/webmaster-cheatsheet`, saved on the box only. Not pushed.
+- Checked: `npm run check` and `npm test` (see "Checks" below). Live health URL returned ok at 2:27 pm Brisbane time.
+- Not done / unsure: Luke has not reviewed these notes yet. Nothing pushed, so nothing is live.
+- Next: Luke reads the notes. If happy, he says when to push. Pushing to `main` goes live.
+
+### 2026-12-09 (Wed), Grok Bot, Linux box
+- Changed: nothing. Read only review of the repo.
+- Checked: check, tests and build all passed. Live site, health URL and the SNN site returned HTTP 200.
+- Next: this status file and the Webmaster cheat sheet.
+
+## State of the build (as of 11 Dec 2026)
+
+Where to find it: https://readysetco-op.com/
+
+Facts checked today:
+
+- GitHub `main` has not changed since 2 Dec 2026 (latest commit `cecbd73`, 7:57 pm Brisbane time). There are 88 commits in all, the first on 21 May 2026.
+- That commit's Cloudflare build checks (Workers Builds, build, deploy) all passed.
+- https://readysetco-op.com/api/health returned `{"status":"ok"}` today.
+- No open issues. No pull requests. The only issue, #1, is closed ("wrong repository, do not use"). The only branch on GitHub was `main`.
+
+### Checks
+
+- `npm run check`: passes. 67 pages and 3,498 local links and assets checked.
+- `npm test`: 211 passed, 0 failed (run 11 Dec 2026 on Node 24.22.3, after the notes below were added).
+- `npm run build`: passes. 216 public files.
+- If `npm run check` says it cannot find a package such as `jsdom`, run `npm ci` first. The `node_modules` folder is not in Git.
+
+### What exists (from the code and docs)
+
+- 67 pages in the directory: 24 in the main reading sequence (21 current, 3 earlier research), 41 work and event pathways, and 2 private entry points (`README.md`).
+- Enquiry form with saved receipts (`join.html`, `join.js`).
+- Community map with quick pins, detailed entries, corrections and human review (`map.html`, `docs/MAP-DATA.md`).
+- Member portal with password sign in, optional passkeys, recovery codes, profiles, group applications and group notices (`portal.html`, `docs/MEMBER-SERVICES.md`).
+- Committee invitations managed by the Webmaster.
+- Course builder, learner progress, evidence reviews and work role referrals (`docs/LEARNING-AND-WORK.md`).
+- 113 course drafts across five training groups, all added as drafts by the migrations. Which ones are published on the live site is not visible from the repo.
+- Formation and governance hub: five public pages plus a private workspace in `manage.html` (`docs/FORMATION-GOVERNANCE-HUB.md`).
+- 30 database migrations, `0001` to `0030`.
+- Public process maps: How it works, Workflows, Site map and access, Work and volunteer records.
+- Phone first design, larger text and high contrast switch, optional read aloud, browser translate.
+
+### What is not built
+
+See "What is NOT built yet" in [cheatsheets/webmaster.md](cheatsheets/webmaster.md). The main ones: email sending and reset, the notice publishing network, the C-Hour ledger, payments and payroll, legal membership checks.
+
+## Most recent work (from git log)
+
+2 Dec 2026
+- `bdc26cb` moved public links to readysetco-op.com and added SNN and licence footer links.
+- `e91946e` documented the two community addresses (Ready SET Co-op and SNN).
+- `cecbd73` tidied README whitespace.
+
+1 Dec 2026
+- `49a95c6` explained the Aura master system role and refreshed documentation.
+- `0000cb0` aligned crawler rules (`robots.txt`) with public pages and existing rights.
+- `9c4e11a` kept the public sitemap on the custom domain.
+
+30 Nov 2026
+- `c454190` added Sandy Sports session courses and training provider links.
+- `4f30dc6` removed the founding court day course (migration `0030`).
+- `4026c67` allowed published courses for all account holders.
+- `337c1a3` gave the Webmaster learner access to all released courses.
+- `c5c370f` kept branded operator links in the course access maps.
+
+29 Nov 2026
+- `4aad212` renamed the site "Ready SET Co-op", with "Ready SETCO" as the short form.
+- `c542d25` explained the Webmaster pilot role and the planned handover.
+- `70aa0c3`, `5f1d79b`, `529b124`, `9e27d46` added account workflows, enquiry follow up, process maps and private work referrals.
+- Earlier the same day: 41 pathway courses, illustrated work and event pathways, layout fixes for phones.
+
+## Open threads
+
+Each one comes from the repo. None is done yet.
+
+1. **The rebuild brief is out of date.**
+   - `docs/REBUILD-BRIEF.md` says the site has "exactly 16 authored pages". `README.md` says 67.
+   - The brief and `AGENTS.md` say organiser access stays locked until it is set up and checked. `README.md` says the Webmaster account was confirmed on 27 Nov 2026.
+   - The brief is Luke's agreed direction of 19 Nov 2026, so do not rewrite it. A dated note is safer.
+2. **Visa guidance needs a recheck.**
+   - `jobs.html` (the "Visa rules are changing" box) says "Checked 19 November 2026".
+   - It gives 28 Feb 2027 for the last day of the 88 day pathway, and 1 March 2027 for the 120 day change.
+   - `docs/REBUILD-BRIEF.md` says to keep this current. Check Home Affairs before changing it.
+3. **Course publishing and clearance.**
+   - All 113 drafts start as drafts. Check in the portal which are published.
+   - `docs/LEARNING-AND-WORK.md` says to confirm the club's current adopted rules before practising statutory steps, and that the PLFC adoption date is unverified.
+   - Sandy Sports is a project heading towards club formation, not yet a club.
+4. **Live organiser workflow check.**
+   - `README.md` ("Further development and decisions") lists: confirm the live governance database setup, and finish an approved live enquiry and receipt check.
+   - Passing tests and a green deploy do not prove the live private workflows (`docs/AUTOMATIC-DEPLOYMENT.md`).
+5. **Email recovery decision.**
+   - There is no email sending. Invitations and recovery links are passed on by hand.
+   - Decide: connect and test email, or keep saying it is not available.
+6. **Name spelling.**
+   - Commit `4aad212` set the name as "Ready SET Co-op", with "Ready SETCO" as the short form.
+   - `index.html` still uses "Ready SET Co-op" (6 times), "Ready SETCO" (4) and "ready SET Co-op" (2) in its text. Docs also use "ReadySETCO".
+   - Luke needs to decide the rule. Then a tidy can be done in one go.
+7. **"Member portal" wording** appears in the menu while there are no members yet. `members.html` explains that an account starts participation and formal membership comes later. Luke may want clearer labels.
+8. **Check before resuming a device.** `README.md` says GitHub `main` can be ahead of a local checkout.
+
+## Next steps (suggestions)
+
+These are suggestions for Luke to choose from. They follow `docs/REBUILD-BRIEF.md`.
+
+1. Luke reviews and approves these notes, then pushes (his decision).
+2. Decide the name spelling rule (thread 6). Then one tidy pass.
+3. Recheck the visa wording against Home Affairs (thread 2).
+4. Sign in as Webmaster and write down which courses are published and which need club clearance (thread 3).
+5. Run the live enquiry and organiser check with Luke present (thread 4).
+6. Decide on email recovery (thread 5).
+7. Add a dated note to the rebuild brief about the page count and the Webmaster account (thread 1).
+8. Write the next cheat sheets from `docs/cheatsheets/README.md`. Start with Group committee.
