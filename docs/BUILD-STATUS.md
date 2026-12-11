@@ -19,6 +19,12 @@ Template:
 ```
 
 ### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
+- Changed: rewrote `docs/cheatsheets/webmaster.md` and `docs/cheatsheets/README.md` as onboarding and handover guides, at Luke's request. An earlier draft wording about who does which roles today was dropped before it was committed. The Webmaster guide now has "Your first day", "Your first week", "Tasks you'll do regularly" and "Handing over to the next person". The index lists each role with a one line "what this role takes on" and marks which guides exist. `AGENTS.md` is unchanged from the previous commit. Branch `docs/webmaster-cheatsheet`, local only. Not pushed.
+- Checked: `npm run check` and `npm test` (see "Checks" below).
+- Not done / unsure: Luke has not approved a push.
+- Next: Luke reviews the handover guides.
+
+### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
 - Changed: added `docs/cheatsheets/README.md`, `docs/cheatsheets/webmaster.md`, this file, and a "For AI assistants" section in `AGENTS.md`. Branch `docs/webmaster-cheatsheet`, saved on the box only. Not pushed.
 - Checked: `npm run check` and `npm test` (see "Checks" below). Live health URL returned ok at 2:27 pm Brisbane time.
 - Not done / unsure: Luke has not reviewed these notes yet. Nothing pushed, so nothing is live.

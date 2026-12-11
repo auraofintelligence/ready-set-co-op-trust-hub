@@ -1,71 +1,84 @@
-# Office holder cheat sheets
+# Role handover guides
 
-Short guides for the people who run Ready SET Co-op and the groups connected to it.
+Handover guides for the roles in the Ready SET Co-op system and the groups connected to it.
 
-Ready SET Co-op is still a proposed cooperative. These guides describe how the site and its tools work today. They do not mean any role has been formally appointed.
+Ready SET Co-op is a proposed cooperative. These guides describe how the site and its tools work. They do not mean any role has been formally appointed.
+
+Each guide is written as an onboarding handover for whoever picks up the role.
 
 Start with [BUILD-STATUS.md](../BUILD-STATUS.md). It says where the build is up to.
 
-## Done
+## How to use this index
 
-- **Webmaster**: [webmaster.md](webmaster.md)
+1. Find the role you are taking on.
+2. Open its handover guide if it exists.
+3. If it is marked "to come", start with the Webmaster guide and the source files listed for the role.
 
-## To come
+## Guides that exist
 
-Each of these is "to come". No sheet is written yet.
+| Role | What this role takes on | Handover guide |
+| --- | --- | --- |
+| Webmaster | Runs the site and its tools: accounts, access, reviews, courses, code and releases. | [webmaster.md](webmaster.md) |
+
+## Guides to come
 
 Only roles that exist in this repo are listed. Each one says where the repo defines it.
 
-### Site access roles (what the portal can do for each person)
+### Site access roles
 
 Defined in `scripts/process-map.mjs` (`accessRoles`, `accessTools`), `docs/MEMBER-SERVICES.md` and `migrations/0006_member_services.sql`.
 
-- **Group committee**: to come. Reviews its own group's applications, writes private group notices, drafts roles, and writes and assesses its group's courses.
-- **Group participant**: to come. Opens private group notices and group courses. Not an office. Access comes when a group accepts an application, or when the Webmaster assigns it (`docs/MEMBER-SERVICES.md`).
-- **Account holder**: to come. Any signed in person. Not an office.
-- **Visitor**: no sheet needed. Public pages only.
+| Role | What this role takes on | Handover guide |
+| --- | --- | --- |
+| Group committee | Reviews its own group's applications, writes private group notices, drafts roles, and writes and assesses its group's courses. | To come |
+| Group participant | Opens private group notices and group courses. Not an office. Access comes when a group accepts an application, or when the Webmaster assigns it (`docs/MEMBER-SERVICES.md`). | To come |
+| Account holder | Manages their own details, checks and applications, and takes courses open to all account holders. Not an office. | To come |
+| Visitor | Uses the public pages, tries the sample lesson and sends an enquiry. | No guide needed |
 
 The Webmaster is the one site role that is a flag on an account (`migrations/0005_member_accounts.sql`, column `webmaster`). Group roles are only `participant`, `committee` or `none` (`migrations/0006_member_services.sql`).
 
 ### Authorised organiser (older route)
 
-- **Configured legacy Access organiser**: to come. A trusted global operator route kept for compatibility. See `docs/MEMBER-SERVICES.md` (access table) and `docs/CLOUDFLARE-OPERATIONS.md`.
+| Role | What this role takes on | Handover guide |
+| --- | --- | --- |
+| Configured legacy Access organiser | A trusted global operator route, kept for compatibility. See `docs/MEMBER-SERVICES.md` (access table) and `docs/CLOUDFLARE-OPERATIONS.md`. | To come |
 
 ### Workflow helpers named on the process maps
 
 Defined in `scripts/process-map.mjs` (`actors`).
 
-- **Ready SETCO reviewer**: to come.
-- **Committee member assessing a course (assessor)**: to come.
-- **Named employer or volunteer host**: outside the site. To come.
+| Role | What this role takes on | Handover guide |
+| --- | --- | --- |
+| Ready SETCO reviewer | Reviews and makes decisions in the workflows shown on the process maps. | To come |
+| Committee member assessing a course (assessor) | Assesses learners' practical tasks. | To come |
+| Named employer or volunteer host | Outside the site. Receives consented, approved referrals (`tests/work-role-referrals.test.mjs`). | To come |
 
 ### Club office holders (training course drafts)
 
 These are offices of existing or planned clubs, not offices of the co-op. They are defined as course drafts in `migrations/0012_project_course_drafts.sql`, `migrations/0013_plfc_course_curricula.sql` and `migrations/0014_sandy_sports_course_curricula.sql`. `docs/LEARNING-AND-WORK.md` says Point Lookout Fishing Club is an existing club and Sandy Sports is a project heading towards club formation.
 
-**Point Lookout Fishing Club (PLFC)**
+| Club | Role | What this role takes on | Handover guide |
+| --- | --- | --- | --- |
+| Point Lookout Fishing Club | President | The duties in the "PLFC President handover" course draft. | To come |
+| Point Lookout Fishing Club | Vice President | The duties in the "PLFC Vice President handover" course draft. | To come |
+| Point Lookout Fishing Club | Secretary | The duties in the "PLFC Secretary handover" course draft. | To come |
+| Point Lookout Fishing Club | Assistant Secretary | The duties in the "PLFC Assistant Secretary handover" course draft. | To come |
+| Point Lookout Fishing Club | Treasurer | The duties in the "PLFC Treasurer handover" course draft. | To come |
+| Point Lookout Fishing Club | Webmaster (the club's website officer, not the co-op Webmaster) | The duties in the "PLFC Webmaster handover" course draft. | To come |
+| Sandy Sports (proposed club) | President, Vice President, Secretary, Assistant Secretary, Treasurer, Webmaster | The duties in each role's "Sandy Sports ... preparation" course draft. | To come |
+| Sandy Sports (proposed club) | Sport lead, Film lead, Facilities lead | The duties in each lead's course draft. | To come |
+| Sandy Sports (proposed club) | Committee member | The duties in the committee member course draft. | To come |
 
-- President: to come
-- Vice President: to come
-- Secretary: to come
-- Assistant Secretary: to come
-- Treasurer: to come
-- Webmaster (the club's website officer, not the co-op Webmaster): to come
-
-**Sandy Sports (proposed club)**
-
-- President, Vice President, Secretary, Assistant Secretary, Treasurer and Webmaster: to come
-- Sport lead: to come
-- Film lead: to come
-- Facilities lead: to come
-- Committee member: to come
+The course drafts are the source for what each club role takes on. Read the draft in Course builder before writing that role's guide.
 
 ### Network roles (training course drafts)
 
 Defined in `migrations/0012_project_course_drafts.sql` and later course files. These are course drafts for proposed projects.
 
-- Straddie Noticeboard Network: editorial reviewer, feed steward, venue host, screen caretaker, community contributor, business publisher, welcome volunteer. To come.
-- Minjerribah Screen & Media Network: producer, researcher and writer, camera and sound crew, editor and captions, permissions and cultural review coordinator, screening crew, venue host, story contributor, trainee. To come.
+| Network | Roles | Handover guide |
+| --- | --- | --- |
+| Straddie Noticeboard Network | Editorial reviewer, feed steward, venue host, screen caretaker, community contributor, business publisher, welcome volunteer | To come |
+| Minjerribah Screen & Media Network | Producer, researcher and writer, camera and sound crew, editor and captions, permissions and cultural review coordinator, screening crew, venue host, story contributor, trainee | To come |
 
 ## Not listed on purpose
 
@@ -74,3 +87,12 @@ The co-op's own board, directors and officers are not named in the repo yet. The
 When members choose their offices, add them here.
 
 The operator is Luke Hayes, trading as Strange But True (`AGENTS.md`, `README.md`). Luke's operator and Webmaster duties are covered in [webmaster.md](webmaster.md).
+
+## Writing a new handover guide
+
+1. Read the source files listed for the role.
+2. Write it to the person picking up the role.
+3. Use these parts: Your first day, Tasks you'll do regularly, the task steps, and Handing over to the next person.
+4. Use real commands, files and citations. Do not invent steps.
+5. Keep the "proposed" wording.
+6. Add the guide to the table above, and log it in BUILD-STATUS.md.

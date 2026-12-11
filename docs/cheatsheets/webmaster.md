@@ -1,9 +1,11 @@
-# Webmaster cheat sheet
+# Webmaster handover guide
 
-For: Luke Hayes, the Webmaster of Ready SET Co-op.
-Also for: any AI helping Luke.
+For: whoever is taking on the Webmaster role for Ready SET Co-op.
+Also for: any AI helping that person.
 
 Ready SET Co-op is still a proposed cooperative. Keep that wording in anything you write.
+
+This guide is a handover. It tells you how to pick up the role, what you will do often, and how to pass it on.
 
 Last checked against the repo: 11 Dec 2026.
 
@@ -21,6 +23,42 @@ It also changes the live database.
 Never push to `main` without a clear OK from Luke.
 
 Source: `docs/AUTOMATIC-DEPLOYMENT.md`.
+
+## Your first day
+
+Work through these in order.
+
+1. **Read the rules.** Read `AGENTS.md` and the rebuild brief, `docs/REBUILD-BRIEF.md`. They explain the purpose, the audience and the wording rules.
+2. **Read where the build is up to.** Open [../BUILD-STATUS.md](../BUILD-STATUS.md). Read the session log, the state of the build and the open threads.
+3. **Check the code.** Run `git log --oneline -15`. See what changed recently.
+4. **Set up your device.** Follow "Local setup" below. Then run `npm run check` and `npm test`.
+5. **Look at the live site.** Open https://readysetco-op.com/ and https://readysetco-op.com/api/health.
+6. **Sign in as Webmaster.** Go to https://readysetco-op.com/portal.html. Administration opens by default (`docs/MEMBER-SERVICES.md`).
+7. **Look around the portal.** Find the Webmaster area, Committee invitations, Learning and evidence desk, Course builder and the link "Formation & organiser records" (`manage.html`).
+8. **Save your own recovery codes** from Account security, and keep them private. There is no email recovery (`README.md`, `docs/MEMBER-AUTH.md`).
+9. **Do not change anything live on day one.** Read first. Ask Luke before any change that would reach `main`.
+10. **Log it.** Add a log entry to BUILD-STATUS.md saying you started and what you found.
+
+## Your first week
+
+1. Review any new enquiries and map suggestions. See "Task: review enquiries and map pins".
+2. Look at the course drafts in Course builder. Do not publish anything without Luke's OK.
+3. Make one small change on a branch, on your own device. Run the checks. Do not push to `main` without Luke's OK.
+4. Read the operating docs: `docs/MEMBER-SERVICES.md`, `docs/MEMBER-AUTH.md`, `docs/AUTOMATIC-DEPLOYMENT.md`, `docs/CLOUDFLARE-OPERATIONS.md`.
+
+## Tasks you'll do regularly
+
+- **After time away:** follow "Coming back after time away" below.
+- **Review enquiries** from the Take part form.
+- **Review map suggestions:** publish, reject, correct or archive.
+- **Review evidence** in the Learning and evidence desk.
+- **Manage accounts:** invitations, recovery links, disable or re-enable.
+- **Manage courses:** edit drafts, choose audiences, publish when cleared.
+- **Change site wording or pages** when Luke asks.
+- **Check deploys** after a push to `main`.
+- **Log each session** in BUILD-STATUS.md.
+
+Each task is written out below.
 
 ## Where things are
 
@@ -252,6 +290,24 @@ Tick every line.
 8. Check the latest commit on GitHub has a green **Workers Builds: ready-setco** check.
 9. Sign in to the portal as Webmaster. Look at new enquiries, map suggestions and course work.
 10. Add a log entry to BUILD-STATUS.md saying you were back and what you found.
+
+## Handing over to the next person
+
+The repo treats a handover as a recorded event. Keep the original operator, the receiving person or entity, the scope, consent and effective date. Do not silently relabel earlier records (`AGENTS.md`, `docs/SBT-TO-SETCO-HANDOVER.md`).
+
+Before you hand over:
+
+1. **Get the decision in writing.** Record who is handing over, who receives the role, what is handed over and the date it takes effect.
+2. **Bring the status up to date.** Update `docs/BUILD-STATUS.md`: the state of the build, open threads, and a log entry.
+3. **Bring this guide up to date.** Fix anything that has changed.
+4. **Show them the code.** Make sure `main` on GitHub has everything. Unpushed work only exists on one device. Check `git status` on each device you used.
+5. **Walk through the first day steps above** together.
+6. **Plan access.** The Webmaster account is set up already. Any new access must be arranged by Luke or the current operator. Never share passwords in chat or email, and never put secrets in Git.
+7. **Keep records safe.** Private exports hold personal details. Pass them only to authorised people, in authorised storage (`docs/MEMBER-SERVICES.md`).
+8. **Keep at least one active Webmaster.** The server enforces this (`docs/MEMBER-AUTH.md`).
+9. **Check the live site together** after the handover: health URL and the portal.
+
+If a future cooperative takes over services from Strange But True, that is a separate agreed process with its own record (`docs/SBT-TO-SETCO-HANDOVER.md`).
 
 ## Working with several AIs
 
