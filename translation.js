@@ -44,7 +44,7 @@
   }
 
   const introduction = element('p', 'translation-copy', formPage
-    ? 'Your browser can translate this form. Use its Translate option, for example in Chrome, Edge or Safari, then fill it in on the original Ready SETCO website.'
+    ? 'Your browser can translate this form. Use its Translate option, for example in Chrome, Edge or Safari, then fill it in on the original Ready SET Co-op website.'
     : 'Choose a language, then open a translated copy with Google Translate. You can also use your browser’s Translate option and keep the larger-text view.');
   const label = element('label', 'translation-field', 'Language / Langue / Sprache / Idioma');
   label.htmlFor = 'translation-language';
@@ -100,7 +100,7 @@
     help.hidden = true;
     // Google's user-initiated website translation feature is documented at
     // https://support.google.com/translate/answer/2534559 . No widget, remote
-    // script or automatic request is loaded into Ready SETCO.
+    // script or automatic request is loaded into Ready SET Co-op.
     const url = new URL('https://translate.google.com/translate');
     url.searchParams.set('sl', 'en');
     url.searchParams.set('tl', language.code);

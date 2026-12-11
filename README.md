@@ -1,8 +1,8 @@
-# ready SET Co-op | Learn. Work. Build together.
+# Ready SET Co-op | Learn. Work. Build together.
 
 **Ready Sustainable Employment and Training Cooperative**
 
-ready SET Co-op (Ready SETCO in earlier documents) is a proposed member-owned cooperative starting on Minjerribah / North Stradbroke Island, Queensland. It brings together local skills, employment, training, volunteer coordination, shared resources and the practical support needed to turn community ideas into useful, sustainable services.
+Ready SET Co-op is a proposed member-owned cooperative starting on Minjerribah / North Stradbroke Island, Queensland. It brings together local skills, employment, training, volunteer coordination, shared resources and the practical support needed to turn community ideas into useful, sustainable services.
 
 It is a proposed **minimum viable community for a fair go in the age of superintelligence**: start with the people, capabilities, equipment and coordination that a community needs, then repeat the useful foundations in other places with locally chosen priorities and peer relationships. The long-term direction is Joyful Responsible Abundance, not a centrally imposed community programme.
 
@@ -16,7 +16,7 @@ It is a proposed **minimum viable community for a fair go in the age of superint
 
 **Courses, learning and work profiles:** the private portal provides courses for all account holders and courses for people with access to a specific group, with saved progress and completion records. Course builder contains 113 guides and assessed drafts across five training groups, including 41 introductory short courses and three Sandy Sports drafts on sessions and outreach. Course cards link to the club or project website. The introductory drafts are set for all account holders once the Webmaster publishes them. The Webmaster can preview drafts from every group and test any released course in the participant view. Profiles also record participation preferences and requests to check qualifications and skills. See [learning and work records](docs/LEARNING-AND-WORK.md). Visitors can [try a sample volunteer lesson](https://readysetco-op.com/join.html#try-a-lesson) before signing in or sending an enquiry.
 
-Strange But True is the initial sole trader operator. ready SET Co-op remains proposed; cooperative formation, formal member admission, employment arrangements and service handovers require their actual decisions and agreements.
+Strange But True is the initial sole trader operator. Ready SET Co-op remains proposed; cooperative formation, formal member admission, employment arrangements and service handovers require their actual decisions and agreements.
 
 **How it works and role referrals.** The public [process map](https://readysetco-op.com/how-it-works.html) shows the steps, whose turn it is and what each account role can open. The [work and volunteer records guide](https://readysetco-op.com/work-records.html) explains what organisers and hosts need to keep. In the portal, a committee can draft roles for its group, a Webmaster can open them, and a person can request a verified referral to the named host.
 
@@ -26,16 +26,16 @@ Updated 2 December 2026. The domain and subdomain below are the community-facing
 
 | Community interface | Address | Purpose | Source repository |
 | --- | --- | --- | --- |
-| ready SET Co-op | [readysetco-op.com](https://readysetco-op.com/) | Co-op proposal, participation, training and work, member portal, courses and process maps | [ready-set-co-op-trust-hub](https://github.com/auraofintelligence/ready-set-co-op-trust-hub) |
+| Ready SET Co-op | [readysetco-op.com](https://readysetco-op.com/) | Co-op proposal, participation, training and work, member portal, courses and process maps | [ready-set-co-op-trust-hub](https://github.com/auraofintelligence/ready-set-co-op-trust-hub) |
 | Straddie Noticeboard Network (SNN) | [snn.readysetco-op.com](https://snn.readysetco-op.com/) | Noticeboard proposal, demonstration boards and screens, notice drafting and community information | [straddie-noticeboard-cloudflare](https://github.com/auraofintelligence/straddie-noticeboard-cloudflare) |
 
-Use these addresses in public links, onboarding instructions, navigation, canonical URLs and future documentation. Accounts, courses and administration open through [the ready SET Co-op portal](https://readysetco-op.com/portal.html). Link between the two community interfaces where their activities connect.
+Use these addresses in public links, onboarding instructions, navigation, canonical URLs and future documentation. Accounts, courses and administration open through [the Ready SET Co-op portal](https://readysetco-op.com/portal.html). Link between the two community interfaces where their activities connect.
 
 The existing `workers.dev` hostnames are technical aliases of the same deployments; retain them for diagnostics and compatibility. GitHub is the source and development home. Earlier GitHub Pages editions are historical entry points. Direct the community to the domain and subdomain above.
 
 Both projects remain proposals. Available website tools, draft courses and demonstration notices do not establish an operating screen network, cooperative registration, confirmed work placements or nationally recognised training. Preserve the stated stage of each feature.
 
-Continue publishing through each repository's existing `main` → Cloudflare build connection. Preserve the `ready-setco` and `straddie-noticeboard-cloudflare` Worker identities and the existing Ready SETCO D1 database. Check GitHub `main` before resuming a local checkout: it can be ahead of this PC. Compare and preserve local edits before synchronising.
+Continue publishing through each repository's existing `main` → Cloudflare build connection. Preserve the `ready-setco` and `straddie-noticeboard-cloudflare` Worker identities and the existing Ready SET Co-op D1 database. Check GitHub `main` before resuming a local checkout: it can be ahead of this PC. Compare and preserve local edits before synchronising.
 
 ## Role in Aura of Intelligence
 
@@ -59,10 +59,10 @@ The [Members & decisions](https://readysetco-op.com/members.html) page connects 
 
 | Site | Role |
 | --- | --- |
-| [ready SET Co-op community interface](https://readysetco-op.com/) | Primary community website, member portal and tools, served by the existing Cloudflare Worker and dedicated D1 database |
+| [Ready SET Co-op community interface](https://readysetco-op.com/) | Primary community website, member portal and tools, served by the existing Cloudflare Worker and dedicated D1 database |
 | [Earlier Trust Hub edition on GitHub Pages](https://auraofintelligence.github.io/ready-set-co-op-trust-hub/) | Earlier public entry point; use the community domain for current participation and account workflows |
 
-This repository maintains the ready SET Co-op site. SNN has its own repository and Worker, as listed above. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The earlier GitHub Pages edition has no separate operational database.
+This repository maintains the Ready SET Co-op site. SNN has its own repository and Worker, as listed above. The 19 November 2026 rebuild supersedes the earlier property-led front door without erasing its history. The earlier GitHub Pages edition has no separate operational database.
 
 All 67 pages share one header. The [site directory](https://readysetco-op.com/site-map.html) groups pages by task. See the [navigation audit](docs/SITE-NAVIGATION.md) for the full page map and menu maintenance.
 
@@ -139,7 +139,7 @@ A future personal Aura of Intelligence or agent could help a person document a c
 
 ## First proposed shared project: Straddie Noticeboard Network
 
-The [current Cloudflare Noticeboard Network](https://snn.readysetco-op.com/) is a separate implementation and the first proposed project for cooperative stewardship. Its demonstration tools and any future publisher or hosting agreements are separate from ready SET Co-op formation. It is a proposed network, with permanent installations and editorial operations still to be agreed.
+The [current Cloudflare Noticeboard Network](https://snn.readysetco-op.com/) is a separate implementation and the first proposed project for cooperative stewardship. Its demonstration tools and any future publisher or hosting agreements are separate from Ready SET Co-op formation. It is a proposed network, with permanent installations and editorial operations still to be agreed.
 
 The intended everyday network connects residents, businesses, clubs, community groups and visitors through useful local notices, events, service information, websites and shared screens. It incorporates the disruption and recovery principles of [Aura Disaster Resilience](https://auraofintelligence.github.io/aura-disaster-resilience/): preserve the original issuer, issue and checked times, expiry and the difference between current, cached and demonstration information. Official emergency authorities retain responsibility for emergency directions.
 
@@ -233,7 +233,7 @@ No public participant lookup or register export is provided. Do not collect pass
 
 ## Formation and governance hub
 
-The 27 November extension implements Luke's direction: Straddie is the first ready SET Co-op pilot, with reusable foundations for up to 3,000 potential Missing Middle sites. This is the intended scale of a proposed network, not evidence of registered cooperatives, funded installations or a single national ownership structure. Each community chooses its own purpose, membership, governance and projects. A physical site, legal entity and shared service are distinct.
+The 27 November extension implements Luke's direction: Straddie is the first Ready SET Co-op pilot, with reusable foundations for up to 3,000 potential Missing Middle sites. This is the intended scale of a proposed network, not evidence of registered cooperatives, funded installations or a single national ownership structure. Each community chooses its own purpose, membership, governance and projects. A physical site, legal entity and shared service are distinct.
 
 The five public pages provide a twelve-step formation pathway, the three cooperative configurations, Queensland legal and model-rule references, ongoing governance guidance, and a community replication approach. The public planner stores nothing until the visitor chooses to save on their device. It supports validated JSON import/export, a discussion brief, seven blank preparation workbooks and a first-year calculator that separates capital from trading income. It does not send drafts to a server or create an organiser record. Other jurisdictions are explicitly marked for local review.
 
@@ -398,7 +398,7 @@ The earlier automated organisation relationship block is retained below for hist
 
 - First substantive build: 21 May 2026.
 - GitHub repository: [ready-set-co-op-trust-hub](https://github.com/auraofintelligence/ready-set-co-op-trust-hub).
-- Public site: [ready SET Co-op community interface](https://readysetco-op.com/).
+- Public site: [Ready SET Co-op community interface](https://readysetco-op.com/).
 
 ## Related public projects
 

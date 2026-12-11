@@ -1,8 +1,16 @@
-# Ready SETCO working instructions
+# Ready SET Co-op working instructions
 
 Read [the accepted rebuild brief](docs/REBUILD-BRIEF.md), README.md and any relevant operating documentation before changing this site. The brief records Luke's direction agreed on 19 November 2026. Current human instructions govern new work where earlier research differs.
 
 ## For AI assistants
+
+## Name spelling (always)
+
+- Always write **Ready SET Co-op**, with a capital R, including in titles, headings, menus, the logo text and docs.
+- Never write "ready" in lowercase as part of the name.
+- Never use the "SETCO" short form in text. Luke asked for one name only (11 December 2026).
+- Web addresses, domains, file names, code names and database names stay as they are, usually lowercase.
+- `npm run check` fails if a page shows lowercase "ready SET" or the short form "SETCO" in its text or title.
 
 Luke works with several AIs on this repo, and he works from different devices. Read this section first.
 
@@ -22,7 +30,7 @@ Luke works with several AIs on this repo, and he works from different devices. R
 - Explain unfamiliar ideas inline through natural, connected prose about familiar local needs. Do not turn an audience clarification into a glossary or headings such as “What is a minimum viable community?” and “What is the missing middle?”. Introduce a project's name after its practical purpose when useful. Keep genuine form prompts, work enquiries and practical help questions where they serve the task.
 - Keep the writing mostly descriptive, with “you” in personal invitations and “we/us” at important moments of shared purpose, ownership, decisions and building together. Write “Together, we”, not “Together, they”, when the invitation includes us. Do not turn every factual paragraph into first person or imply existing membership, legal authority or endorsement; facts about outside parties and original operators keep their proper subjects.
 - Provide a clear backpacker/working holiday route from the homepage through jobs.html#backpacker-work to the enquiry form. Explain that roles are developing, verify current Home Affairs rules and date-sensitive changes, keep paid employment separate from voluntary C-Hours, and never guarantee visa qualification. Preserve the distinct working_holiday interest through private intake and review; do not preselect consent.
-- Ready SETCO is a proposed **minimum viable community for a fair go in the age of superintelligence**. “Fractal” describes a repeatable foundation with locally chosen priorities and peer relationships.
+- Ready SET Co-op is a proposed **minimum viable community for a fair go in the age of superintelligence**. “Fractal” describes a repeatable foundation with locally chosen priorities and peer relationships.
 - Lead with events, training and work, notices/news/media, grants, compliance support and member decisions. Keep **Map** in the main menu and mobile navigation. `map.html` is geographic; `site-map.html` is the site directory.
 - Let pages read as a calm, guided introduction. The existing Previous/Next footer is the main reading sequence; keep the menu for direct access. Avoid repeated introductory button pairs, generic jump-down prompts and multiple competing invitations to the same destination. Keep the service overview, useful contextual links and specific task routes, with optional research clearly secondary. Preserve map, form and accessibility controls. This is a navigation adjustment, not a reduction of the cooperative's purpose or a forced linear journey.
 - Keep the opening centred on sustainable employment and training, with this explicit audience order: local businesses, community organisations and community leaders are being invited as cooperative cofounders, including clubs, the cultural and health sectors and their paid workers and volunteers; then the wider community and backpackers; then tourists. Everyone has a place, with different roles and priorities. Do not shrink that founding invitation to businesses and sports clubs or treat businesses merely as customers or staffing clients. Paid work, volunteering and training belong together in the cooperative's purpose, while their arrangements and records remain distinct. Events, shared resources and practical support connect that work.
@@ -35,7 +43,7 @@ Luke works with several AIs on this repo, and he works from different devices. R
 
 ## People, records and handover
 
-- Strange But True is the initial sole trader operator. Ready SETCO remains proposed until its actual legal status changes. Expressions of interest are separate from formal admission, employment and service agreements.
+- Strange But True is the initial sole trader operator. Ready SET Co-op remains proposed until its actual legal status changes. Expressions of interest are separate from formal admission, employment and service agreements.
 - Record a handover's original operator, receiving legal entity, scope, consent and effective date. Preserve the original record and audit history. Never silently relabel earlier obligations or participants as belonging to a future entity.
 - One C-hour recognises one verified hour of **voluntary human contribution**, with no monetary equivalent. Keep paid work, investment, money, machine time/output and outcomes in distinct records. C-Hours do not replace wages.
 - People control their private Auras and choose sources and sharing. Do not default to compulsory timesheets, public profiles, raw private records or automatic wider sharing. Cultural authority and permissions remain with the relevant custodians.

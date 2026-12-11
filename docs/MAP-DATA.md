@@ -1,6 +1,6 @@
 # Community map data
 
-This is the first durable place-record foundation for Ready SETCO's local map. It supports a local, repeatable part of the wider Web3 Sensorium direction. A point register is one component of that direction; it does not implement a digital twin, sensor network or the entire Sensorium.
+This is the first durable place-record foundation for Ready SET Co-op's local map. It supports a local, repeatable part of the wider Web3 Sensorium direction. A point register is one component of that direction; it does not implement a digital twin, sensor network or the entire Sensorium.
 
 ## What is implemented
 

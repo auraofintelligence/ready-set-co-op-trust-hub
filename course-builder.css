@@ -1,4 +1,4 @@
-/* Original ReadySETCO course sprites generated for this workspace, four columns by three rows. */
+/* Original Ready SET Co-op course sprites generated for this workspace, four columns by three rows. */
 .course-sprite {
   display: block; flex: none; width: var(--course-sprite-size, 3.5rem); aspect-ratio: 1;
   border-radius: .8rem; background: #f8f3fc url("assets/course-builder/course-builder-sprites.png") no-repeat;

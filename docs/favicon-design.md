@@ -1,4 +1,4 @@
-# Ready SETCO tide mark
+# Ready SET Co-op tide mark
 
 Created 19 November 2026 using the built-in image generation tool. This is a new
 AI-generated brand emblem, with a targeted colour edit to follow the user's

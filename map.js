@@ -12,7 +12,7 @@
     const dialog = form.closest('dialog'); if (dialog) dialog.hidden = true;
     const notice = document.createElement('section'); notice.className = 'section note translated-form-notice';
     const heading = document.createElement('h2'); heading.textContent = 'Open the original website to use the map';
-    const explanation = document.createElement('p'); explanation.textContent = 'The map and place form work on the original Ready SETCO page. You can use your browser’s Translate option there to read the page in another language.';
+    const explanation = document.createElement('p'); explanation.textContent = 'The map and place form work on the original Ready SET Co-op page. You can use your browser’s Translate option there to read the page in another language.';
     const link = document.createElement('a'); link.className = 'button primary'; link.textContent = 'Open the original local map';
     link.href = 'https://readysetco-op.com/map.html'; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.referrerPolicy = 'no-referrer';
     notice.append(heading, explanation, link);

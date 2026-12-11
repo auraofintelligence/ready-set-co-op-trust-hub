@@ -1,4 +1,4 @@
-# Ready SETCO operations on Cloudflare
+# Ready SET Co-op operations on Cloudflare
 
 This application accepts expressions of interest and records follow-up for the proposed Ready Sustainable Employment and Training Cooperative. Strange But True is the initial operator. Submitting a form does not create cooperative membership, employment, a partnership, a grant entitlement or visa-qualifying work. Those decisions require their own human process and appropriate legal entity.
 
@@ -54,7 +54,7 @@ Before publishing real intake, set the public origin allowlist to the exact HTTP
 Native Webmaster and committee access is now available through `portal.html`. The shortest setup uses one private runtime secret and the one-time owner password setup in [MEMBER-SERVICES.md](MEMBER-SERVICES.md#activate-the-existing-service). The Access instructions below are retained as an optional legacy operator route. Do not put the public portal or its registration endpoints behind an administrator-only Access policy.
 
 
-Retain the existing Ready SETCO Cloudflare Access application. If initial Access configuration has not yet been completed, configure an application for the deployed hostname and these private paths:
+Retain the existing Ready SET Co-op Cloudflare Access application. If initial Access configuration has not yet been completed, configure an application for the deployed hostname and these private paths:
 
 - `/manage.html`
 - `/manage`
@@ -75,7 +75,7 @@ npx wrangler secret put RATE_LIMIT_SALT
 ```
 
 - `ACCESS_TEAM_DOMAIN`: the exact Zero Trust team domain, ending in `.cloudflareaccess.com`.
-- `ACCESS_AUD`: the audience identifier from the new Ready SETCO Access application.
+- `ACCESS_AUD`: the audience identifier from the new Ready SET Co-op Access application.
 - `ADMIN_EMAILS`: comma-separated administrator addresses approved for this service.
 - `RATE_LIMIT_SALT`: a fresh cryptographically random secret, used for the intake abuse-control identifiers.
 
@@ -101,7 +101,7 @@ Keep the exact returned deployment URL. Verify public intake with an approved te
 
 An expression of interest is not an admission or a commercial agreement. Record the policy version, submission date, permitted contact use, review history and responsible reviewer. Collect only the details needed for follow-up. Passport scans, tax file numbers, bank details and health information do not belong in this intake.
 
-Keep the original legal operator and dates on records. A later Ready SETCO handover needs the new entity's authority, registrations and agreed arrangements for each contract, employment relationship, grant and personal-data use. A software status change cannot transfer those obligations. Worker payroll and statutory records should be handled in suitable dedicated private systems.
+Keep the original legal operator and dates on records. A later Ready SET Co-op handover needs the new entity's authority, registrations and agreed arrangements for each contract, employment relationship, grant and personal-data use. A software status change cannot transfer those obligations. Worker payroll and statutory records should be handled in suitable dedicated private systems.
 
 ## Running on island servers later
 

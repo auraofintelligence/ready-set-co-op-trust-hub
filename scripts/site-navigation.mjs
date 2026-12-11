@@ -5,7 +5,7 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
 const menuLabels = { 'events.html': 'Events' };
 const menuClasses = { 'join.html': 'nav-join', 'portal.html': 'nav-account' };
 const current = (file, target) => file === target ? ' aria-current="page"' : '';
-export const brand = '<a class="brand-mark" href="index.html" aria-label="ready SET Co-op home"><img class="brand-logo" src="assets/ready-setco-tide-192.png" width="192" height="192" alt=""><span class="brand-name">ready <span class="set">SET</span> Co-op<span class="brand-subtitle">PEOPLE · SKILLS · POSSIBILITY</span></span></a>';
+export const brand = '<a class="brand-mark" href="index.html" aria-label="Ready SET Co-op home"><img class="brand-logo" src="assets/ready-setco-tide-192.png" width="192" height="192" alt=""><span class="brand-name">Ready <span class="set">SET</span> Co-op<span class="brand-subtitle">PEOPLE · SKILLS · POSSIBILITY</span></span></a>';
 const link = (file, target, label = pageLabel(target), className = '') =>
   `<a href="${target}"${className ? ` class="${className}"` : ''}${current(file, target)}>${escape(label)}</a>`;
 
@@ -18,7 +18,7 @@ export function siteHeader(file) {
 }
 
 export function footerLinks(file) {
-  return `<nav class="footer-links" aria-label="Site information">${footerRoutes.map(target => link(file, target)).join('')}<a href="https://snn.readysetco-op.com/">Straddie Noticeboard Network (SNN)</a><a href="LICENCE.md">Licence</a><a href="mailto:sbt4183@gmail.com">Contact Ready SETCO</a></nav>`;
+  return `<nav class="footer-links" aria-label="Site information">${footerRoutes.map(target => link(file, target)).join('')}<a href="https://snn.readysetco-op.com/">Straddie Noticeboard Network (SNN)</a><a href="LICENCE.md">Licence</a><a href="mailto:sbt4183@gmail.com">Contact Ready SET Co-op</a></nav>`;
 }
 
 export function directorySection(file = 'site-map.html') {

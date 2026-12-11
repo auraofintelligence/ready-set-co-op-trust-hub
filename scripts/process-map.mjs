@@ -26,13 +26,13 @@ export const directoryGroups = [
     ['manage.html', 'Organiser workspace', 'Authorised organisers can manage formation records, enquiries and map reviews.'],
   ] },
   { id: 'about-site', title: 'About Ready SET Co-op', pages: [
-    ['index.html', 'Home', 'See what Ready SETCO is building and find the main ways to get involved.'],
+    ['index.html', 'Home', 'See what Ready SET Co-op is building and find the main ways to get involved.'],
     ['about.html', 'About Ready SET Co-op', 'Learn who is organising the co-op, why it is forming and what it could do.'],
     ['ecosystem-links.html', 'Sources & connected work', 'Explore related projects and the research behind the proposal.'],
     ['how-it-works.html', 'How it works', 'Choose an activity and follow the people, steps and handovers on the process map.'],
     ['workflows.html', 'Workflows', 'See each process in order with a colour and name for who acts.'],
     ['access-map.html', 'Site map & access', 'See the ways into the site and which roles can access each set of tools.'],
-    ['site-map.html', 'Site directory', 'Find all Ready SETCO pages, grouped by what you want to do.'],
+    ['site-map.html', 'Site directory', 'Find all Ready SET Co-op pages, grouped by what you want to do.'],
   ] },
   { id: 'earlier-pages', title: 'Earlier research', pages: [
     ['trust-ladder.html', 'Earlier research: Sharing safely', 'Earlier ideas for sharing equipment, information and responsibilities.'],
@@ -95,7 +95,7 @@ export const actorTypes = {
   self: 'You',
   person: 'Named person',
   team: 'Authorised team',
-  site: 'Ready SETCO site',
+  site: 'Ready SET Co-op site',
   outside: 'Outside the site',
 };
 
@@ -103,7 +103,7 @@ export const actors = {
   visitor: ['You, browsing', 'self'],
   participant: ['You, signed in', 'self'],
   account: ['You, with your account', 'self'],
-  reviewer: ['Ready SETCO reviewer', 'person'],
+  reviewer: ['Ready SET Co-op reviewer', 'person'],
   webmaster: ['Webmaster', 'person'],
   assessor: ['Committee member assessing the course', 'person'],
   committee: ['Group committee', 'team'],
@@ -111,7 +111,7 @@ export const actors = {
   host: ['Named employer or volunteer host', 'outside'],
   issuer: ['Issuer or official register', 'outside'],
   rto: ['Registered training provider', 'outside'],
-  site: ['Ready SETCO site', 'site'],
+  site: ['Ready SET Co-op site', 'site'],
 };
 
 export const portalTabs = {
@@ -289,7 +289,7 @@ export const branches = [
 
 export const recordModels = [
   ['Sole trader or small business', '', 'Keep prescribed employee records for 7 years. Give each employee a payslip within one working day of payment. Tax and payroll records generally have a separate 5-year minimum.', 'Fair Work Ombudsman record-keeping guide', 'https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/record-keeping-pay-slips'],
-  ['Queensland cooperative', 'Future Ready SETCO stage', 'Keep the applicable members and directors registers and meeting minutes. Keep financial records for 7 years after the transactions are completed. Keep employer records for anyone the cooperative itself employs.', 'Queensland Co-operatives National Law, section 265', 'https://www.legislation.qld.gov.au/view/whole/html/current/act-2020-cnl#sec.265'],
+  ['Queensland cooperative', 'Future Ready SET Co-op stage', 'Keep the applicable members and directors registers and meeting minutes. Keep financial records for 7 years after the transactions are completed. Keep employer records for anyone the cooperative itself employs.', 'Queensland Co-operatives National Law, section 265', 'https://www.legislation.qld.gov.au/view/whole/html/current/act-2020-cnl#sec.265'],
   ['Private employment agent', 'Where the legal test applies', 'Keep the worker, employer and placement registers for at least 6 years after the end of the year the last entry relates to. Keep relevant correspondence for at least 6 years after receipt or creation, as applicable.', 'Queensland Private Employment Agents Code of Conduct', 'https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-09-01/sl-2026-0092'],
   ['Labour hire provider', 'Future service', 'Keep prescribed licensing and reporting records for at least 7 years after ceasing to hold the licence. A report is due within 28 days after each six-month reporting period.', 'Queensland labour hire records regulation', 'https://www.legislation.qld.gov.au/view/pdf/inforce/current/sl-2018-0035'],
   ['Registered training organisation', 'Future service', 'Keep records of issued qualifications and statements of attainment for 30 years. Keep submitted assessment records for 2 years after the student completes the training product. A funder or training product can set extra rules.', 'Australian Skills Quality Authority certification and records guide', 'https://www.asqa.gov.au/for-providers/standards-for-RTOs/practice-guides/compliance-standards-for-rtos/integrity-of-nationally-recognised-training-practice-guide'],

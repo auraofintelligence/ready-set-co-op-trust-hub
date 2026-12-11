@@ -115,6 +115,24 @@ for (const [file, dom] of pages) {
     }
   }
 }
+// Name spelling: pages say "Ready SET Co-op". Flag lowercase "ready SET" and the short form "SETCO"
+// in titles, metadata, labels and visible text. Web addresses, domains, file names and code-like
+// tokens (ready-setco, readysetco-op.com, READY_SETCO) are left alone.
+for (const [file, dom] of pages) {
+  const doc = dom.window.document;
+  const parts = [doc.title];
+  for (const meta of doc.querySelectorAll('meta[content]')) parts.push(meta.getAttribute('content'));
+  for (const el of doc.querySelectorAll('[aria-label],[alt],[title],[placeholder]')) {
+    for (const attr of ['aria-label', 'alt', 'title', 'placeholder']) if (el.hasAttribute(attr)) parts.push(el.getAttribute(attr));
+  }
+  const walker = doc.createTreeWalker(doc.body ?? doc.documentElement, dom.window.NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    if (!walker.currentNode.parentElement?.closest('script,style')) parts.push(walker.currentNode.textContent);
+  }
+  const text = parts.join('\n').replace(/https?:\/\/\S+|\b[\w.-]*(?:ready-setco|readysetco)[\w./-]*/gi, ' ');
+  if (/\bready\s+SET\b/.test(text) || /\bready\s+sustainable\b/.test(text)) errors.push(`${file}: name must start with a capital R: "Ready SET Co-op"`);
+  if (/\bSETCO\b/.test(text)) errors.push(`${file}: use "Ready SET Co-op", not the short form "SETCO"`);
+}
 for (const dom of pages.values()) dom.window.close();
 if (errors.length) throw new Error(errors.join('\n'));
 console.log(`Verified ${files.length} pages and ${links} local links/assets, including the shared menu, complete site directory and public reading sequence.`);

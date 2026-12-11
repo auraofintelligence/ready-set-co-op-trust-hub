@@ -1211,7 +1211,7 @@
     const example = { id:'q-01',type:'single_choice',mode:'practice',prompt:'Which detail is needed?',choices:[
       { id:'a',text:'A named owner' },{ id:'b',text:'A decoration' }],correct_choice_id:'a',explanation:'The owner will follow up.',source_refs:['CAPTURE:S01'] };
     return [
-      'ReadySETCO lesson prompt, format version 1',
+      'Ready SET Co-op lesson prompt, format version 1',
       'Draft or revise one task-based lesson in plain Australian English. Work from approved material and the observed screen capture below.',
       'Use fictional records. Mark any unverified control, action or timing Needs capture. Do not invent observed labels or timecodes.',
       'For the person recording, list shots by ID, action and screen detail to verify. Use draft narration only for spoken instructions.',
@@ -2106,7 +2106,7 @@
   $('portal-check-setup').addEventListener('click', () => run(loadSession));
   $('portal-retry').addEventListener('click', () => run(loadSession));
   $('portal-logout').addEventListener('click', () => run(async () => { await api('/api/auth/logout', { method: 'POST', data: {} }); clearPrivate(); clearRecovery(); }, 'You have signed out.'));
-  $('portal-download-codes').addEventListener('click', () => download(`ready SET Co-op recovery codes\nUsername: ${state.recoveryUsername}\nSite: ${location.origin}\nKeep these privately. Each code works once.\n\n${state.recoveryCodes.join('\n')}\n`, 'ready-setco-recovery-codes.txt', 'text/plain'));
+  $('portal-download-codes').addEventListener('click', () => download(`Ready SET Co-op recovery codes\nUsername: ${state.recoveryUsername}\nSite: ${location.origin}\nKeep these privately. Each code works once.\n\n${state.recoveryCodes.join('\n')}\n`, 'ready-setco-recovery-codes.txt', 'text/plain'));
   $('portal-codes-saved').addEventListener('click', clearRecovery);
   $('portal-profile').addEventListener('input', () => { state.profileDirty = true; });
   listenForm('portal-profile', () => { const data = profileData(); run(async () => { const result = await api('/api/member/profile', { method: 'PATCH', data }); state.profile = result.profile; renderProfile(); }, 'Your details have been saved on the server.'); });

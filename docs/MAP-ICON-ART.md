@@ -1,12 +1,12 @@
 # Map icon artwork
 
-Generated for Ready SETCO on 20 November 2026 (Australia/Brisbane), following Luke's request for GenAI map-icon sheets covering community clubs, sport, businesses, facilities, public services and events.
+Generated for Ready SET Co-op on 20 November 2026 (Australia/Brisbane), following Luke's request for GenAI map-icon sheets covering community clubs, sport, businesses, facilities, public services and events.
 
 ## Assets and provenance
 
 These three original, separately generated PNG sheets were produced with the built-in image generation tool. No CLI/API fallback was used. Each original was copied byte-for-byte into the project, with the source retained in the generated-images archive. No raster resizing, cropping or background editing was performed.
 
-All three sheets are **1254 × 1254 pixels, RGBA**, with genuine transparent pixels (alpha range 0–255). Each contains **four columns and four rows** in the documented order. Visual inspection confirmed the requested pictograms; a read-only alpha analysis confirmed all 16 cells contain artwork and all opaque artwork stays within its own cell. The palette follows Ready SETCO's navy, highlighted purple, cyan, yellow and green.
+All three sheets are **1254 × 1254 pixels, RGBA**, with genuine transparent pixels (alpha range 0–255). Each contains **four columns and four rows** in the documented order. Visual inspection confirmed the requested pictograms; a read-only alpha analysis confirmed all 16 cells contain artwork and all opaque artwork stays within its own cell. The palette follows Ready SET Co-op's navy, highlighted purple, cyan, yellow and green.
 
 For CSS sprites use `background-size: 400% 400%`; each axis position is `0%`, `33.333333%`, `66.666667%` or `100%`. The native cell size is 313.5px, so use percentage positioning rather than rounded source-pixel offsets. Keep visible text labels and accessible names in the interface. The sheets themselves intentionally contain no labels; the information pictogram uses the conventional lowercase i.
 

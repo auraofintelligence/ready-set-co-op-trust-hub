@@ -1,6 +1,6 @@
 # Private accounts, passwords and optional passkeys
 
-This module adds real participant accounts to the existing ready SET Co-op Worker and D1 database. A person chooses a username and password, signs in, maintains their private participation information and applies to a local group. Creating an account does not admit someone to a cooperative, establish employment, transfer an earlier expression of interest or accept a future operator.
+This module adds real participant accounts to the existing Ready SET Co-op Worker and D1 database. A person chooses a username and password, signs in, maintains their private participation information and applies to a local group. Creating an account does not admit someone to a cooperative, establish employment, transfer an earlier expression of interest or accept a future operator.
 
 The public formation and governance hub remains open. The account portal is `portal.html`. Group applications, scoped committee access and membership evidence are handled separately by `cloudflare/member-services.mjs`. Account security is implemented in `cloudflare/accounts.mjs`.
 

@@ -4,7 +4,7 @@ Implementation record, 27 November 2026.
 
 ## Direction
 
-Luke confirmed that ready SET Co-op is a Straddie pilot intended to be reusable across up to 3,000 potential Installing the Missing Middle sites. He explicitly required an extension of the existing Cloudflare build and repository, with no ChatGPT Sites project or replacement hosting. This extension follows that direction.
+Luke confirmed that Ready SET Co-op is a Straddie pilot intended to be reusable across up to 3,000 potential Installing the Missing Middle sites. He explicitly required an extension of the existing Cloudflare build and repository, with no ChatGPT Sites project or replacement hosting. This extension follows that direction.
 
 The public experience introduces the local purpose first, then connects it to the legal process and practical tools. The wider network remains a proposal: a community, cooperative legal entity, physical installation and shared-service provider are distinct concepts. Local membership, cultural authority, project choices and obligations are not inherited from a national template.
 

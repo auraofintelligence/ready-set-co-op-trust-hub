@@ -85,14 +85,14 @@ function recordsPage() {
     recordModels.map(([title, stage, summary, source, url]) => '<article class="process-record"><h3>' + escape(title) + '</h3>' +
       (stage ? '<span class="stage-proposed">' + escape(stage) + '</span>' : '') + '<p>' + escape(summary) + '</p>' +
       link(url, source) + '</article>').join('') + '</section>' +
-    '<section class="process-footnotes"><h2>Work readiness and records</h2><p>Confirm which checks a particular role calls for. An employer keeps their own statutory records and confirms the conditions before anyone starts. Ready SETCO holds the private review and referral information needed for its part of the process.</p>' +
+    '<section class="process-footnotes"><h2>Work readiness and records</h2><p>Confirm which checks a particular role calls for. An employer keeps their own statutory records and confirms the conditions before anyone starts. Ready SET Co-op holds the private review and referral information needed for its part of the process.</p>' +
     '<p>' + link('workflows.html#role-onboarding', 'See how a role and referral work') + '</p></section>';
 }
 
 function html(file, title, description, body) {
   const filePath = 'https://readysetco-op.com/' + file;
   return '<!doctype html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
-    '<title>' + escape(title) + ' | ready SET Co-op</title><meta name="description" content="' + escape(description) + '">' +
+    '<title>' + escape(title) + ' | Ready SET Co-op</title><meta name="description" content="' + escape(description) + '">' +
     '<meta name="theme-color" content="#101020"><link rel="canonical" href="' + filePath + '"><link rel="icon" href="assets/ready-setco-tide.ico">' +
     '<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="site-studio.css"><link rel="stylesheet" href="process-map.css">' +
     '<link rel="stylesheet" href="reading.css"><script src="script.js" defer></script><script src="reading.js" defer></script>' +
@@ -103,7 +103,7 @@ function html(file, title, description, body) {
     body + '</main><footer class="site-footer">' + pageJourney(file) + '<div class="footer-inner"><div class="footer-brand">' + brand +
     '<p>Ready Sustainable Employment and Training Cooperative.<br>A proposed local cooperative for skills, paid work and shared resources. Help shape it from the beginning.</p></div>' +
     footerLinks(file) + '</div><div class="footer-bottom"><span>Initially operated by Luke Hayes, trading as ' +
-    strangeButTrueMarkup({ middle: 'But' }) + ' · ABN 81 913 657 174.<br>Ready SETCO is still forming. Joining as a member or transferring services will require separate agreements.</span>' +
+    strangeButTrueMarkup({ middle: 'But' }) + ' · ABN 81 913 657 174.<br>Ready SET Co-op is still forming. Joining as a member or transferring services will require separate agreements.</span>' +
     strangeButTrueMarkup({ full: true, middle: 'But' }) + '</div></footer></body></html>\n';
 }
 

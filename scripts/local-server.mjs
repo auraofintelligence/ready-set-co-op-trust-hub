@@ -137,7 +137,7 @@ const server = http.createServer(async (incoming, outgoing) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Ready SETCO local site: ${origin}/`);
+  console.log(`Ready SET Co-op local site: ${origin}/`);
   console.log(`Participation form: ${origin}/join.html`);
   console.log(`Local administration: ${origin}/manage.html`);
   console.log('Paste this temporary token into the local administration sign-in field:');

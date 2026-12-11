@@ -1,4 +1,4 @@
-# Ready SETCO site navigation
+# Ready SET Co-op site navigation
 
 The core site has 20 pages in its public reading sequence. Training & work and Events & experiences lead to 41 topic pages, each with a return link to its overview. The Member portal and Organiser workspace provide the two routes into private tools. All 63 pages appear in the site directory.
 

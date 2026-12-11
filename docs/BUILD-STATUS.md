@@ -19,6 +19,12 @@ Template:
 ```
 
 ### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
+- Changed: name spelling, at Luke's request. The name is now written "Ready SET Co-op" everywhere in human-readable text: capital R, and no "SETCO" short form. Fixed lowercase "ready" in page text, titles, the logo text, the passkey name shown to people, docs, README, AGENTS.md, the cheat sheets and generators. Replaced the short form with "Ready SET Co-op" and fixed the grammar around it (for example the index page and README no longer mention a short form). Added a "Name spelling (always)" rule to `AGENTS.md` and a check in `scripts/check-site.mjs` so `npm run check` fails if a page shows lowercase "ready SET" or the short form in its text or title. Web addresses, domains, file names, code names and database names are unchanged. Old migrations were not edited; they still seed earlier spellings into the database (for example the training group name "Ready SETCO Skills & Work"). Branch `fix/ready-capital-r`, local only. Not pushed.
+- Checked: `npm run check`, `npm test` (211 passed) and `npm run build`. Reran the generators on a copy: no old spelling came back.
+- Not done / unsure: Luke decides whether a new migration should update the seeded text. Luke has not approved a push.
+- Next: Luke reviews the branch.
+
+### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
 - Changed: at Luke's request, added a note near the top of `docs/cheatsheets/README.md` and `docs/cheatsheets/webmaster.md`, and in the index's "Writing a new handover guide" section. The note says the tasks and steps are working demonstrations, meant to change through continual learning and process management, not fixed rules. It asks whoever finds a better way to update the guide and log what changed and why. It says the safety rules (push to `main` goes live, no secrets in the repo, keep "proposed" wording) still apply until Luke changes them. Branch `docs/webmaster-cheatsheet`, local only. Not pushed.
 - Checked: `npm run check` and `npm test`.
 - Not done / unsure: Luke has not approved a push.
@@ -97,7 +103,7 @@ See "What is NOT built yet" in [cheatsheets/webmaster.md](cheatsheets/webmaster.
 - `c5c370f` kept branded operator links in the course access maps.
 
 29 Nov 2026
-- `4aad212` renamed the site "Ready SET Co-op", with "Ready SETCO" as the short form.
+- `4aad212` renamed the site to "Ready SET Co-op" and allowed a short form. Luke has since dropped the short form (11 Dec 2026).
 - `c542d25` explained the Webmaster pilot role and the planned handover.
 - `70aa0c3`, `5f1d79b`, `529b124`, `9e27d46` added account workflows, enquiry follow up, process maps and private work referrals.
 - Earlier the same day: 41 pathway courses, illustrated work and event pathways, layout fixes for phones.
@@ -124,10 +130,9 @@ Each one comes from the repo. None is done yet.
 5. **Email recovery decision.**
    - There is no email sending. Invitations and recovery links are passed on by hand.
    - Decide: connect and test email, or keep saying it is not available.
-6. **Name spelling.**
-   - Commit `4aad212` set the name as "Ready SET Co-op", with "Ready SETCO" as the short form.
-   - `index.html` still uses "Ready SET Co-op" (6 times), "Ready SETCO" (4) and "ready SET Co-op" (2) in its text. Docs also use "ReadySETCO".
-   - Luke needs to decide the rule. Then a tidy can be done in one go.
+6. **Name spelling.** Done on 11 Dec 2026 on branch `fix/ready-capital-r` (local only).
+   - Luke asked for one name everywhere: "Ready SET Co-op", capital R. No lowercase "ready" and no "SETCO" short form in display text.
+   - Old migrations still hold the earlier spellings in seeded database text. See the log entry for this change.
 7. **"Member portal" wording** appears in the menu while there are no members yet. `members.html` explains that an account starts participation and formal membership comes later. Luke may want clearer labels.
 8. **Check before resuming a device.** `README.md` says GitHub `main` can be ahead of a local checkout.
 
@@ -136,7 +141,7 @@ Each one comes from the repo. None is done yet.
 These are suggestions for Luke to choose from. They follow `docs/REBUILD-BRIEF.md`.
 
 1. Luke reviews and approves these notes, then pushes (his decision).
-2. Decide the name spelling rule (thread 6). Then one tidy pass.
+2. Name spelling (thread 6) is done locally. Luke reviews it before any push.
 3. Recheck the visa wording against Home Affairs (thread 2).
 4. Sign in as Webmaster and write down which courses are published and which need club clearance (thread 3).
 5. Run the live enquiry and organiser check with Luke present (thread 4).

@@ -31,7 +31,7 @@
     form.addEventListener('submit', event => event.preventDefault());
     const notice = document.createElement('section'); notice.className = 'note translated-form-notice';
     const heading = document.createElement('h2'); heading.textContent = 'Use the original website for this form';
-    const explanation = document.createElement('p'); explanation.textContent = 'Open the original Ready SETCO page to make your enquiry. You can use your browser’s Translate option there to read the form.';
+    const explanation = document.createElement('p'); explanation.textContent = 'Open the original Ready SET Co-op page to make your enquiry. You can use your browser’s Translate option there to read the form.';
     const link = document.createElement('a'); link.className = 'button primary'; link.textContent = 'Open the original enquiry form';
     link.href = 'https://readysetco-op.com/join.html'; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.referrerPolicy = 'no-referrer';
     notice.append(heading, explanation, link); form.before(notice);

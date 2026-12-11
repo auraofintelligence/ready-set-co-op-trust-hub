@@ -314,7 +314,7 @@ async function createOptions(request, env, identity, purpose, data, now, loc) {
     options = await generateAuthenticationOptions({ rpID: loc.url.hostname, userVerification: 'required', timeout: CEREMONY_SECONDS * 1000,
       ...(purpose === 'recovery-codes' ? { allowCredentials: knownKeys.map(key => ({ id: key.credential_id, transports: JSON.parse(key.transports_json) })) } : {}) });
   } else {
-    options = await generateRegistrationOptions({ rpName: 'ready SET Co-op', rpID: loc.url.hostname,
+    options = await generateRegistrationOptions({ rpName: 'Ready SET Co-op', rpID: loc.url.hostname,
       userID: encoder.encode(id), userName: account?.username ?? payload.username, userDisplayName: account?.display_name ?? payload.displayName,
       attestationType: 'none', supportedAlgorithmIDs: [-7, -257], timeout: CEREMONY_SECONDS * 1000,
       authenticatorSelection: { residentKey: 'required', userVerification: 'required' },

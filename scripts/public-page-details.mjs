@@ -36,7 +36,7 @@ export function applyPublicDetails(doc, file) {
   const introduction = footer.querySelector('.footer-brand p');
   if (introduction) introduction.innerHTML = 'Ready Sustainable Employment and Training Cooperative.<br>A proposed local cooperative for skills, paid work and shared resources. Help shape it from the beginning.';
   const operator = footer.querySelector('.footer-bottom > span');
-  if (operator) operator.innerHTML = `Initially operated by Luke Hayes, trading as ${strangeButTrueMarkup({ middle: 'But' })} · ABN 81 913 657 174.<br>Ready SETCO is still forming. Joining as a member or transferring services will require separate agreements.`;
+  if (operator) operator.innerHTML = `Initially operated by Luke Hayes, trading as ${strangeButTrueMarkup({ middle: 'But' })} · ABN 81 913 657 174.<br>Ready SET Co-op is still forming. Joining as a member or transferring services will require separate agreements.`;
   footer.querySelectorAll('.page-journey').forEach(item => item.remove());
   footer.insertAdjacentHTML('afterbegin', pageJourney(file));
   for (const anchor of footer.querySelectorAll(`.footer-bottom > a[href="${brandUrl}"]`)) {

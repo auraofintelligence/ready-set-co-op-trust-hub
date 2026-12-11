@@ -1,14 +1,14 @@
-# Strange But True to Ready SETCO: launch and handover
+# Strange But True to Ready SET Co-op: launch and handover
 
 Working operating plan, 19 November 2026.
 
-Ready SETCO means **Ready Sustainable Employment and Training Cooperative**, the name preferred in the current brief. Historical documents also use Ready S.E.T. Co., SETCo, Straddie Employment and Training Company, and Employment & Training Agency. Preserve these aliases in the research catalogue; they do not establish separate registered entities.
+Ready SET Co-op means **Ready Sustainable Employment and Training Cooperative**, the name preferred in the current brief. Historical documents also use Ready S.E.T. Co., SETCo, Straddie Employment and Training Company, and Employment & Training Agency. Preserve these aliases in the research catalogue; they do not establish separate registered entities.
 
 ## What starts now
 
 Strange But True (SBT), Luke's existing sole-trader business, begins the practical services. The initial pilot is an island conference/event program: Luke teaches AI, develops software and produces content; employed guest-services staff welcome attendees, coordinate activities and help operate the events. Related proposals include island tours, music events and outdoor cinema.
 
-Ready SETCO is being prepared in parallel to take on shared employment, training, administration and grant-supported programs as local businesses and community leaders participate. Until registration and the relevant operating arrangements are evidenced, describe it as a **proposed cooperative**. The public Trust Hub and Cultural Intelligence Node are existing guides; their existence does not establish cooperative registration, RTO status, labour hire licensing, partnership endorsement or a property agreement.
+Ready SET Co-op is being prepared in parallel to take on shared employment, training, administration and grant-supported programs as local businesses and community leaders participate. Until registration and the relevant operating arrangements are evidenced, describe it as a **proposed cooperative**. The public Trust Hub and Cultural Intelligence Node are existing guides; their existence does not establish cooperative registration, RTO status, labour hire licensing, partnership endorsement or a property agreement.
 
 The software should support continuity from the first SBT pilot. Each contract, employment engagement and payment retains its actual legal party and dates as responsibility changes.
 

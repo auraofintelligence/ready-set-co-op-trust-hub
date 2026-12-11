@@ -358,7 +358,7 @@ async function courseCaptions(db, identity, now, courseId, revision, number) {
 
 export async function handleCourseRequest(request, db, { identity, now, readJSON }) {
   if (!identity || !UUID.test(identity.accountId ?? '') || identity.status !== 'active') {
-    fail(401, 'account_required', 'Sign in to your ReadySETCO account.');
+    fail(401, 'account_required', 'Sign in to your Ready SET Co-op account.');
   }
   const url = new URL(request.url);
   const method = request.method;

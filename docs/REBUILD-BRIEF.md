@@ -1,4 +1,4 @@
-# Ready SETCO rebuild brief
+# Ready SET Co-op rebuild brief
 
 Accepted direction from Luke, 19 November 2026. This records the public rebuild's purpose and limits; it is not a cooperative decision or adopted constitution.
 

@@ -189,7 +189,7 @@ Rules:
 
 Sources: `docs/LEARNING-AND-WORK.md`, `docs/LEARNING-PLATFORM-BEST-PRACTICES.md`.
 
-The first drafts are added by migrations (`0012` to `0030`) with status `draft`. Five training groups: Point Lookout Fishing Club, Sandy Sports, Straddie Noticeboard Network, Minjerribah Screen & Media Network, Ready SETCO Skills & Work.
+The first drafts are added by migrations (`0012` to `0030`) with status `draft`. Five training groups: Point Lookout Fishing Club, Sandy Sports, Straddie Noticeboard Network, Minjerribah Screen & Media Network, Ready SET Co-op Skills & Work.
 
 To publish:
 

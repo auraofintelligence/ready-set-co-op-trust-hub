@@ -77,14 +77,14 @@ function version(value, minimum = 1) {
 
 function activeAccount(identity) {
   if (!UUID.test(identity?.accountId ?? '') || identity.status !== 'active') {
-    fail(401, 'account_required', 'Sign in to your ReadySETCO account.');
+    fail(401, 'account_required', 'Sign in to your Ready SET Co-op account.');
   }
   return identity.accountId;
 }
 
 function reviewerAccount(identity) {
   const id = activeAccount(identity);
-  if (!identity.webmaster) fail(403, 'webmaster_required', 'The evidence review desk is restricted to the ReadySETCO Webmaster.');
+  if (!identity.webmaster) fail(403, 'webmaster_required', 'The evidence review desk is restricted to the Ready SET Co-op Webmaster.');
   return id;
 }
 

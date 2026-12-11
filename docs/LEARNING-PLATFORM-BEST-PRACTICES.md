@@ -1,9 +1,9 @@
-# ReadySETCO learning platform blueprint
+# Ready SET Co-op learning platform blueprint
 ## AI-assisted lessons with human-guided capture
 
 28 November 2026
 
-**AI drafts the lesson, recording instructions, captions and Q&A. A human records the real workflow and checks the result.** ReadySETCO is where people take the courses and see their results. A lesson packet carries the work between models, the person recording and DaVinci Resolve.
+**AI drafts the lesson, recording instructions, captions and Q&A. A human records the real workflow and checks the result.** Ready SET Co-op is where people take the courses and see their results. A lesson packet carries the work between models, the person recording and DaVinci Resolve.
 
 Luke Hayes will guide the first implementations, help record the screens and test the original guidelines for consistency and accuracy. He'll identify the real workflow and help check that each lesson teaches it clearly. Keep his corrections with the AI draft and approved lesson. Use those examples to improve the guidelines before giving more of the production to automation.
 
@@ -42,7 +42,7 @@ The portable unit is the lesson packet. A person can paste the prompts into a ho
 
 Keep the input, initial model output, observed capture, human corrections and approved output together. Those are the reference examples for better prompts and consistency checks. Reserve some approved examples for testing so the model can be checked on tasks it hasn't seen in the prompt. Use only authorised and sanitised material for any future training set. Keep learner submissions, live member records and restricted raw footage out of it.
 
-## Apply this in ReadySETCO
+## Apply this in Ready SET Co-op
 
 Open **Course builder**, edit a draft and choose a lesson from the outline. In **AI draft**, download the lesson prompt, run it in a model you choose, then paste the returned JSON into that lesson. The import fills draft text and questions for review. Luke can attach the captured screenshot, add a video link and transcript, save the version and preview it. Publishing uses the existing course approval and group access.
 

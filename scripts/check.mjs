@@ -6,7 +6,7 @@ import { generateMapIcons } from './generate-map-icons.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const major = Number(process.versions.node.split('.')[0]);
-if (major < 24) throw new Error('Ready SETCO operations requires Node.js 24 or newer.');
+if (major < 24) throw new Error('Ready SET Co-op operations requires Node.js 24 or newer.');
 await generateMapIcons({ check: true });
 
 const sourceFiles = [];

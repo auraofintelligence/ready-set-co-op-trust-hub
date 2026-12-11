@@ -60,7 +60,7 @@ Defined in `scripts/process-map.mjs` (`actors`).
 
 | Role | What this role takes on | Handover guide |
 | --- | --- | --- |
-| Ready SETCO reviewer | Reviews and makes decisions in the workflows shown on the process maps. | To come |
+| Ready SET Co-op reviewer | Reviews and makes decisions in the workflows shown on the process maps. | To come |
 | Committee member assessing a course (assessor) | Assesses learners' practical tasks. | To come |
 | Named employer or volunteer host | Outside the site. Receives consented, approved referrals (`tests/work-role-referrals.test.mjs`). | To come |
 
