@@ -6,7 +6,7 @@ export const MAP_ICON_IDS = Object.freeze(iconCatalog.icons.map(icon => icon.id)
 const CONSENT_VERSION = '2026-11-19';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const REUSE_NOTICE = 'Contributed for display on the community map. Other reuse terms have not yet been selected; preserve each source and its conditions.';
-const fields = new Set(['submissionId', 'placeId', 'baseVersion', 'entryMode', 'name', 'category', 'iconId', 'spritePixels', 'spriteAllowed', 'iconRequest', 'latitude', 'longitude', 'locationDescription', 'description', 'access', 'wheelchair', 'facilities', 'stopMarking', 'sourceType', 'sourceUrl', 'observedOn', 'publicCredit', 'publicationConsent', 'consentVersion']);
+const fields = new Set(['submissionId', 'placeId', 'baseVersion', 'entryMode', 'name', 'category', 'iconId', 'spritePixels', 'spriteAllowed', 'iconRequest', 'latitude', 'longitude', 'locationDescription', 'description', 'access', 'wheelchair', 'facilities', 'stopMarking', 'busRoutes', 'hailAndRide', 'sourceType', 'sourceUrl', 'observedOn', 'publicCredit', 'publicationConsent', 'consentVersion']);
 class MapError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
@@ -51,6 +51,13 @@ function suggestionData(input) {
   for (const [key, min, max] of [['latitude', -90, 90], ['longitude', -180, 180]]) {
     if (typeof input[key] !== 'number' || !Number.isFinite(input[key]) || input[key] < min || input[key] > max) fail(400, 'invalid_coordinates', 'Choose a valid map position.');
   }
+  const busRoutes = input.busRoutes === undefined ? [] : input.busRoutes;
+  if (!Array.isArray(busRoutes) || busRoutes.length > 2 || new Set(busRoutes).size !== busRoutes.length ||
+      busRoutes.some(route => !['880', '881'].includes(route)) ||
+      (input.hailAndRide !== undefined && typeof input.hailAndRide !== 'boolean') ||
+      ((input.busRoutes !== undefined || input.hailAndRide !== undefined) && input.category !== 'bus_stop')) {
+    fail(400, 'invalid_bus_details', 'Choose the routes that serve this bus stop.');
+  }
   const facilities = input.facilities ?? [];
   if (!Array.isArray(facilities) || facilities.length > MAP_FACILITIES.length || new Set(facilities).size !== facilities.length || facilities.some(value => !MAP_FACILITIES.includes(value))) fail(400, 'invalid_facilities', 'Choose facilities from the map form.');
   const sourceUrl = text(input.sourceUrl, 'the source link', 600);
@@ -88,6 +95,8 @@ function suggestionData(input) {
     wheelchair: choice(input.wheelchair, 'step-free access', ['yes', 'no', 'unknown'], 'unknown'),
     facilities: [...facilities].sort(),
     stopMarking: choice(input.stopMarking, 'the bus stop markings', ['marked', 'unmarked', 'unknown'], 'unknown'),
+    ...(busRoutes.length ? { busRoutes: [...busRoutes].sort() } : {}),
+    ...(input.hailAndRide ? { hailAndRide: true } : {}),
     sourceType: choice(input.sourceType, 'the source type', ['firsthand', 'website', 'existing_record', 'other', 'map_pin'], quickPin ? 'map_pin' : undefined),
     sourceUrl, observedOn,
     publicCredit: text(input.publicCredit, 'the optional public credit', 100),
@@ -126,8 +135,8 @@ function publicFilter(url) {
   const search = url.searchParams.get('search') ?? url.searchParams.get('q') ?? '';
   if (search.length > 160) fail(400, 'invalid_search', 'Use a shorter map search.');
   if (search.trim()) {
-    clauses.push("(instr(lower(name), lower(?)) > 0 OR instr(lower(json_extract(data_json, '$.locationDescription')), lower(?)) > 0 OR instr(lower(json_extract(data_json, '$.description')), lower(?)) > 0)");
-    values.push(search.trim(), search.trim(), search.trim());
+    clauses.push("(instr(lower(name), lower(?)) > 0 OR instr(lower(json_extract(data_json, '$.locationDescription')), lower(?)) > 0 OR instr(lower(json_extract(data_json, '$.description')), lower(?)) > 0 OR instr(coalesce(json_extract(data_json, '$.busRoutes'), ''), ?) > 0 OR (json_extract(data_json, '$.hailAndRide') = 1 AND instr('hail and ride', lower(?)) > 0))");
+    values.push(search.trim(), search.trim(), search.trim(), search.trim(), search.trim());
   }
   const bounds = url.searchParams.get('bbox');
   if (bounds) {

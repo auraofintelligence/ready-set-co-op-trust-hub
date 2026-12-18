@@ -127,6 +127,8 @@
     mapSummary('Access', value.access); mapSummary('Step-free access', value.wheelchair);
     mapSummary('Facilities', value.facilities.join(', '));
     if (value.category === 'bus_stop') mapSummary('Bus stop marking', value.stopMarking);
+    if (value.busRoutes?.length) mapSummary('Island bus routes', value.busRoutes.join(', '));
+    if (value.hailAndRide) mapSummary('Hail and ride', 'Check the listed stop and direction against the Translink timetable before publishing.');
     mapSummary('Source', value.sourceType); mapSummary('Observed on', value.observedOn);
     mapSummary('Public credit', value.publicCredit || 'No public credit requested');
     if (value.sourceUrl) {

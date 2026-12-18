@@ -18,6 +18,11 @@ Template:
 - Next: what should happen next
 ```
 
+### 2026-12-18 (Fri), Codex, Windows PC, how Straddie works
+- Added an island guide beside the map with Translink, mail collection and working holiday links. Post office uses the public service picture. Added searchable routes 880 and 881 and a separate hail and ride choice with reviewer guidance. Updated the working holiday dates and Queensland deadline using Home Affairs.
+- Checked 68 pages and 228 tests. Two local server startup timeouts passed on a separate run. Rebuilt successfully after the local servers finished. Verified the guide and pin controls in Edge at 1166, 390 and 320 pixels. No live records added.
+- Check the Home Affairs transition again by 28 February 2027. Confirm postal arrangements locally before adding office-specific addressing advice.
+
 ### 2026-12-18 (Fri), Codex, Windows PC, place pictures and community icons
 - Tapping a spot opens 48 searchable pictures. Drag the pin to adjust its location. Bus stops have sign, seating, shelter and direction prompts. A contributor can also request an icon privately or supply a picture with permission.
 - Reviewers see the request or thumbnail. Approved pictures belong to the individual place. Adding one to the shared collection is a separate decision.

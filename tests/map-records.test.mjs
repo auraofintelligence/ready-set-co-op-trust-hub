@@ -312,6 +312,25 @@ test('public exports fail explicitly at the size cap rather than silently omit p
   const narrowed = await f.call('/api/map/export?category=bus_stop'); assert.equal(narrowed.status, 200);
   assert.equal((await narrowed.json()).features.length, 1);
 });
+test('island bus routes and hail and ride are independent of signs, searchable only after review', async t => {
+  const f=fixture(t);
+  for(const invalid of [{busRoutes:['880','880']},{busRoutes:[881]},{busRoutes:['999']},{hailAndRide:'yes'},{category:'seat',hailAndRide:true}]) {
+    assert.equal((await f.call('/api/map/suggestions',point(invalid))).status,400);
+  }
+  const search=async q=>(await (await f.call('/api/map/places?search='+encodeURIComponent(q))).json()).features;
+  const id=await received(f,point({busRoutes:['881','880'],hailAndRide:true,stopMarking:'marked'}));
+  assert.equal((await search('880')).length,0);
+  assert.equal((await decide(f,id)).status,200);
+  await publish(f,point({stopMarking:'unmarked'}));
+  for(const q of ['880','881','Hail and ride']) {
+    const result=await search(q);
+    assert.equal(result.length,1);
+    assert.deepEqual(result[0].properties.busRoutes,['880','881']);
+    assert.equal(result[0].properties.stopMarking,'marked');
+    assert.equal(result[0].properties.hailAndRide,true);
+  }
+});
+
 test('custom icons require visible pixels and sharing permission, requests stay in review', async t => {
   const f=fixture(t), spritePixels=Buffer.alloc(4096,255).toString('base64');
   const custom={spritePixels,spriteAllowed:true};

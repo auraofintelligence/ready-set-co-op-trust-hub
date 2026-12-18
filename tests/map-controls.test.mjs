@@ -565,7 +565,8 @@ test('a map tap opens the full picture picker and a draggable bus stop sends the
   const get = id => f.document.getElementById(id);
   map.fire('click',{latlng:f.window.L.latLng(-27.47,153.45)});
   const grid = get('pin-presets');
-  assert.equal(grid.children.length, f.window.READY_MAP_ICONS.icons.length);
+  assert.equal(grid.children.length, f.window.READY_MAP_ICONS.icons.length+1);
+  assert.ok(grid.querySelector('[data-type="post_office"] .map-art-icon'));
   assert.equal(grid.firstElementChild.dataset.type,'bus_stop');
   grid.firstElementChild.click();
   assert.equal(get('pin-bus').hidden,false);
@@ -573,6 +574,9 @@ test('a map tap opens the full picture picker and a draggable bus stop sends the
   assert.equal(get('quick-pin-name').closest('details'),null);
   assert.ok(get('map-canvas').querySelector('.map-picture-pin.is-selected'));
   get('pin-sign').value='unmarked';
+  get('pin-routes').querySelector('[value="880"]').click();
+  get('pin-routes').querySelector('[value="881"]').click();
+  get('pin-routes').querySelector('[value="hail"]').click();
   get('pin-shelter').checked=true;
   get('pin-description').value='Test direction';
   const marker = f.allLayers(map).find(layer=>layer.options?.draggable);
@@ -589,6 +593,8 @@ test('a map tap opens the full picture picker and a draggable bus stop sends the
   assert.equal(body.iconId,'bus_stop');
   assert.deepEqual(body.facilities,['shelter']);
   assert.equal(body.stopMarking,'unmarked');
+  assert.deepEqual(body.busRoutes,['880','881']);
+  assert.equal(body.hailAndRide,true);
   assert.equal(body.description,'Test direction');
   assert.equal(body.latitude,-27.47123);
   assert.equal(body.longitude,153.45678);

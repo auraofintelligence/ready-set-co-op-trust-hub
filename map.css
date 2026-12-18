@@ -42,6 +42,17 @@
 .map-quick-pin .pin-check{display:flex;align-items:center;gap:.4rem;min-height:44px;font-weight:500}
 .pin-check input{width:1.3rem;height:1.3rem;flex:none;accent-color:#5724ac}
 .pin-amenities{display:flex;gap:.65rem;flex-wrap:wrap}
+.straddie-bus{margin:.4rem 0 .7rem}
+.straddie-bus>span{display:block}
+.straddie-bus label,.place-form .straddie-bus label,.map-quick-pin .straddie-bus label{display:flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer;font-weight:500}
+.straddie-bus input{flex:none;width:1.25rem;height:1.25rem;accent-color:#5724ac}
+#island-guide{margin-top:1rem;scroll-margin-top:6rem}
+#guide-heading{font-size:1.25rem;margin-bottom:.5rem}
+#island-guide details{border-top:1px solid var(--line);padding:0}
+#island-guide summary{cursor:pointer;min-height:44px;padding:.75rem 0;font-weight:650;color:#472382}
+#island-guide p{margin:.25rem 0 .75rem}
+#island-guide a{display:block;min-height:44px;padding:.5rem 0}
+.map-results:has(#place-detail:not([hidden])) #island-guide{display:none}
 #pin-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr));gap:.35rem;max-height:11.2rem;overflow:auto;padding:.25rem .15rem;scrollbar-width:thin}
 #pin-presets:empty{display:none}
 .pin-type,.pin-choice{font:inherit;font-size:1rem;font-weight:650;color:#291858;line-height:1.2;min-width:0;background:white;border:1px solid #bdb2d4;border-radius:.65rem;cursor:pointer}
