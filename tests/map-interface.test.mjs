@@ -216,6 +216,9 @@ test('map contributor and organiser interfaces retry, publish, correct and archi
     assert.equal(quickGuest.document.querySelector('#place-dialog').open, false);
     assert.equal(quickGuest.document.querySelector('#quick-pin').hidden, false);
     assert.equal(quickGuest.document.querySelector('#quick-pin-name').value, '');
+    assert.equal(quickGuest.document.querySelector('#quick-pin-form').hidden, true);
+    quickGuest.document.querySelector('#confirm-spot').click();
+    assert.equal(quickGuest.document.querySelector('#quick-pin-form').hidden, false);
     submit(quickGuest, quickGuest.document.querySelector('#quick-pin-form'));
     await waitFor(() => quickReceipt?.status === 'received' && quickGuest.document.querySelector('#map-status').dataset.reference === quickReceipt.reference, 'blank quick pin receives a durable save confirmation');
     assert.equal(quickGuest.document.querySelector('#quick-pin').hidden, true);

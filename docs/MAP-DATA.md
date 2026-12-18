@@ -4,7 +4,7 @@ This is the first durable place-record foundation for Ready SET Co-op's local ma
 
 ## What is implemented
 
-- Two contribution lanes: tap the map and send a quick pin without typing, optionally add a name, or deliberately choose Add more details / Add with details. The quick card is part of the map rather than a modal questionnaire. Its Send pin action explicitly offers the location for public-map review. Category, icon and detailed source fields are not mandatory in that lane.
+- Choose Drop pin for short instructions, or tap the map directly. Check the pin, tap another spot to move it and choose Yes, use this spot. The final step explains public review and offers an optional name or more details. Only Send pin submits a quick suggestion. The detailed form has its own sharing choice.
 - The map has road and satellite / aerial backgrounds, an explicit Find me control with a temporary position and accuracy circle, a reversible full-screen view, and place-specific links into Google Maps directions. Opening the map page requests the fitted satellite view automatically. Visitors can switch to roads, hide the background or use the place list while imagery loads. Full screen stays inside the browser, includes an optional Places panel, traps focus, and returns to the padded page with Back to page or Escape.
 - People submit a new place or a correction with a chosen position, category, useful details, source and permission to display the information publicly.
 - Suggestions remain in a private review queue. Only an organiser's publication decision creates or changes a public place.

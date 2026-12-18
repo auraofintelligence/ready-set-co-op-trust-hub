@@ -81,6 +81,39 @@ function pickIcon(f) {
   return selected.dataset.iconId;
 }
 
+test('guided pin placement separates instructions, moving, optional details and explicit sending', async t => {
+  const f = await fixture(t);
+  const get = id => f.document.getElementById(id);
+  const tap = lat => f.maps[0].fire('click', { latlng: f.window.L.latLng(lat,153.46) });
+  f.click('add-map-pin');
+  assert.equal(get('map-position-prompt').hidden,false);
+  assert.equal(get('quick-pin').hidden,true);
+  tap(-27.46);
+  assert.equal(get('map-position-prompt').hidden,true);
+  assert.equal(get('quick-pin-form').hidden,true);
+  assert.equal(get('check-quick-pin').hidden,false);
+  tap(-27.47);
+  const lat = () => Number(get('place-form').elements.namedItem('latitude').value);
+  assert.equal(lat(),-27.47);
+  f.click('confirm-spot');
+  assert.equal(get('quick-pin-form').hidden,false);
+  assert.equal(get('quick-options').open,false);
+  assert.equal(get('check-quick-pin').hidden,true);
+  get('quick-pin-name').value = 'Test';
+  tap(-27.48);
+  assert.equal(lat(),-27.47,'Review locks the selected position');
+  f.click('pin-back');
+  tap(-27.49);
+  assert.equal(lat(),-27.49);
+  f.click('confirm-spot');
+  assert.equal(get('quick-pin-name').value,'Test');
+  f.click('close-quick-pin');
+  assert.equal(get('quick-pin').hidden,true);
+  assert.equal(f.document.querySelector('.map-pin-draft'),null);
+  assert.ok(f.calls.every(call => call.method === 'GET'));
+  assert.equal(f.positionRequests.length,0);
+});
+
 test('an empty-map click offers a zero-typing pin, with details optional and no keyboard focus', async t => {
   const f = await fixture(t);
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.47321, 153.48123) });
@@ -100,6 +133,8 @@ test('an empty-map click offers a zero-typing pin, with details optional and no 
   assert.equal(card.hidden, true); assert.equal(f.document.querySelector('#place-dialog').open, false);
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.47321, 153.48123) });
   name.value = 'Fictional optional pin name';
+  f.click('confirm-spot');
+  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   assert.equal(form.elements.namedItem('name').value, 'Fictional optional pin name');
@@ -122,6 +157,9 @@ test('a blank quick pin sends only its position and chosen sharing, with safe re
     return { ok: true, json: async () => ({ status: 'received', reference: 'fictional-quick-pin-receipt', duplicate: true }) };
   };
   const submit = () => quickForm.dispatchEvent(new f.window.Event('submit', { bubbles: true, cancelable: true }));
+  submit();
+  assert.equal(requests.length,0,'The location check cannot submit a pin');
+  f.click('confirm-spot');
   submit(); submit();
   assert.equal(requests.length, 1, 'Repeated taps cannot send another request while a pin is saving');
   assert.equal(f.document.querySelector('#send-quick-pin').disabled, true);
@@ -158,6 +196,8 @@ test('keyboard pin placement and Escape keep the expanded map available', async 
   assert.equal(f.document.querySelector('.map-layout').classList.contains('is-expanded'), true, 'Escape dismisses the pin card before leaving the map');
   assert.equal(f.document.activeElement, canvas);
   canvas.dispatchEvent(new f.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+  f.click('confirm-spot');
+  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   assert.ok(Math.abs(Number(form.elements.namedItem('latitude').value) - centre.lat) < 0.000001);
@@ -207,6 +247,8 @@ test('a pin can be placed from the expanded map and completed with an icon', asy
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.47123, 153.48234) });
   assert.equal(f.document.querySelector('#quick-pin').hidden, false);
   assert.equal(f.document.querySelector('#place-dialog').open, false, 'A new pin starts with the quick card');
+  f.click('confirm-spot');
+  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   assert.equal(f.document.querySelector('#place-dialog').open, true);
   assert.equal(layout.classList.contains('is-expanded'), true, 'The editor stays with the expanded map');
@@ -230,6 +272,8 @@ test('cancelling a new drop leaves the map in place without opening an empty edi
   assert.equal(f.document.querySelector('#map-position-prompt').hidden, true);
   assert.equal(f.document.querySelector('#add-map-pin').getAttribute('aria-pressed'), 'false');
   f.click('add-map-pin'); f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.46, 153.48) });
+  f.click('confirm-spot');
+  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   form.elements.namedItem('name').value = 'Fictional unfinished place';
@@ -247,6 +291,8 @@ test('cancelling a new drop leaves the map in place without opening an empty edi
 test('icon choices stay with device drafts and restore without granting publication permission', async t => {
   const f = await fixture(t); f.click('add-map-pin');
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.465, 153.481) });
+  f.click('confirm-spot');
+  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   form.elements.namedItem('name').value = 'Fictional drafted pin';
@@ -260,6 +306,8 @@ test('icon choices stay with device drafts and restore without granting publicat
   assert.equal(saved.suggestion.publicationConsent, false);
   f.click('close-place-dialog'); f.click('add-map-pin');
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.48, 153.49) });
+  f.click('confirm-spot');
+  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   assert.equal(form.elements.namedItem('iconId').value, '', 'A fresh pin starts with the category default rather than the previous explicit icon');
   assert.equal(f.document.querySelector('#default-icon').getAttribute('aria-pressed'), 'true');

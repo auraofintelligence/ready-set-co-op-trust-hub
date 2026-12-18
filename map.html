@@ -53,10 +53,39 @@
               <span id="map-wait"></span>
               <button type="button" class="map-text-button" id="try-road" hidden="">Try the road map</button>
             </div>
-            <section class="map-quick-pin" id="quick-pin" aria-labelledby="quick-pin-title" hidden=""><div class="quick-pin-heading"><h2 id="quick-pin-title">Pin ready.</h2><button type="button" id="close-quick-pin" class="dialog-close" aria-label="Cancel this pin">×</button></div><form id="quick-pin-form"><input id="quick-pin-name" name="name" maxlength="140" aria-label="Name (optional)" placeholder="Add a name (optional)" autocomplete="off"><p class="map-small" id="quick-pin-note">For public map review.</p><button type="submit" class="button primary" id="send-quick-pin" aria-describedby="quick-pin-note">Send pin</button><button type="button" class="map-text-button" id="quick-pin-details">Add more details</button><p id="quick-pin-status" class="map-small" role="status" aria-live="polite" hidden=""></p></form></section>
+            <div class="map-position-prompt" id="map-position-prompt" hidden="">
+              <div role="status">
+                <span class="pin-step" id="pin-start-step">Step 1 of 3</span>
+                <strong>Tap the spot on the map.</strong>
+                <span>Use + to zoom in first. Only mark public places.</span>
+              </div>
+              <button class="map-text-button" id="cancel-position" type="button">Cancel</button>
+            </div>
+            <section class="map-quick-pin" id="quick-pin" aria-labelledby="quick-pin-title" hidden="">
+              <div class="quick-pin-heading">
+                <div><span class="pin-step" id="pin-step">Step 2 of 3</span>
+                  <h2 id="quick-pin-title" tabindex="-1">Is the pin in the right spot?</h2></div>
+                <button type="button" id="close-quick-pin" class="dialog-close" aria-label="Cancel this pin">×</button>
+              </div>
+              <div id="check-quick-pin">
+                <p>Tap another spot to move it.</p>
+                <button type="button" class="button primary" id="confirm-spot">Yes, use this spot</button>
+              </div>
+              <form id="quick-pin-form" hidden="">
+                <p id="quick-pin-note">Only share public places. Your pin goes to a local reviewer before it can appear on the map.</p>
+                <details id="quick-options"><summary>Add a name or details (optional)</summary>
+                  <label>Place name<input id="quick-pin-name" name="name" maxlength="140" autocomplete="off"></label>
+                  <button type="button" class="map-text-button" id="quick-pin-details">Add more details</button>
+                </details>
+                <div class="pin-actions">
+                  <button type="button" class="map-text-button" id="pin-back">Back</button>
+                  <button type="submit" class="button primary" id="send-quick-pin" aria-describedby="quick-pin-note">Send pin</button>
+                </div>
+                <p id="quick-pin-status" role="status" aria-live="polite" hidden=""></p>
+              </form>
+            </section>
           </div>
-          <div class="map-position-prompt" id="map-position-prompt" hidden=""><strong>Tap the map to choose this place.</strong><button class="button secondary" id="cancel-position" type="button">Cancel pin</button></div>
-          <div class="map-canvas-tools"><p id="map-status" role="status" aria-live="polite">The place list works independently of the map.</p><button type="button" class="map-text-button" id="remove-map" hidden="">Hide map background</button></div>
+          <div class="map-canvas-tools"><p id="map-status" tabindex="-1" role="status" aria-live="polite">The place list works independently of the map.</p><button type="button" class="map-text-button" id="remove-map" hidden="">Hide map background</button></div>
           <div class="map-location-note"><p id="map-location-status" class="map-small" role="status" aria-live="polite"></p><button type="button" id="clear-location" class="map-text-button" hidden="">Clear my location</button></div>
           <p id="map-layer-note" class="map-small" hidden="">Queensland aerial / satellite imagery has different capture dates. Straddie samples are from 2022. This is not a live view.</p>
         </div>
@@ -82,7 +111,7 @@
       </div>
       <div id="map-contribute" tabindex="-1">
         <h2>Keep the map of Minjerribah current</h2>
-        <p>Start with a public place you know. Check the date it was observed and report any changes. Tap the map to add a missing place. A person reviews suggestions before publication.</p>
+        <p>Start with a public place you know. Check the date it was observed and report any changes. Choose Drop pin to mark a missing place. We’ll guide you through it. A person reviews suggestions before publication.</p>
         <div class="map-entry-actions">
           <button class="button primary map-add" id="add-place" type="button" hidden=""><span aria-hidden="true">＋</span> Drop a pin</button>
           <button class="map-text-button" id="add-detailed-place" type="button" hidden="">Add with details</button>

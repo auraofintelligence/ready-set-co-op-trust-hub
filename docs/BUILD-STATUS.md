@@ -18,6 +18,11 @@ Template:
 - Next: what should happen next
 ```
 
+### 2026-12-18 (Fri), Codex, Windows PC, full screen and guided pins
+- Fixed the desktop grid alignment that reduced the expanded map to a strip. Refit on panel and size changes. Framed the bay to avoid the offshore imagery edge on wide screens.
+- Drop pin now explains placement, lets people move and confirm a visible marker, then offers a separate sending step. Name and detailed form stay optional. No data model changes.
+- Checked 46 map tests and site links. Edge checked 1166 by 925, 390 and 320 pixels, including denied GPS, confirmation and cancellation. Luke asked to push immediately. Verify the live map after deployment.
+
 ### 2026-12-18 (Fri), Codex, Windows PC, release
 - Luke approved publishing the Straddie changes below. Release via the connected GitHub main branch and the existing ready-setco Worker. No new migrations or changes to account configuration.
 - Confirmed the GitHub base, production target and local test results. Check Cloudflare activation and live homepage, map, enquiry and public API responses after the push. Keep private test records out of production.
