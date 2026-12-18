@@ -72,6 +72,42 @@
     field('participantType').value = 'worker';
   }
   updateOrganisationFields();
+  const software = form.querySelector('[name=interests][value=custom_software]');
+  const softwarePlan = document.getElementById('software-plan');
+  const task = document.getElementById('software-task');
+  const topics = softwarePlan.querySelectorAll('[name=softwareTopics]');
+  const resources = form.querySelector('[name=interests][value=resources]');
+  const plan = document.getElementById('resource-plan');
+  const direction = document.getElementById('resource-direction');
+  const terms = document.getElementById('resource-terms');
+  const time = document.getElementById('resource-time');
+  if (resources.checked && ['offer','need'].includes(parameters.get('direction'))) {
+    direction.value = parameters.get('direction');
+  }
+  function reviewMessage() {
+    plan.hidden = !resources.checked;
+    plan.disabled = plan.hidden;
+    const details = [];
+    softwarePlan.hidden = softwarePlan.disabled = !software.checked;
+    if (software.checked) {
+      if (task.value.trim()) details.push('Custom software · '+task.value.trim());
+      for (const topic of topics) if (topic.checked) details.push('Discuss · '+topic.value);
+    }
+    if (resources.checked) {
+      if (direction.value) details.push(direction.selectedOptions[0].textContent);
+      if (time.value.trim()) details.push('Possible times · '+time.value.trim());
+      if (terms.value) details.push('Terms to discuss · '+terms.value);
+    }
+    const message = [...details, field('offer').value.trim()].filter(Boolean).join('\n');
+    document.getElementById('resource-review').hidden = !details.length;
+    document.getElementById('resource-message').textContent = message;
+    return message;
+  }
+  reviewMessage();
+  for (const control of [software, task, ...topics, resources, direction, time, terms, field('offer')]) {
+    control.addEventListener('input', reviewMessage);
+    control.addEventListener('change', reviewMessage);
+  }
   const endpoint = `${(window.READY_SETCO?.apiBase || '').replace(/\/$/, '')}/api/intake`;
   function show(message, kind) {
     status.textContent = message;
@@ -88,7 +124,12 @@
     if (submitted || !form.reportValidity()) return;
     const interests = [...form.querySelectorAll('[name=interests]:checked')].map(input => input.value);
     if (!interests.length) { show('Choose at least one interest so Luke knows where to start.', 'error'); return; }
-    const payload = { submissionId, name: field('name').value.trim(), email: field('email').value.trim(), phone: field('phone').value.trim(), organisation: field('organisation').value.trim(), participantType: field('participantType').value, authorityConfirmed: field('authorityConfirmed').checked, interests, offer: field('offer').value.trim(), consentContact: field('consentContact').checked, consentVersion: '2026-11-19', consentFutureHandover: field('consentFutureHandover').checked };
+    const offer = reviewMessage();
+    if (offer.length > 1200) {
+      show('Please shorten your message by '+(offer.length-1200)+' characters, including any options you selected.', 'error');
+      return;
+    }
+    const payload = { submissionId, name: field('name').value.trim(), email: field('email').value.trim(), phone: field('phone').value.trim(), organisation: field('organisation').value.trim(), participantType: field('participantType').value, authorityConfirmed: field('authorityConfirmed').checked, interests, offer, consentContact: field('consentContact').checked, consentVersion: '2026-11-19', consentFutureHandover: field('consentFutureHandover').checked };
     send.disabled = true;
     send.textContent = 'Sending…';
     show('Sending your expression of interest…', 'pending');

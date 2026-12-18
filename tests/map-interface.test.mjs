@@ -145,7 +145,18 @@ test('map contributor and organiser interfaces retry, publish, correct and archi
     reader.document.querySelector('#place-list button').click();
     assert.equal(reader.document.querySelector('#place-detail-title').textContent, 'Fictional unmarked bus stop');
     assert.match(reader.document.querySelector('#place-detail-facts').textContent, /Unmarked/);
+    assert.match(reader.document.querySelector('#place-list').textContent,/Observed 18 Nov 2026/);
+    const enquiry = new URL(reader.document.querySelector('#place-enquiry').href);
+    assert.equal(enquiry.searchParams.get('interest'),'resources');
+    assert.equal(enquiry.searchParams.get('topic'),'community use of '+reader.document.querySelector('#place-detail-title').textContent);
+    reader.document.querySelector('#observe-place').click();
+    const visit = reader.document.querySelector('#place-form').elements;
+    assert.equal(visit.namedItem('observedOn').value, '');
+    assert.equal(visit.namedItem('observedOn').required, true);
+    assert.equal(visit.namedItem('publicationConsent').checked, false);
+    reader.document.querySelector('#close-place-dialog').click();
     reader.document.querySelector('#correct-place').click();
+    assert.equal(visit.namedItem('observedOn').required, false);
     const correctionForm = reader.document.querySelector('#place-form'); const correctionField = name => correctionForm.elements.namedItem(name);
     assert.equal(correctionField('name').value, 'Fictional unmarked bus stop'); assert.equal(correctionField('stopMarking').value, 'unmarked');
     assert.equal(correctionField('iconId').value, firstIcon, 'A correction starts with the published icon');

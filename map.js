@@ -117,10 +117,10 @@
     for(const f of visible){
       const p=f.properties,c=category(p.category),item=document.createElement('li'),button=el('button',undefined,'place-list-button');button.type='button';button.setAttribute('aria-pressed',String(featureId(f)===featureId(selectedFeature)));
       const icon=el('span',undefined,'place-list-icon');icon.style.setProperty('--category-colour',c.colour);icon.setAttribute('aria-hidden','true');const art=placeArt(f);if(art)icon.append(art);else icon.textContent=c.symbol;
-      const copy=el('span',undefined,'place-list-copy');copy.append(el('strong',p.name||'Unnamed place'),el('small',c.singular));if(p.locationDescription)copy.append(el('span',p.locationDescription,'place-list-note'));button.append(icon,copy);button.addEventListener('click',()=>openPlace(f,true));item.append(button);list.append(item);
+      const copy=el('span',undefined,'place-list-copy');copy.append(el('strong',p.name||'Unnamed place'),el('small',c.singular),el('span',p.observedOn?'Observed '+day(p.observedOn):'No observation date','observation-date'));if(p.locationDescription)copy.append(el('span',p.locationDescription,'place-list-note'));button.append(icon,copy);button.addEventListener('click',()=>openPlace(f,true));item.append(button);list.append(item);
     }
     const count=metadata.total===1?'1 place':metadata.total+' places';$('place-count').textContent=metadata.hasMore?visible.length+' shown · '+count:count;$('more-places').hidden=!metadata.hasMore;
-    notice($('places-message'),visible.length?'':features.length?'No places match these filters. Try another kind of place or a different area.':'No published places in this view yet. Add something you know and help this map grow.');
+    notice($('places-message'),visible.length?'':features.length?'No places match these filters. Try another kind of place or a different area.':'No published places match this view. Check the area, dates and search or add a missing place.');
     renderMarkers(visible);
   }
   function zoomToArea(){
@@ -157,18 +157,48 @@
     }
     resizeMap();if(!expanded)$('expand-map').focus({preventScroll:true});
   }
-  function setBaseView(view){
+  function setBaseView(view,opening=false){
     if(!map)return;
     const previous=baseLayer;baseView=view==='satellite'?'satellite':'road';tileErrors=0;
     const imagery=baseView==='satellite';
     baseLayer=window.L.tileLayer(imagery?'https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer/tile/{z}/{y}/{x}':'https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      updateWhenIdle:true,updateWhenZooming:false,
       maxZoom:20,maxNativeZoom:imagery?20:19,
       attribution:imagery?'Imagery &copy; <a href="https://www.data.qld.gov.au/dataset/queensland-imagery-latest-state-program-public-basemap-service">State of Queensland</a>; &copy; Planet Labs Netherlands B.V. (Planet / Geoplex), 2026':'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
     });
     const current=baseLayer;
-    current.on('tileerror',()=>{if(current!==baseLayer)return;tileErrors++;notice($('map-status'),imagery?'Some imagery could not load here. Try Map view or another zoom level.':'Some map tiles could not load. The place list is still available.');});
+    const progress=$('map-progress'), roadOption=$('try-road');
+    progress.hidden=false;
+    roadOption.hidden=true;
+    $('map-wait').textContent=imagery?'Loading aerial view…':'Loading road map…';
+    const slow = setTimeout(() => {
+      if(current!==baseLayer || progress.hidden)return;
+      $('map-wait').textContent=imagery?'Aerial photos are slow to load.':'Roads are slow to load. You can still use the place list.';
+      roadOption.hidden=!imagery;
+    },3000);
+    function finishPreview(){
+      clearTimeout(slow);
+      if(current!==baseLayer)return;
+      if(progress.contains(document.activeElement))$('map-canvas').focus({preventScroll:true});
+      progress.hidden=true;
+    }
+    current.once('tileload',finishPreview);
+    current.once('remove',finishPreview);
+    current.on('tileerror',()=>{if(current!==baseLayer)return;
+      tileErrors++;
+      clearTimeout(slow);
+      $('map-wait').textContent=imagery?'Aerial photos unavailable.':'Road map unavailable. The place list still works.';
+      roadOption.hidden=!imagery;
+      notice($('map-status'),imagery?'Some imagery could not load here. Try Road map or another zoom level.':'Some map tiles could not load. The place list is still available.');});
     current.on('load',()=>{if(current!==baseLayer||tileErrors||choosingPosition)return;notice($('map-status'),imagery?'Satellite / aerial view ready. Capture dates vary.':'Map ready. Select a place to see its details.');});
-    if(previous)map.removeLayer(previous);current.addTo(map);
+    if(previous)map.removeLayer(previous);
+    // Measure the credits before fitting, so only the final viewport requests tiles.
+    if(opening){
+      map.attributionControl.addAttribution(current.getAttribution());
+      zoomToArea();
+      map.attributionControl.removeAttribution(current.getAttribution());
+    }
+    current.addTo(map);
     $('map-road').setAttribute('aria-pressed',String(!imagery));$('map-satellite').setAttribute('aria-pressed',String(imagery));$('map-layer-note').hidden=!imagery;
     notice($('map-status'),imagery?'Loading Queensland aerial / satellite imagery…':'Loading the road map…');
   }
@@ -196,11 +226,11 @@
     },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
   }
   function loadMap(){
-    if(map)return;if(!window.L?.map){notice($('map-status'),'The map background is unavailable. You can still use the place list or enter a location manually.','error');return;}
+    if(map)return;if(!window.L?.map){$('load-map').hidden=true;notice($('map-status'),'The map background is unavailable. You can still use the place list or enter a location manually.','error');return;}
     $('map-placeholder').hidden=true;$('map-canvas').hidden=false;$('remove-map').hidden=false;
-    map=window.L.map('map-canvas',{scrollWheelZoom:false,tapHold:true,zoomSnap:0}).setView([-27.56,153.47],11);
+    map=window.L.map('map-canvas',{scrollWheelZoom:false,tapHold:true,zoomSnap:0});
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-    markerLayer=window.L.layerGroup().addTo(map);$('map-toolbar').hidden=false;setBaseView(baseView);
+    markerLayer=window.L.layerGroup().addTo(map);$('map-toolbar').hidden=false;setBaseView(baseView,true);
     map.on('click',event=>{
       if(quickSending||$('place-dialog').open)return;
       const detailed=choosingPosition&&choosingFromEditor;
@@ -208,13 +238,15 @@
       setPosition(event.latlng.lat,event.latlng.lng,'Pin chosen on the map.');setChoosing(false);
       if(detailed)openEditor({preserve:true});else showQuickPin();
     });
-    zoomToArea();renderMarkers();renderDraftMarker();notice($('map-status'),choosingPosition?'Tap the map to choose the place.':'Loading the map background…');$('map-stage').classList.toggle('is-choosing',choosingPosition);
+    renderMarkers();renderDraftMarker();notice($('map-status'),choosingPosition?'Tap the map to choose the place.':'Loading the map background…');$('map-stage').classList.toggle('is-choosing',choosingPosition);
   }
   function unloadMap(){if(!map)return;if(expanded)setExpanded(false);clearLocation();map.remove();map=null;markerLayer=null;draftMarker=null;baseLayer=null;$('map-toolbar').hidden=true;$('map-layer-note').hidden=true;$('map-canvas').hidden=true;$('map-placeholder').hidden=false;$('remove-map').hidden=true;notice($('map-status'),'Map background hidden. The place list is still available.');$('load-map').focus();}
   async function loadPlaces(more=false){
     const sequence=++loadSequence;if(loadController)loadController.abort();const controller=new AbortController();loadController=controller;const timeout=setTimeout(()=>controller.abort(),15000);
     $('retry-places').hidden=true;$('more-places').disabled=true;notice($('places-message'),more?'Loading more places…':'Loading the local place register…');
     const params=new URLSearchParams({limit:'200',offset:String(more?metadata.offset+metadata.limit:0)});
+    if ($('missing-date').getAttribute('aria-pressed') === 'true') params.set('observedBefore','missing');
+    else if ($('before-observation').value) params.set('observedBefore',$('before-observation').value);
     if(selectedCategory!=='all')params.set('category',selectedCategory);const q=$('place-search').value.trim();if(q)params.set('search',q);const b=bbox();if(b)params.set('bbox',b.join(','));
     try{
       const result=await apiRequest('/api/map/places?'+params,{signal:controller.signal});if(sequence!==loadSequence)return;
@@ -234,12 +266,16 @@
   }
   function openPlace(feature,moveMap){
     selectedFeature=feature;const p=feature.properties,c=coords(feature);$('place-detail-category').textContent=category(p.category).singular;$('place-detail-title').textContent=p.name;$('place-detail-description').textContent=p.description||'No additional note has been recorded yet.';$('place-detail-facts').replaceChildren();
+    const enquiry = new URLSearchParams({interest:'resources'});
+    const topic = 'community use of '+p.name;
+    if (/^[\p{L}\p{N} &(),.'’\-]{1,100}$/u.test(topic)) enquiry.set('topic',topic);
+    $('place-enquiry').href = 'join.html?'+enquiry+'#interest-title';
     if(p.locationDescription)fact('Finding it',p.locationDescription);
     fact('Access',({public:'Public access',customers:'Customers / members',permission:'Permission needed',unknown:'Not checked'})[p.access]||'Not checked');
     fact('Wheelchair / step-free access',({yes:'Accessible access observed',no:'Access barrier observed',unknown:'Not checked'})[p.wheelchair]||'Not checked');
     if(p.category==='bus_stop')fact('Bus stop sign',({marked:'Marked / signed',unmarked:'Unmarked local stop',unknown:'Not checked'})[p.stopMarking]||'Not checked');
     fact('Source',({firsthand:'First-hand observation',website:'Public website',existing_record:'Existing record',map_pin:'Map pin · details to be checked',other:'Another source'})[p.sourceType]||'Not recorded',safeUrl(p.sourceUrl));
-    if(p.observedOn)fact('Observed',day(p.observedOn));if(p.updatedAt)fact('Record updated',day(p.updatedAt));if(p.publicCredit)fact('Contributed by',p.publicCredit);
+    fact('Observed',day(p.observedOn));if(p.updatedAt)fact('Record updated',day(p.updatedAt));if(p.publicCredit)fact('Contributed by',p.publicCredit);
     $('place-detail-facilities').replaceChildren();for(const f of p.facilities||[])if(facilityNames[f])$('place-detail-facilities').append(el('span',facilityNames[f]));
     $('place-external-map').href='https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=18/'+c[1]+'/'+c[0];
     updateDirections();if(expanded){setExpandedList(true);$('map-results').scrollTop=0;}
@@ -303,6 +339,7 @@
   }
   function prepareEditor(options={}){
     if(!options.preserve){
+      field('observedOn').required = false;
       form.reset();field('iconId').value='';setFormEnabled(true);submissionId=crypto.randomUUID();correction=null;sent=false;$('suggestion-status').hidden=true;$('draft-status').textContent='';$('position-status').textContent='Choose a location above, or enter one below.';$('correction-context').hidden=true;$('place-dialog-title').textContent='Add a place.';$('submit-place').textContent='Send for review';$('manual-position').open=false;$('place-more-details').open=false;$('icon-chooser').hidden=true;$('choose-icon').setAttribute('aria-expanded','false');
       if(options.feature){const p=options.feature.properties,c=coords(options.feature);correction={placeId:featureId(options.feature),baseVersion:p.version};populate(p);setPosition(c[1],c[0],'Current recorded location. Move it if it needs correcting.');$('place-dialog-title').textContent='Suggest a correction.';$('correction-context').textContent='Updating: '+p.name;$('correction-context').hidden=false;}
       updateCategoryFields();renderDraftMarker();
@@ -326,8 +363,19 @@
   }
   function showSuggestion(message,kind){notice($('suggestion-status'),message,kind);$('suggestion-status').hidden=false;$('suggestion-status').focus();}
   function download(value,name){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/geo+json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  $('add-place').hidden=false;$('add-detailed-place').hidden=false;$('load-map').hidden=false;$('export-places').hidden=false;renderCategories();renderIconPicker();updateSelectedIcon();
+  $('add-place').hidden=false;$('add-detailed-place').hidden=false;$('load-map').hidden=false;$('export-places').hidden=false;renderCategories();updateSelectedIcon();
+  const filters = $('place-filters'), filterButton = $('toggle-filters');
+  filters.hidden = true;
+  filterButton.hidden = false;
+  filterButton.addEventListener('click', () => {
+    filters.hidden = !filters.hidden;
+    filterButton.setAttribute('aria-expanded',String(!filters.hidden));
+  });
   $('add-place').addEventListener('click',startQuickPin);$('add-detailed-place').addEventListener('click',()=>openEditor());$('load-map').addEventListener('click',loadMap);$('remove-map').addEventListener('click',unloadMap);$('retry-places').addEventListener('click',()=>loadPlaces());$('more-places').addEventListener('click',()=>loadPlaces(true));
+  $('try-road').addEventListener('click',()=>{
+    $('map-road').click();
+    $('map-road').focus({preventScroll:true});
+  });
   $('map-road').addEventListener('click',()=>{if(baseView!=='road')setBaseView('road');});$('map-satellite').addEventListener('click',()=>{if(baseView!=='satellite')setBaseView('satellite');});
   $('find-me').addEventListener('click',findLocation);$('clear-location').addEventListener('click',clearLocation);
   $('add-map-pin').addEventListener('click',startQuickPin);
@@ -349,6 +397,34 @@
     if(event.shiftKey&&(document.activeElement===first||!mapLayout.contains(document.activeElement))){event.preventDefault();last.focus();}else if(!event.shiftKey&&(document.activeElement===last||!mapLayout.contains(document.activeElement))){event.preventDefault();first.focus();}
   },true);
   $('map-canvas').addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target===$('map-canvas')&&map&&!quickSending){event.preventDefault();map.fire('click',{latlng:map.getCenter()});}});
+  const dateInput = $('before-observation');
+  const missingDate = $('missing-date');
+  function filterDates(onlyMissing) {
+    missingDate.setAttribute('aria-pressed', String(onlyMissing));
+    if (onlyMissing) dateInput.value = '';
+    const label = onlyMissing ? 'Missing observation dates' : dateInput.value ? 'Before '+day(dateInput.value)+' or undated' : 'All dates';
+    $('date-filter-status').textContent = label;
+    $('twin-check').querySelector('summary').textContent = onlyMissing || dateInput.value ? 'Showing places · '+label : 'Find places that need a fresh look';
+    closeDetail();
+    features = [];
+    renderMarkers([]);
+    $('place-list').replaceChildren();
+    loadPlaces();
+  }
+  dateInput.addEventListener('change', () => filterDates(false));
+  missingDate.addEventListener('click', () => filterDates(missingDate.getAttribute('aria-pressed') !== 'true'));
+  $('clear-date').addEventListener('click', () => { dateInput.value = ''; filterDates(false); });
+  $('observe-place').addEventListener('click', () => {
+    if (!selectedFeature || sending || quickSending) return;
+    openEditor({feature:selectedFeature});
+    $('place-dialog-title').textContent = 'What did you see?';
+    $('correction-context').textContent = 'Check the details for '+selectedFeature.properties.name+'. Change anything that is out of date and enter the day you visited.';
+    field('observedOn').value = '';
+    field('observedOn').required = true;
+    field('sourceType').value = 'firsthand';
+    field('sourceUrl').value = '';
+    field('publicCredit').value = '';
+  });
   $('map-area').addEventListener('change',()=>{closeDetail();zoomToArea();loadPlaces();});
   $('place-search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{closeDetail();loadPlaces();},300);});
   $('close-detail').addEventListener('click',closeDetail);$('correct-place').addEventListener('click',()=>{if(selectedFeature)openEditor({feature:selectedFeature});});
@@ -368,6 +444,7 @@
     if(sending)return;
     try{
       const stored=JSON.parse(localStorage.getItem(draftKey));if(stored?.schema!=='ready-setco-place-draft/1'||!stored.suggestion)throw new Error('Unsupported draft');
+      field('observedOn').required = false;
       form.reset();field('iconId').value='';setFormEnabled(true);populate(stored.suggestion);submissionId=typeof stored.suggestion.submissionId==='string'?stored.suggestion.submissionId:crypto.randomUUID();correction=stored.suggestion.placeId&&stored.suggestion.baseVersion?{placeId:stored.suggestion.placeId,baseVersion:stored.suggestion.baseVersion}:null;sent=false;
       $('suggestion-status').hidden=true;$('submit-place').textContent='Send for review';$('place-dialog-title').textContent=correction?'Suggest a correction.':'Add a place.';$('correction-context').textContent=correction?'Restored a correction draft. Check the details before sending.':'';$('correction-context').hidden=!correction;renderDraftMarker();notice($('position-status'),'Saved draft restored. Check the location before sending.');notice($('draft-status'),'Draft restored. Please check the public sharing choice before sending.');
     }catch{notice($('draft-status'),'This saved draft could not be read. You can remove it and start again.','error');}
@@ -380,7 +457,7 @@
     if(!form.reportValidity())return;sending=true;setFormEnabled(false);$('close-place-dialog').disabled=true;$('submit-place').textContent='Sending…';showSuggestion('Sending your suggestion…','pending');
     try{
       const result=await apiRequest('/api/map/suggestions',{method:'POST',body:JSON.stringify(data)});if(result.status!=='received'||!result.reference)throw new Error('Your suggestion could not be confirmed. Please try again.');
-      sent=true;showSuggestion('Thank you. Your suggestion is saved and awaiting review. Reference: '+result.reference+'. It will appear on the public map after review.','success');$('submit-place').textContent='Saved for review';setFormEnabled(false);
+      sent=true;showSuggestion('Thank you. Your suggestion is saved and awaiting review. Reference: '+result.reference+'. It will appear on the public map only if approved.','success');$('submit-place').textContent='Saved for review';setFormEnabled(false);
       try{const saved=JSON.parse(localStorage.getItem(draftKey));if(saved?.suggestion?.submissionId===submissionId)localStorage.removeItem(draftKey);}catch{}
       $('draft-banner').hidden=true;
     }catch(error){showSuggestion(error.name==='AbortError'?'The reply took too long. Your entry is still here; try sending it again.':error.message||'Delivery could not be confirmed. Try again or keep a device draft.','error');setFormEnabled(true);$('submit-place').textContent='Try sending again';}
@@ -392,5 +469,7 @@
     catch(error){notice($('export-status'),error.message||'The map data could not be downloaded. Please try again.','error');}
     finally{$('export-places').disabled=false;}
   });
+  // The register and the base map can load independently. Keep GPS opt-in.
   loadPlaces();
+  loadMap();
 })();

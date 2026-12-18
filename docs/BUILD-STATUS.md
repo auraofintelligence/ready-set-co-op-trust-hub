@@ -18,6 +18,32 @@ Template:
 - Next: what should happen next
 ```
 
+### 2026-12-18 (Fri), Codex, Windows PC, release
+- Luke approved publishing the Straddie changes below. Release via the connected GitHub main branch and the existing ready-setco Worker. No new migrations or changes to account configuration.
+- Confirmed the GitHub base, production target and local test results. Check Cloudflare activation and live homepage, map, enquiry and public API responses after the push. Keep private test records out of production.
+
+### 2026-12-18 (Fri), Codex, Windows PC, custom software
+- Added a distinct custom software interest to the homepage, participation form, intake validation, private review and member profiles. Optional needs use the existing private message and receipt. No schema change.
+- Tested the club path through local SQLite and organiser review, profile persistence, mixed interests and deselection. Verified 221 tests, 68 pages, the public build and Edge at 320, 390 and 1150 pixels.
+- Local only. No system access, disaster integration, publication or deployment. See the [pilot guide](../pilot/README.md) for follow-up with willing clubs and businesses.
+
+### 2026-12-18 (Fri), Codex, Windows PC, automatic map
+- Luke requested automatic opening. Map view now fits Straddie before fetching aerial tiles, loads the register independently, delays the icon picker, groups filters and offers a road map when imagery stalls. GPS remains opt-in. Updated the earlier click-to-load instructions.
+- Checked 68 pages, 3584 local links and assets, 220 tests, public build and Edge at 320, 390 and 1360 pixels including stalled imagery. The preview loaded 6 phone tiles and 12 desktop tiles in the final aerial check.
+- Local branch only. Provider response times vary. Check again on an island mobile connection before release.
+
+### 2026-12-18 (Fri), Codex, Windows PC, integrated pilot
+- Superseded the practice site below. Removed invented activity, added [real homepage routes](../pilot/README.md) and a reviewable need or offer with optional times and terms in the existing private form on `feature/straddie-pilot`.
+- Island digital twin starts with the public place register. Added an observation date filter before pagination, a dated revisit through existing moderation, and a separate place enquiry. No migration or publishing change.
+- Verified 219 tests, 68 pages and 3585 local links and assets, public build and Edge at 320, 420 and 1150 pixels. Local preview uses its own empty database. No production push, mail, external submission or access change.
+- Next, confirm a human reviewer, public data permissions and a first field check. Keep bookings, live data feeds, recovery alerts and AI matching out of current capability claims.
+
+### 2026-12-18 (Fri), Codex, Windows PC
+- Built a [local Straddie pilot](../pilot/README.md) on `feature/straddie-pilot` from `8f0a959`. Three practice views cover enquiries, offers, handover, commercial conflicts, a notice change and separate records for money, voluntary time and learning.
+- Checked site links and routing, 214 existing tests, 8 new pilot tests, public build exclusion and offline Edge journeys at 320 to 1200 pixels. The generated map file needed LF line endings for the Windows check. Its Git content is unchanged.
+- The pilot uses fictional data. No deployment, live intake, email, AI, calendar, SNN publication or account changes. Screen reader and real participant testing remain open.
+- Next, observe a resident, host and organiser trying both directions, then review the small integration proposed in the pilot guide.
+
 ### 2026-12-11 (Fri), Grok Bot (AI assistant working for Luke), Linux box
 - Changed: built the private Co-op Room (plan steps 3 to 7 in the Committee area plan) on local branch `feature/co-op-room`. New page `co-op-room.html` with its own JS and CSS: a menu grouped Today, Governance, People and work, Webmaster (unbuilt areas say "Coming"), a cheat sheet panel from the Webmaster guide, a task list and a seats register. New `cloudflare/co-op-room.mjs` (API under /api/admin/room) and `cloudflare/co-op-room-data.mjs` (five proposed seats with their legal source, 15 proposed formation steps, and the one permission rule). Tasks and seats are governance records with saved history. Only the Webmaster can act for now. A seat record cannot hold a name, appointment date or approval, and never gives sign in access. Added extra task and role detail fields in `governance.mjs` (no migration). The organiser workspace editor now keeps detail fields it does not show. Added a Co-op Room link in the portal Webmaster tab and a site directory entry. `wrangler.jsonc` now lists /co-op-room routes in run_worker_first (config file only, nothing deployed).
 - Checked: `npm run check`, `npm test` (214 passed), `npm run build`. Phone screenshots at 390px in `shots-co-op-room/`.

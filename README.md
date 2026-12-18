@@ -154,7 +154,7 @@ The map is the first practical public observation layer in a much wider local-da
 ### Current map capabilities
 
 - Search and explore Minjerribah, Southern Moreton Bay Islands, Redlands or all recorded places.
-- Load map backgrounds only by choice. Start with a satellite/aerial view fitted closely to Straddie, with an alternative road-map layer and retained attribution.
+- Load the map automatically on the map page. Start with a satellite/aerial view fitted closely to Straddie, with an alternative road-map layer and retained attribution.
 - Explicit Find me control displays temporary GPS position and accuracy without silently adding private location information to a submission.
 - Reversible expanded/full-screen browser view, optional place list, keyboard support and map navigation.
 - Directions open Google Maps for the selected public destination and chosen mode, without exporting the visitor's GPS origin. OpenStreetMap links are also available.

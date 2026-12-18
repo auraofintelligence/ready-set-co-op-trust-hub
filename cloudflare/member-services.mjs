@@ -5,7 +5,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const CONSENT_VERSION = '2026-11-27';
 const PROFILE_FIELDS = ['displayName','email','phone','organisation','locality','interests','about','consentContact','consentFutureHandover'];
-const INTERESTS = ['founding','events','training','employment','working_holiday','tourism','grants','resources','media','support','mapping'];
+const INTERESTS = ['founding','events','training','employment','working_holiday','tourism','grants','resources','media','support','mapping','custom_software'];
 const STATUSES = ['submitted','in_review','more_info','accepted_participant','declined','withdrawn','admitted'];
 const rows = value => value?.results ?? [];
 const json = (value, status = 200, headers = {}) => new Response(JSON.stringify(value), {status, headers:{'Content-Type':'application/json; charset=utf-8', ...headers}});

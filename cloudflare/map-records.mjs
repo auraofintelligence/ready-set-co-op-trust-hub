@@ -98,6 +98,13 @@ function pageOptions(url) {
 }
 function publicFilter(url) {
   const clauses = ["status = 'published'"]; const values = [];
+  const before = url.searchParams.get('observedBefore');
+  if (before === 'missing') {
+    clauses.push("coalesce(json_extract(data_json, '$.observedOn'), '') = ''");
+  } else if (before !== null) {
+    clauses.push("coalesce(json_extract(data_json, '$.observedOn'), '') < ?");
+    values.push(validDate(before));
+  }
   const category = url.searchParams.get('category');
   if (category && category !== 'all') { choice(category, 'the category', MAP_CATEGORIES); clauses.push('category = ?'); values.push(category); }
   const search = url.searchParams.get('search') ?? url.searchParams.get('q') ?? '';
@@ -116,10 +123,12 @@ function publicFilter(url) {
   return { clause: clauses.join(' AND '), values };
 }
 function collection(list, metadata) {
-  return { type: 'FeatureCollection', features: list.map(feature), metadata: { ...metadata, steward: 'Strange But True — initial operator; any cooperative handover is separately agreed.', reuseNotice: REUSE_NOTICE } };
+  return { type: 'FeatureCollection', features: list.map(feature), metadata: { ...metadata, steward: 'Strange But True is the initial operator. Any cooperative handover is separately agreed.', reuseNotice: REUSE_NOTICE } };
 }
 async function createSuggestion(db, input, now) {
   const value = suggestionData(input); const id = crypto.randomUUID(); const audit = crypto.randomUUID();
+  const islandToday = new Date(Date.parse(now) + 10 * 3600000).toISOString().slice(0, 10);
+  if (value.data.observedOn > islandToday) fail(400, 'invalid_date', 'Choose today or an earlier observation date.');
   const payload = JSON.stringify(value); const data = JSON.stringify(value.data);
   const result = await db.batch([
     db.prepare(`INSERT INTO map_suggestions (id, submission_id, place_id, base_version, payload_json, data_json, publication_consent, consent_version, created_at, updated_at)

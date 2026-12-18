@@ -33,6 +33,13 @@ test('public listing contains only service information and personal routes requi
   assert.equal((await f.call('/api/member/profile','PATCH',profile({webmaster:true}))).status,400);
   assert.equal(f.sqlite.prepare('SELECT COUNT(*) n FROM member_profiles').get().n,0);
 });
+test('a member can keep custom software as a separate interest',async t=>{
+  const f=fixture(t);
+  await saved(await f.call('/api/member/profile','PATCH',profile({interests:['custom_software']})));
+  const current=(await saved(await f.call('/api/member/profile'))).profile;
+  assert.deepEqual(current.interests,['custom_software']);
+});
+
 test('profiles use versions, preserve consent history, roll back on audit failure and export only the owner',async t=>{
   const f=fixture(t);await saved(await f.call('/api/member/profile','PATCH',profile()));
   assert.equal((await f.call('/api/member/profile','PATCH',profile())).status,409);

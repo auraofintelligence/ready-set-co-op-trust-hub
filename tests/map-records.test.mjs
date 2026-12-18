@@ -40,6 +40,23 @@ async function publish(f, data = point()) {
   return (await response.json()).place;
 }
 
+test('observation filters use the visit date, respect publication and paginate after filtering', async t => {
+  const f = fixture(t);
+  const undated = await publish(f, point({observedOn:''}));
+  const older = await publish(f, point({observedOn:'2026-11-16'}));
+  await publish(f, point({observedOn:'2026-11-18'}));
+  await received(f, point({observedOn:''}));
+  const filter = async query => (await f.call('/api/map/places?observedBefore='+query)).json();
+  const noDate = await filter('missing');
+  assert.deepEqual(noDate.features.map(p=>p.id), [undated.id]);
+  const before = await filter('2026-11-18&limit=1');
+  assert.equal(before.metadata.total, 2);
+  const next = await filter('2026-11-18&limit=1&offset=1');
+  assert.deepEqual([...before.features,...next.features].map(p=>p.id).sort(),[older.id,undated.id].sort());
+  assert.equal((await f.call('/api/map/places?observedBefore=2026-02-30')).status,400);
+  assert.equal((await f.call('/api/map/suggestions',point({observedOn:'2026-11-20'}))).status,400);
+});
+
 test('map contributions persist pending, remain private and retain original operator and display permission', async t => {
   const f = fixture(t); const id = await received(f);
   const publicData = await (await f.call('/api/map/places')).json();

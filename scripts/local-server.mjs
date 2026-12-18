@@ -80,7 +80,12 @@ async function assetFetch(request) {
     if (actualRelative.startsWith('..') || path.isAbsolute(actualRelative) || !(await stat(actual)).isFile()) {
       return new Response('Not found', { status: 404 });
     }
-    return new Response(request.method === 'HEAD' ? null : await readFile(actual), {
+    let content = request.method === 'HEAD' ? null : await readFile(actual);
+    if (content && process.env.READY_PILOT_PREVIEW === '1' && actual.endsWith('.html')) {
+      const banner = '<aside style="padding:.7rem 4%;background:#fff3ce;color:#332317;font:600 17px/1.5 system-ui">Local preview. Forms save only on this computer. Keep personal details and passwords out. <a style="color:#4f2088" href="https://readysetco-op.com/">Visit the live site</a></aside>';
+      content = content.toString().replace(/<body\b[^>]*>/i, tag => tag + banner);
+    }
+    return new Response(content, {
       headers: { 'Content-Type': mime[path.extname(actual).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': 'no-store' }
     });
   } catch { return new Response('Not found', { status: 404 }); }
@@ -138,6 +143,7 @@ const server = http.createServer(async (incoming, outgoing) => {
 
 server.listen(port, '127.0.0.1', () => {
   console.log(`Ready SET Co-op local site: ${origin}/`);
+  if (process.env.READY_PILOT_PREVIEW === '1') return;
   console.log(`Participation form: ${origin}/join.html`);
   console.log(`Local administration: ${origin}/manage.html`);
   console.log('Paste this temporary token into the local administration sign-in field:');

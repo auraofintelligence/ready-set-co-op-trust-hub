@@ -82,7 +82,7 @@ function pickIcon(f) {
 }
 
 test('an empty-map click offers a zero-typing pin, with details optional and no keyboard focus', async t => {
-  const f = await fixture(t); f.click('load-map');
+  const f = await fixture(t);
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.47321, 153.48123) });
   const card = f.document.querySelector('#quick-pin'), name = f.document.querySelector('#quick-pin-name');
   assert.equal(card.hidden, false);
@@ -109,7 +109,7 @@ test('an empty-map click offers a zero-typing pin, with details optional and no 
 });
 
 test('a blank quick pin sends only its position and chosen sharing, with safe repeat and uncertain-reply handling', async t => {
-  const f = await fixture(t); f.click('load-map');
+  const f = await fixture(t);
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.47321, 153.48123) });
   const quickForm = f.document.querySelector('#quick-pin-form'), card = f.document.querySelector('#quick-pin');
   const requests = []; let rejectFirst;
@@ -147,7 +147,7 @@ test('a blank quick pin sends only its position and chosen sharing, with safe re
 });
 
 test('keyboard pin placement and Escape keep the expanded map available', async t => {
-  const f = await fixture(t); f.click('load-map'); f.click('expand-map');
+  const f = await fixture(t); f.click('expand-map');
   const canvas = f.document.querySelector('#map-canvas'), card = f.document.querySelector('#quick-pin');
   const centre = f.maps[0].getCenter();
   canvas.focus(); canvas.dispatchEvent(new f.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
@@ -196,7 +196,7 @@ test('the optional icon library can be filtered, searched and returned to the ca
 });
 
 test('a pin can be placed from the expanded map and completed with an icon', async t => {
-  const f = await fixture(t); f.click('load-map'); f.click('expand-map');
+  const f = await fixture(t); f.click('expand-map');
   const layout = f.document.querySelector('.map-layout'), form = f.document.querySelector('#place-form');
   assert.equal(f.document.querySelector('#add-map-pin').hidden, false);
   f.click('add-map-pin');
@@ -223,7 +223,7 @@ test('a pin can be placed from the expanded map and completed with an icon', asy
 });
 
 test('cancelling a new drop leaves the map in place without opening an empty editor', async t => {
-  const f = await fixture(t); f.click('load-map'); f.click('expand-map');
+  const f = await fixture(t); f.click('expand-map');
   f.click('add-map-pin'); f.click('cancel-position');
   assert.equal(f.document.querySelector('#place-dialog').open, false);
   assert.equal(f.document.querySelector('.map-layout').classList.contains('is-expanded'), true);
@@ -245,7 +245,7 @@ test('cancelling a new drop leaves the map in place without opening an empty edi
 });
 
 test('icon choices stay with device drafts and restore without granting publication permission', async t => {
-  const f = await fixture(t); f.click('load-map'); f.click('add-map-pin');
+  const f = await fixture(t); f.click('add-map-pin');
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.465, 153.481) });
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
@@ -271,14 +271,15 @@ test('icon choices stay with device drafts and restore without granting publicat
   assert.ok(f.calls.every(call => call.method === 'GET'), 'Saving and restoring a device draft never submits it');
 });
 
-test('map tiles load only by choice and preserve flag-free provider attribution', async t => {
+test('opening the page loads the fitted aerial layer without GPS or building the hidden icon picker', async t => {
   const f = await fixture(t);
-  assert.equal(f.maps.length, 0);
-  assert.equal(f.document.querySelectorAll('.leaflet-tile').length, 0);
-  assert.equal(f.positionRequests.length, 0, 'Opening the page never requests GPS');
-  assert.equal(f.document.querySelector('#map-toolbar').hidden, true);
-  f.click('load-map');
   assert.equal(f.maps.length, 1);
+  assert.equal(f.document.querySelector('#map-placeholder').hidden, true);
+  assert.equal(f.document.querySelector('#icon-picker-grid').childElementCount, 0);
+  assert.equal(f.document.querySelector('#place-filters').hidden, true);
+  f.click('toggle-filters');
+  assert.equal(f.document.querySelector('#place-filters').hidden, false);
+  assert.equal(f.document.querySelector('#toggle-filters').getAttribute('aria-expanded'),'true');
   assert.equal(f.document.querySelector('#map-toolbar').hidden, false);
   assert.ok(f.document.querySelectorAll('.leaflet-tile').length > 0);
   assert.ok([...f.document.querySelectorAll('.leaflet-tile')].every(tile => tile.src.includes('LatestStateProgram_AllUsers')));
@@ -291,9 +292,25 @@ test('map tiles load only by choice and preserve flag-free provider attribution'
   assert.equal(f.positionRequests.length, 0);
 });
 
+test('aerial errors leave the register usable and offer a one-click road map', async t => {
+  const f = await fixture(t);
+  const layers = () => f.allLayers(f.maps[0]).filter(layer=>layer instanceof f.window.L.TileLayer);
+  const aerial = layers()[0];
+  aerial.fire('tileerror');
+  assert.equal(f.document.querySelector('#map-progress').hidden, false);
+  assert.equal(f.document.querySelector('#try-road').hidden, false);
+  assert.ok(f.document.querySelector('#place-list button'));
+  f.click('try-road');
+  assert.equal(f.positionRequests.length, 0);
+  assert.equal(layers().length, 1);
+  assert.equal(f.document.querySelector('#map-road').getAttribute('aria-pressed'), 'true');
+  layers()[0].fire('tileload');
+  assert.equal(f.document.querySelector('#map-progress').hidden, true);
+});
+
 test('switching road and aerial layers keeps the same view and a single background layer', async t => {
   const f = await fixture(t);
-  f.click('load-map');
+
   const map = f.maps[0];
   map.setView([-27.472, 153.488], 15, { animate: false });
   const centre = map.getCenter(), zoom = map.getZoom();
@@ -313,7 +330,7 @@ test('switching road and aerial layers keeps the same view and a single backgrou
 });
 
 test('the island fills its opening frame and refits on expand without resetting a chosen view', async t => {
-  const f = await fixture(t); f.click('load-map');
+  const f = await fixture(t);
   // OpenStreetMap island relation 5911994, checked 20 November 2026.
   const map = f.maps[0], north = [-27.3884944,153.5471706], south = [-27.7406646,153.3931919];
   const usedHeight = () => Math.abs(map.latLngToContainerPoint(north).y-map.latLngToContainerPoint(south).y);
@@ -337,7 +354,7 @@ test('viewing GPS is explicit, shows accuracy and leaves place forms, drafts and
   form.elements.namedItem('longitude').value = '153.43';
   f.window.localStorage.setItem('ready-setco-place-draft-v1', 'fictional untouched device draft');
   const beforeForm = f.formValues(), beforeStorage = [...Object.entries(f.window.localStorage)], beforeCalls = structuredClone(f.calls);
-  f.click('load-map');
+
   assert.equal(f.positionRequests.length, 0);
   const map = f.maps[0], previousLayers = new Set(f.allLayers(map));
   f.click('find-me');
@@ -359,7 +376,7 @@ test('viewing GPS is explicit, shows accuracy and leaves place forms, drafts and
 
 test('a denied location request leaves the map usable and permits a later retry', async t => {
   const f = await fixture(t);
-  f.click('load-map'); f.click('find-me');
+  f.click('find-me');
   f.positionRequests[0].error({ code: 1 });
   assert.match(f.document.querySelector('#map-location-status').textContent, /permission|allow/i);
   assert.equal(f.document.querySelector('#find-me').disabled, false);
@@ -373,7 +390,7 @@ test('a denied location request leaves the map usable and permits a later retry'
 
 test('hiding the map cancels an outstanding GPS result without reviving it on reload', async t => {
   const f = await fixture(t);
-  f.click('load-map'); f.click('find-me');
+  f.click('find-me');
   const pending = f.positionRequests[0];
   f.click('remove-map');
   assert.equal(f.document.querySelector('#map-toolbar').hidden, true);
@@ -390,7 +407,7 @@ test('hiding the map cancels an outstanding GPS result without reviving it on re
 
 test('expanded map is a reversible keyboard-accessible view with its own place-list toggle', async t => {
   const f = await fixture(t);
-  f.click('load-map');
+
   const toggle = f.document.querySelector('#expand-map'), layout = f.document.querySelector('.map-layout');
   const header = f.document.querySelector('.site-header');
   toggle.focus(); f.click('expand-map');
@@ -436,7 +453,7 @@ test('directions use the chosen public place and travel mode without exporting a
     assert.equal(url.searchParams.get('travelmode'), value || null);
     assert.equal(url.searchParams.has('origin'), false);
   }
-  f.click('load-map'); f.click('find-me'); f.positionRequests[0].success(gps);
+  f.click('find-me'); f.positionRequests[0].success(gps);
   assert.equal(new URL(directions.href).searchParams.has('origin'), false);
   assert.equal(new URL(googleMap.href).searchParams.has('origin'), false);
   assert.ok(f.calls.every(call => call.method === 'GET'));
