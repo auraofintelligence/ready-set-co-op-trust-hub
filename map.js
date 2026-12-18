@@ -84,16 +84,18 @@
     art.style.backgroundImage='url("'+sheet+'")';art.style.backgroundSize=(iconCatalog.columns*100)+'% '+(iconCatalog.rows*100)+'%';
     art.style.backgroundPosition=(icon.column*100/(iconCatalog.columns-1))+'% '+(icon.row*100/(iconCatalog.rows-1))+'%';return art;
   }
-  function placeArt(feature){return iconArt(feature.properties?.iconId)||iconArt(categoryIcons[feature.properties?.category]||'other');}
+  function placeArt(feature){if(feature.properties?.spritePixels)return window.ReadyMapSprite.image(feature.properties.spritePixels);return iconArt(feature.properties?.iconId)||iconArt(categoryIcons[feature.properties?.category]||'other');}
   function updateSelectedIcon(){
     const id=field('iconId').value,icon=iconById.get(id),display=$('selected-icon');display.replaceChildren();
-    const art=iconArt(id||categoryIcons[field('category').value]||'other');if(art)display.append(art);
-    display.append(el('span',icon?icon.label:'Category icon'));$('default-icon').setAttribute('aria-pressed',String(!id));
+    const art=editorPixels?window.ReadyMapSprite.image(editorPixels):iconArt(id||categoryIcons[field('category').value]||'other');if(art)display.append(art);
+    display.append(el('span',editorPixels?'Supplied icon':icon?icon.label:'Category icon'));$('default-icon').setAttribute('aria-pressed',String(!id));
     $('icon-cultural-note').hidden=id!=='indigenous_culture';
     for(const button of $('icon-picker-grid').querySelectorAll('[data-icon-id]'))button.setAttribute('aria-pressed',String(button.dataset.iconId===id));
   }
   function chooseIcon(id){
-    if(id&&!iconById.has(id))return;field('iconId').value=id;
+    if(id&&!iconById.has(id))return;
+    setEditorSprite({});
+    field('iconId').value=id;
     if(id&&!field('category').value){field('category').value=iconById.get(id).category;updateCategoryFields();}
     updateSelectedIcon();$('icon-chooser').hidden=true;$('choose-icon').setAttribute('aria-expanded','false');$('choose-icon').focus({preventScroll:true});
   }
@@ -330,33 +332,176 @@
   function renderDraftMarker(){
     if(!map)return;if(draftMarker){map.removeLayer(draftMarker);draftMarker=null;}
     const lat=Number(field('latitude').value),lon=Number(field('longitude').value);if(!field('latitude').value||!field('longitude').value||!Number.isFinite(lat)||!Number.isFinite(lon))return;
-    draftMarker=window.L.marker([lat,lon],{icon:window.L.divIcon({className:'map-pin-wrap',html:'<span class="map-pin-draft" aria-hidden="true"></span>',iconSize:[44,44],iconAnchor:[22,42]}),title:'Your chosen place location',keyboard:false,interactive:false}).addTo(map);
+    const quick=!$('quick-pin').hidden;
+    const typed=quick&&!$('quick-pin-form').hidden&&pinType;
+    const icon=typed?markerIcon({properties:{category:pinCategory(),iconId:pinType,spritePixels:pinPixels}},true):
+      window.L.divIcon({className:'map-pin-wrap',html:'<span class="map-pin-draft" aria-hidden="true"></span>',iconSize:[44,44],iconAnchor:[22,42]});
+    draftMarker=window.L.marker([lat,lon],{icon,title:'Drag to adjust the spot',keyboard:false,draggable:quick&&!quickPayload,autoPan:true}).addTo(map);
+    draftMarker.on('dragend',()=>{
+      if(quickSending||quickPayload)return;
+      const pos=draftMarker.getLatLng();
+      field('latitude').value=pos.lat.toFixed(6);
+      field('longitude').value=pos.lng.toFixed(6);
+      notice($('map-status'),'Pin moved. Check the new spot.');
+    });
   }
   function draftExists(){try{return Boolean(localStorage.getItem(draftKey));}catch{return false;}}
   function keepPinVisible(){
     if(!map||!draftMarker||$('quick-pin').hidden)return;
     const credit=map.attributionControl.getContainer().offsetHeight;
     if(map.getSize().y>credit+80){
-      map.panInside(draftMarker.getLatLng(),{paddingTopLeft:[82,52],paddingBottomRight:[30,credit+16],animate:false});
+      map.panInside(draftMarker.getLatLng(),{paddingTopLeft:[82,72],paddingBottomRight:[30,credit+16],animate:false});
     }
   }
+  // The picture is the place type. Show the collection as soon as a location is picked.
+  const commonIcons=['bus_stop','ferry','toilet','seat','water','beach','picnic','community_club','business','parking'];
+  const shortLabels={bus_stop:'Bus stop',ferry:'Ferry',toilet:'Toilet',seat:'Seat',water:'Water',beach:'Beach',picnic:'Picnic',community_club:'Club'};
+  const typeLabel=icon=>shortLabels[icon.id]||icon.label;
+  let pinType='',pinPixels='',editorPixels='',imageSequence=0;
+  function showTypes(){
+    const grid=$('pin-presets'),query=$('pin-search').value.trim().toLowerCase();
+    const order=icon=>commonIcons.includes(icon.id)?commonIcons.indexOf(icon.id):commonIcons.length;
+    const icons=iconCatalog.icons.filter(icon=>[icon.label,icon.id,typeLabel(icon)].join(' ').toLowerCase().includes(query)).sort((a,b)=>order(a)-order(b));
+    grid.replaceChildren();
+    for(const icon of icons){
+      const button=el('button',undefined,'pin-type');
+      button.type='button';
+      button.dataset.type=icon.id;
+      const art=iconArt(icon.id);
+      if(art)button.append(art);
+      button.append(el('span',typeLabel(icon)));
+      button.addEventListener('click',()=>choosePinType(icon.id));
+      grid.append(button);
+    }
+    grid.scrollTop=0;
+    $('pin-matches').textContent=icons.length?(query?icons.length+' found':icons.length+' place types. Scroll for more.'):'No match. Try another word or request an icon.';
+  }
+  function pinCategory(){
+    return iconById.get(pinType)?.category || (pinType?$('pin-category').value:'other');
+  }
+  function updatePinType(){
+    const icon=iconById.get(pinType),bus=pinCategory()==='bus_stop';
+    $('pin-bus').hidden=!bus;
+    $('pin-cultural').hidden=pinType!=='indigenous_culture';
+    $('pin-name-label').textContent=bus?'Stop name or landmark':pinType?'Place name':'Name, if known';
+    $('pin-note-label').textContent=bus?'Which side? Where do buses go?':'What would help other people?';
+    $('send-quick-pin').textContent=bus?'Send bus stop for review':pinType?'Send for review':'Send pin';
+    const title=$('quick-pin-title');
+    title.textContent=icon?typeLabel(icon):pinType==='request'?'New icon request':pinType==='supply'?'Your own icon':'Location only';
+    const art=pinPixels?window.ReadyMapSprite.image(pinPixels):iconArt(pinType);
+    if(art)title.prepend(art);
+    renderDraftMarker();
+    keepPinVisible();
+  }
+  function choosePinType(type){
+    if(quickSending||quickPayload)return;
+    if(type!==pinType){
+      imageSequence++;
+      pinPixels='';
+      $('pin-file').value='';
+      $('pin-rights').checked=false;
+      $('pin-request-text').value=type==='request'?$('pin-search').value.trim().slice(0,180):'';
+      $('pin-category').value='other';
+      $('pin-sign').value='unknown';
+      $('pin-shelter').checked=$('pin-seat').checked=false;
+    }
+    pinType=type;
+    const request=type==='request',supply=type==='supply';
+    $('pin-request').hidden=!request;
+    $('pin-upload').hidden=!supply;
+    $('pin-category-label').hidden=!(request||supply);
+    $('pin-request-text').required=request;
+    $('pin-rights').required=supply;
+    $('pin-file').required=supply;
+    $('quick-pin-name').required=request||supply;
+    $('quick-pin-name').placeholder=iconById.has(type)?typeLabel(iconById.get(type)):'';
+    $('quick-pin-status').hidden=true;
+    pinStep(true);
+  }
+  function pinError(message){
+    $('quick-pin-status').hidden=false;
+    notice($('quick-pin-status'),message,'error');
+    $('quick-pin-status').scrollIntoView({block:'nearest'});
+  }
+  async function previewSprite(){
+    const sequence=++imageSequence,file=$('pin-file').files[0];
+    pinPixels='';
+    $('pin-rights').checked=false;
+    $('quick-pin-status').hidden=true;
+    updatePinType();
+    if(!file)return;
+    try{
+      const pixels=await window.ReadyMapSprite.read(file);
+      if(sequence!==imageSequence)return;
+      pinPixels=pixels;
+      updatePinType();
+    }catch(error){
+      if(sequence!==imageSequence)return;
+      $('pin-file').value='';
+      pinError(error.message);
+    }
+  }
+  function quickDetails(){
+    if(!$('quick-pin-form').reportValidity())return null;
+    const icon=iconById.get(pinType);
+    const details={name:$('quick-pin-name').value.trim()||(icon?typeLabel(icon):'')};
+    if(pinType)details.category=pinCategory();
+    if(icon)details.iconId=icon.id;
+    if(pinType==='request'){
+      details.iconRequest=$('pin-request-text').value.trim();
+      if(!details.iconRequest){pinError('Describe the icon you need.');return null;}
+    }
+    if(pinType==='supply'){
+      if(!pinPixels){pinError('Choose a picture and wait for its preview.');return null;}
+      details.spritePixels=pinPixels;
+      details.spriteAllowed=$('pin-rights').checked;
+    }
+    if((pinType==='request'||pinType==='supply')&&!details.name){pinError('Give this place a name.');return null;}
+    if(details.category==='bus_stop'){
+      details.stopMarking=$('pin-sign').value;
+      details.facilities=[];
+      if($('pin-shelter').checked)details.facilities.push('shelter');
+      if($('pin-seat').checked)details.facilities.push('seating');
+    }
+    if($('pin-description').value.trim())details.description=$('pin-description').value.trim();
+    return details;
+  }
+  for(const c of categories.slice(1))$('pin-category').add(new Option(c.singular,c.id));
+  $('pin-search').addEventListener('input',showTypes);
+  $('pin-category').addEventListener('change',updatePinType);
+  $('pin-file').addEventListener('change',previewSprite);
+  $('request-sprite').addEventListener('click',()=>choosePinType('request'));
+  $('supply-sprite').addEventListener('click',()=>choosePinType('supply'));
   function pinStep(review){
     syncMapNavigation();
     $('check-quick-pin').hidden=review;
     $('quick-pin-form').hidden=!review;
     $('pin-step').textContent=review?'Step 3 of 3':'Step 2 of 3';
-    $('quick-pin-title').textContent=review?'Send this pin for review?':'Is the pin in the right spot?';
+    if(review)updatePinType();
+    else {
+      $('quick-pin-title').textContent='What’s here?';
+      showTypes();
+      renderDraftMarker();
+    }
     $('quick-pin').scrollTop=0;
-    notice($('map-status'),review?'Check the details before sending.':'You can move the pin until you confirm the spot.');
+    notice($('map-status'),'Drag the pin to adjust its position.');
     keepPinVisible();
     $('quick-pin-title').focus({preventScroll:true});
     $('quick-pin').scrollIntoView({behavior:'instant',block:'nearest'});
+    resizeMap();
   }
   function showQuickPin(){
     const preserveName=!$('quick-pin').hidden&&!quickPayload;
-    if(!preserveName)$('quick-pin-name').value=field('name').value;
+    if(!preserveName){
+      $('quick-pin-form').reset();
+      $('quick-pin-name').value=field('name').value;
+      $('pin-search').value='';
+      $('pin-category').value='other';
+      pinType=pinPixels='';
+      $('quick-pin-name').required=false;
+      imageSequence++;
+    }
     quickPayload=null;$('quick-pin').hidden=false;$('map-stage').classList.add('quick-pin-open');
-    if(!preserveName)$('quick-options').open=false;
     if(expanded&&showExpandedList)setExpandedList(false);
     for(const control of $('quick-pin-form').elements)control.disabled=false;
     $('close-quick-pin').disabled=false;$('send-quick-pin').textContent='Send pin';$('quick-pin-status').hidden=true;
@@ -364,6 +509,7 @@
   }
   function hideQuickPin(discard=false){
     if(quickSending)return;
+    imageSequence++;
     $('quick-pin').hidden=true;$('map-stage').classList.remove('quick-pin-open');quickPayload=null;
     syncMapNavigation();
     if(discard){field('latitude').value='';field('longitude').value='';renderDraftMarker();}
@@ -381,8 +527,11 @@
     if(!quickPayload){
       const latitude=Number(field('latitude').value),longitude=Number(field('longitude').value);
       if(!field('latitude').value||!field('longitude').value||!Number.isFinite(latitude)||!Number.isFinite(longitude))return;
-      quickPayload={entryMode:'quick_pin',submissionId,name:$('quick-pin-name').value.trim(),latitude,longitude,publicationConsent:true,consentVersion:'2026-11-19'};
+      const details=quickDetails();
+      if(!details)return;
+      quickPayload={entryMode:'quick_pin',submissionId,...details,latitude,longitude,publicationConsent:true,consentVersion:'2026-11-19'};
     }
+    draftMarker?.dragging?.disable();
     quickSending=true;for(const control of $('quick-pin-form').elements)control.disabled=true;$('close-quick-pin').disabled=true;
     $('send-quick-pin').textContent='Sending…';$('quick-pin-status').hidden=false;notice($('quick-pin-status'),'Sending your pin…');
     try{
@@ -400,7 +549,16 @@
   }
   function updateCategoryFields(){const bus=field('category').value==='bus_stop';$('bus-stop-fields').hidden=!bus;if(!bus)field('stopMarking').value='unknown';updateSelectedIcon();}
   function setFormEnabled(enabled){for(const control of form.querySelectorAll('input,select,textarea,button'))control.disabled=!enabled;}
+  function setEditorSprite(data){
+    editorPixels=data.spritePixels||'';
+    $('editor-icon-rights').hidden=!editorPixels;
+    $('editor-rights').required=Boolean(editorPixels);
+    $('editor-rights').checked=false;
+    $('editor-icon-note').value=data.iconRequest||'';
+    $('editor-icon-request').hidden=!data.iconRequest;
+  }
   function populate(data){
+    setEditorSprite(data);
     for(const name of ['name','category','latitude','longitude','locationDescription','description','access','wheelchair','stopMarking','sourceType','sourceUrl','observedOn','publicCredit','iconId'])if(field(name)&&data[name]!==undefined&&data[name]!==null)field(name).value=String(data[name]);
     for(const box of form.querySelectorAll('[name=facilities]'))box.checked=Array.isArray(data.facilities)&&data.facilities.includes(box.value);
     field('publicationConsent').checked=false;updateCategoryFields();
@@ -408,6 +566,7 @@
   function prepareEditor(options={}){
     if(!options.preserve){
       field('observedOn').required = false;
+      setEditorSprite({});
       form.reset();field('iconId').value='';setFormEnabled(true);submissionId=crypto.randomUUID();correction=null;sent=false;$('suggestion-status').hidden=true;$('draft-status').textContent='';$('position-status').textContent='Choose a location above, or enter one below.';$('correction-context').hidden=true;$('place-dialog-title').textContent='Add a place.';$('submit-place').textContent='Send for review';$('manual-position').open=false;$('place-more-details').open=false;$('icon-chooser').hidden=true;$('choose-icon').setAttribute('aria-expanded','false');
       if(options.feature){const p=options.feature.properties,c=coords(options.feature);correction={placeId:featureId(options.feature),baseVersion:p.version};populate(p);setPosition(c[1],c[0],'Current recorded location. Move it if it needs correcting.');$('place-dialog-title').textContent='Suggest a correction.';$('correction-context').textContent='Updating: '+p.name;$('correction-context').hidden=false;}
       updateCategoryFields();renderDraftMarker();
@@ -427,6 +586,8 @@
     if(requirePosition&&(!lat||!lon||!Number.isFinite(Number(lat))||!Number.isFinite(Number(lon))||Number(lat)<-90||Number(lat)>90||Number(lon)<-180||Number(lon)>180))throw new Error('Choose a location on the map, use your location, or enter valid coordinates.');
     const value={submissionId,name:field('name').value.trim(),category:field('category').value,latitude:lat?Number(lat):null,longitude:lon?Number(lon):null,locationDescription:field('locationDescription').value.trim(),description:field('description').value.trim(),access:field('access').value,wheelchair:field('wheelchair').value,facilities:[...form.querySelectorAll('[name=facilities]:checked')].map(i=>i.value),stopMarking:field('category').value==='bus_stop'?field('stopMarking').value:'unknown',sourceType:field('sourceType').value,sourceUrl:field('sourceUrl').value.trim(),observedOn:field('observedOn').value,publicCredit:field('publicCredit').value.trim(),publicationConsent:field('publicationConsent').checked,consentVersion:'2026-11-19'};
     if(field('iconId').value)value.iconId=field('iconId').value;
+    if(editorPixels){value.spritePixels=editorPixels;value.spriteAllowed=$('editor-rights').checked;}
+    if($('editor-icon-note').value.trim())value.iconRequest=$('editor-icon-note').value.trim();
     if(correction)Object.assign(value,correction);return value;
   }
   function showSuggestion(message,kind){notice($('suggestion-status'),message,kind);$('suggestion-status').hidden=false;$('suggestion-status').focus();}
@@ -447,11 +608,17 @@
   $('map-road').addEventListener('click',()=>{if(baseView!=='road')setBaseView('road');});$('map-satellite').addEventListener('click',()=>{if(baseView!=='satellite')setBaseView('satellite');});
   $('find-me').addEventListener('click',findLocation);$('clear-location').addEventListener('click',clearLocation);
   $('add-map-pin').addEventListener('click',startQuickPin);
-  $('confirm-spot').addEventListener('click',()=>pinStep(true));
+  $('confirm-spot').addEventListener('click',()=>choosePinType(''));
   $('pin-back').addEventListener('click',()=>{if(!quickPayload&&!quickSending)pinStep(false);});
   $('quick-pin-form').addEventListener('submit',sendQuickPin);
   $('close-quick-pin').addEventListener('click',()=>{hideQuickPin(true);notice($('map-status'),'Pin cancelled.');if(map)$('map-canvas').focus({preventScroll:true});});
-  $('quick-pin-details').addEventListener('click',()=>{if(quickPayload||quickSending)return;field('name').value=$('quick-pin-name').value.trim();field('sourceType').value='map_pin';openEditor({preserve:true});});
+  $('quick-pin-details').addEventListener('click',()=>{
+    if(quickPayload||quickSending)return;
+    const details=quickDetails();
+    if(!details)return;
+    populate({...details,sourceType:'map_pin'});
+    openEditor({preserve:true});
+  });
   $('choose-icon').addEventListener('click',()=>{const open=$('icon-chooser').hidden;$('icon-chooser').hidden=!open;$('choose-icon').setAttribute('aria-expanded',String(open));if(open){renderIconPicker();$('icon-group').focus({preventScroll:true});}});
   $('default-icon').addEventListener('click',()=>chooseIcon(''));$('icon-group').addEventListener('change',renderIconPicker);$('icon-search').addEventListener('input',renderIconPicker);
   $('expand-map').addEventListener('click',()=>setExpanded(!expanded));$('toggle-map-list').addEventListener('click',()=>setExpandedList(!showExpandedList));$('directions-mode').addEventListener('change',updateDirections);

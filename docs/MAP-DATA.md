@@ -4,7 +4,7 @@ This is the first durable place-record foundation for Ready SET Co-op's local ma
 
 ## What is implemented
 
-- Choose Drop pin for short instructions, or tap the map directly. Check the pin, tap another spot to move it and choose Yes, use this spot. The final step explains public review and offers an optional name or more details. Only Send pin submits a quick suggestion. The detailed form has its own sharing choice.
+- Tap the map directly or choose Drop pin for instructions. Choose a picture, request a new icon, supply one or mark the location only. Drag the pin to adjust the spot. The selected type appears on the map and determines which details to show. Bus stops include sign, shelter, seat and direction prompts. The detailed form keeps the chosen details and asks for its own sharing permission.
 - The map has road and satellite / aerial backgrounds, an explicit Find me control with a temporary position and accuracy circle, a reversible full-screen view, and place-specific links into Google Maps directions. Opening the map page requests the fitted satellite view automatically. Visitors can switch to roads, hide the background or use the place list while imagery loads. Full screen stays inside the browser, includes an optional Places panel, traps focus, and returns to the padded page with Back to page or Escape.
 - People submit a new place or a correction with a chosen position, category, useful details, source and permission to display the information publicly.
 - Suggestions remain in a private review queue. Only an organiser's publication decision creates or changes a public place.
@@ -51,7 +51,9 @@ A suggestion requires a UUID `submissionId`, `name`, `category`, numerical `lati
 
 For the quick lane, `entryMode: "quick_pin"` allows a minimal request containing `submissionId`, numerical coordinates, `publicationConsent: true` and the consent version. Name is optional and defaults to “Unnamed pin”; category defaults to `other`; source defaults to `map_pin`, so no first-hand observation is invented. The original quick mode and source stay in review/history records. The details lane keeps its explicit fields. Legacy payloads remain unchanged.
 
-Send pin is the explicit sharing action for the quick card; it has a visible public-review explanation rather than a preselected checkbox. Choosing the detailed form does not carry over checkbox permission: the existing publication choice remains unchecked. A failed or uncertain quick reply retries the same frozen payload and submission UUID. It never reports a saved pin before the server confirms the committed record. Neither lane publishes directly.
+A private `iconRequest` (up to 180 characters) travels with the suggestion to reviewers. Contributors can instead supply a PNG, JPEG or WebP up to 4 MB. The browser scales it to a 32 by 32 RGBA preview. Only these pixels (`spritePixels`, 4096 bytes encoded as base64) and explicit permission (`spriteAllowed`) accompany the place details. The reviewer checks both the image and the place. After approval, the icon travels with this place in public GeoJSON. Permission records and request text stay private. Adding a reusable preset to the catalogue is a separate decision.
+
+Sending a pin asks for review. A failed or uncertain quick reply retries the same frozen payload and submission UUID. The interface waits for the server to confirm the committed record. Only a reviewer can publish.
 
 The first successful save returns `201` with `{status:"received", reference, duplicate:false}`. A canonical retry returns `200` with the same reference and `duplicate:true`; changed details under the same submission reference return `409`. A reference is returned only after the suggestion and audit event are committed together.
 

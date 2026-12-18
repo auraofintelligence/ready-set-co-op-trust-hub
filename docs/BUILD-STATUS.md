@@ -18,6 +18,11 @@ Template:
 - Next: what should happen next
 ```
 
+### 2026-12-18 (Fri), Codex, Windows PC, place pictures and community icons
+- Tapping a spot opens 48 searchable pictures. Drag the pin to adjust its location. Bus stops have sign, seating, shelter and direction prompts. A contributor can also request an icon privately or supply a picture with permission.
+- Reviewers see the request or thumbnail. Approved pictures belong to the individual place. Adding one to the shared collection is a separate decision.
+- Checked all 227 tests, site checks, production build and Edge at 1166, 390 and 320 pixels in regular and full-screen views. Test submissions used a separate local database. Verify the public map after deployment.
+
 ### 2026-12-18 (Fri), Codex, Windows PC, navigate while placing pins
 - Enabled wheel zoom in pin mode and full screen. Dragging, pinching and double-clicking to zoom leave the current step and selected coordinates intact. A single tap picks a spot until review.
 - Checked 48 map tests, Edge mouse and touch gestures, cancellation and review. Ordinary page scrolling returns after closing pin mode outside full screen. No live submissions or data changes.

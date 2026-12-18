@@ -312,3 +312,25 @@ test('public exports fail explicitly at the size cap rather than silently omit p
   const narrowed = await f.call('/api/map/export?category=bus_stop'); assert.equal(narrowed.status, 200);
   assert.equal((await narrowed.json()).features.length, 1);
 });
+test('custom icons require visible pixels and sharing permission, requests stay in review', async t => {
+  const f=fixture(t), spritePixels=Buffer.alloc(4096,255).toString('base64');
+  const custom={spritePixels,spriteAllowed:true};
+  for(const bad of [
+    {spriteAllowed:false},{spritePixels:'https://example.test/image.png'},{spritePixels:spritePixels+'AA'},
+    {spritePixels:Buffer.alloc(4096).toString('base64')},{iconId:'bus_stop'},{iconRequest:'test'}
+  ]) {
+    const result=await f.call('/api/map/suggestions',point({...custom,...bad}));
+    assert.equal(result.status,400);
+  }
+  const supplied=await received(f,point(custom));
+  const request=await received(f,point({iconRequest:'test symbol'}));
+  const rows=await queue(f);
+  assert.equal(rows.find(r=>r.id===supplied).spriteAllowed,true);
+  assert.equal(rows.find(r=>r.id===request).iconRequest,'test symbol');
+  assert.equal((await (await f.call('/api/map/places')).json()).features.length,0);
+  for (const id of [supplied,request]) assert.equal((await decide(f,id)).status,200);
+  const result=await (await f.call('/api/map/places')).json();
+  assert.equal(result.features.length,2);
+  assert.ok(result.features.some(p=>p.properties.spritePixels===spritePixels));
+  assert.doesNotMatch(JSON.stringify(result),/spriteAllowed|iconRequest|test symbol/);
+});

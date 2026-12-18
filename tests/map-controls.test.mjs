@@ -157,7 +157,7 @@ test('guided pin placement separates instructions, moving, optional details and 
   assert.equal(lat(),-27.47);
   f.click('confirm-spot');
   assert.equal(get('quick-pin-form').hidden,false);
-  assert.equal(get('quick-options').open,false);
+  assert.equal(get('quick-pin-name').closest('details'),null);
   assert.equal(get('check-quick-pin').hidden,true);
   get('quick-pin-name').value = 'Test';
   tap(-27.48);
@@ -184,7 +184,7 @@ test('an empty-map click offers a zero-typing pin, with details optional and no 
   assert.equal(name.required, false);
   assert.equal(name.hasAttribute('autofocus'), false);
   assert.notEqual(f.document.activeElement, name);
-  assert.equal(card.querySelectorAll('select,input[type="checkbox"]').length, 0, 'The quick card does not require category, icon or consent checkbox choices');
+  assert.equal(card.querySelectorAll('#check-quick-pin select,#check-quick-pin input[type="checkbox"]').length, 0, 'The quick card does not require category, icon or consent checkbox choices');
   assert.match(card.textContent, /public|shar/i); assert.match(card.textContent, /review/i);
   assert.equal(f.document.querySelector('#send-quick-pin').textContent.trim(), 'Send pin');
   const permissionNote = f.document.getElementById(f.document.querySelector('#send-quick-pin').getAttribute('aria-describedby'));
@@ -194,7 +194,6 @@ test('an empty-map click offers a zero-typing pin, with details optional and no 
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.47321, 153.48123) });
   name.value = 'Fictional optional pin name';
   f.click('confirm-spot');
-  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   assert.equal(form.elements.namedItem('name').value, 'Fictional optional pin name');
@@ -257,7 +256,6 @@ test('keyboard pin placement and Escape keep the expanded map available', async 
   assert.equal(f.document.activeElement, canvas);
   canvas.dispatchEvent(new f.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
   f.click('confirm-spot');
-  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   assert.ok(Math.abs(Number(form.elements.namedItem('latitude').value) - centre.lat) < 0.000001);
@@ -308,7 +306,6 @@ test('a pin can be placed from the expanded map and completed with an icon', asy
   assert.equal(f.document.querySelector('#quick-pin').hidden, false);
   assert.equal(f.document.querySelector('#place-dialog').open, false, 'A new pin starts with the quick card');
   f.click('confirm-spot');
-  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   assert.equal(f.document.querySelector('#place-dialog').open, true);
   assert.equal(layout.classList.contains('is-expanded'), true, 'The editor stays with the expanded map');
@@ -333,7 +330,6 @@ test('cancelling a new drop leaves the map in place without opening an empty edi
   assert.equal(f.document.querySelector('#add-map-pin').getAttribute('aria-pressed'), 'false');
   f.click('add-map-pin'); f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.46, 153.48) });
   f.click('confirm-spot');
-  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   form.elements.namedItem('name').value = 'Fictional unfinished place';
@@ -352,7 +348,6 @@ test('icon choices stay with device drafts and restore without granting publicat
   const f = await fixture(t); f.click('add-map-pin');
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.465, 153.481) });
   f.click('confirm-spot');
-  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   const form = f.document.querySelector('#place-form');
   form.elements.namedItem('name').value = 'Fictional drafted pin';
@@ -367,7 +362,6 @@ test('icon choices stay with device drafts and restore without granting publicat
   f.click('close-place-dialog'); f.click('add-map-pin');
   f.maps[0].fire('click', { latlng: f.window.L.latLng(-27.48, 153.49) });
   f.click('confirm-spot');
-  f.document.querySelector('#quick-options').open = true;
   f.click('quick-pin-details');
   assert.equal(form.elements.namedItem('iconId').value, '', 'A fresh pin starts with the category default rather than the previous explicit icon');
   assert.equal(f.document.querySelector('#default-icon').getAttribute('aria-pressed'), 'true');
@@ -565,4 +559,53 @@ test('directions use the chosen public place and travel mode without exporting a
   assert.equal(new URL(directions.href).searchParams.has('origin'), false);
   assert.equal(new URL(googleMap.href).searchParams.has('origin'), false);
   assert.ok(f.calls.every(call => call.method === 'GET'));
+});
+test('a map tap opens the full picture picker and a draggable bus stop sends the chosen facts', async t => {
+  const f = await fixture(t), map = f.maps[0];
+  const get = id => f.document.getElementById(id);
+  map.fire('click',{latlng:f.window.L.latLng(-27.47,153.45)});
+  const grid = get('pin-presets');
+  assert.equal(grid.children.length, f.window.READY_MAP_ICONS.icons.length);
+  assert.equal(grid.firstElementChild.dataset.type,'bus_stop');
+  grid.firstElementChild.click();
+  assert.equal(get('pin-bus').hidden,false);
+  assert.equal(get('quick-pin-form').hidden,false);
+  assert.equal(get('quick-pin-name').closest('details'),null);
+  assert.ok(get('map-canvas').querySelector('.map-picture-pin.is-selected'));
+  get('pin-sign').value='unmarked';
+  get('pin-shelter').checked=true;
+  get('pin-description').value='Test direction';
+  const marker = f.allLayers(map).find(layer=>layer.options?.draggable);
+  marker.setLatLng([-27.47123,153.45678]).fire('dragend');
+  let body;
+  f.window.fetch = async (url,options) => {
+    body = JSON.parse(options.body);
+    return {ok:true,json:async()=>({status:'received',reference:'test'})};
+  };
+  f.click('send-quick-pin');
+  await settle();
+  assert.equal(body.name,'Bus stop');
+  assert.equal(body.category,'bus_stop');
+  assert.equal(body.iconId,'bus_stop');
+  assert.deepEqual(body.facilities,['shelter']);
+  assert.equal(body.stopMarking,'unmarked');
+  assert.equal(body.description,'Test direction');
+  assert.equal(body.latitude,-27.47123);
+  assert.equal(body.longitude,153.45678);
+});
+
+test('unmatched search becomes a private icon request with separate public details', async t => {
+  const f = await fixture(t);
+  const get = id => f.document.getElementById(id);
+  f.maps[0].fire('click',{latlng:f.window.L.latLng(-27.47,153.45)});
+  get('pin-search').value='test symbol';
+  get('pin-search').dispatchEvent(new f.window.Event('input'));
+  assert.equal(get('pin-presets').children.length,0);
+  f.click('request-sprite');
+  assert.equal(get('pin-request-text').value,'test symbol');
+  assert.equal(get('quick-pin-form').checkValidity(),false);
+  get('quick-pin-name').value='Test place';
+  f.click('quick-pin-details');
+  assert.equal(get('place-form').elements.namedItem('name').value,'Test place');
+  assert.equal(get('editor-icon-note').value,'test symbol');
 });

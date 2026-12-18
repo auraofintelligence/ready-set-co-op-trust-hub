@@ -6,7 +6,7 @@ export const MAP_ICON_IDS = Object.freeze(iconCatalog.icons.map(icon => icon.id)
 const CONSENT_VERSION = '2026-11-19';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const REUSE_NOTICE = 'Contributed for display on the community map. Other reuse terms have not yet been selected; preserve each source and its conditions.';
-const fields = new Set(['submissionId', 'placeId', 'baseVersion', 'entryMode', 'name', 'category', 'iconId', 'latitude', 'longitude', 'locationDescription', 'description', 'access', 'wheelchair', 'facilities', 'stopMarking', 'sourceType', 'sourceUrl', 'observedOn', 'publicCredit', 'publicationConsent', 'consentVersion']);
+const fields = new Set(['submissionId', 'placeId', 'baseVersion', 'entryMode', 'name', 'category', 'iconId', 'spritePixels', 'spriteAllowed', 'iconRequest', 'latitude', 'longitude', 'locationDescription', 'description', 'access', 'wheelchair', 'facilities', 'stopMarking', 'sourceType', 'sourceUrl', 'observedOn', 'publicCredit', 'publicationConsent', 'consentVersion']);
 class MapError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
@@ -61,10 +61,25 @@ function suggestionData(input) {
   const observedOn = text(input.observedOn, 'the observation date', 10);
   if (observedOn) validDate(observedOn);
   if (input.publicationConsent !== true || input.consentVersion !== CONSENT_VERSION) fail(400, 'permission_required', 'Confirm that this information may be displayed publicly.');
+  // One 32 by 32 RGBA thumbnail. No uploaded files, embedded markup, metadata or external URLs.
+  const sprite = input.spritePixels;
+  const iconRequest = text(input.iconRequest, 'the requested icon', 180);
+  if (sprite !== undefined) {
+    if (typeof sprite !== 'string' || sprite.length !== 5464 || !/^[A-Za-z0-9+/]{5461}[AQgw]==$/.test(sprite) ||
+        input.spriteAllowed !== true || input.iconId !== undefined || iconRequest) {
+      fail(400, 'invalid_sprite', 'Choose one image you can share publicly.');
+    }
+    const pixels = atob(sprite);
+    let visible = false;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels.charCodeAt(i)) { visible = true; break; }
+    if (!visible) fail(400, 'invalid_sprite', 'The icon is completely transparent.');
+  } else if (input.spriteAllowed !== undefined) fail(400, 'invalid_sprite', 'Choose an image to share.');
+  if (iconRequest && input.iconId !== undefined) fail(400, 'invalid_sprite', 'Choose a preset or request a new icon.');
   const data = {
     name: text(input.name, 'the place name', 140, !quickPin) || 'Unnamed pin',
     category: choice(input.category, 'the place category', MAP_CATEGORIES, quickPin ? 'other' : undefined),
     ...(input.iconId === undefined ? {} : { iconId: choice(input.iconId, 'the map icon', MAP_ICON_IDS) }),
+    ...(sprite ? { spritePixels: sprite } : {}),
     ...(quickPin ? { entryMode: 'quick_pin' } : {}),
     latitude: input.latitude, longitude: input.longitude,
     locationDescription: text(input.locationDescription, 'the location description', 800),
@@ -77,11 +92,12 @@ function suggestionData(input) {
     sourceUrl, observedOn,
     publicCredit: text(input.publicCredit, 'the optional public credit', 100),
   };
-  return { submissionId, placeId, baseVersion, data, publicationConsent: true, consentVersion: CONSENT_VERSION };
+  return { submissionId, placeId, baseVersion, data, ...(iconRequest ? { iconRequest } : {}), ...(sprite ? { spriteAllowed: true } : {}), publicationConsent: true, consentVersion: CONSENT_VERSION };
 }
 function fromSuggestion(row) {
   if (!row) return null;
-  return { id: row.id, submissionId: row.submission_id, placeId: row.place_id, baseVersion: row.base_version, data: JSON.parse(row.data_json), status: row.status, publishedPlaceId: row.published_place_id, reviewNotes: row.review_notes, reviewedBy: row.reviewed_by, reviewedAt: row.reviewed_at, publicationConsent: true, consentVersion: row.consent_version, initialOperatingEntityId: row.initial_operating_entity_id, currentOperatingEntityId: row.current_operating_entity_id, createdAt: row.created_at, updatedAt: row.updated_at };
+  const {iconRequest, spriteAllowed} = JSON.parse(row.payload_json);
+  return { iconRequest, spriteAllowed, id: row.id, submissionId: row.submission_id, placeId: row.place_id, baseVersion: row.base_version, data: JSON.parse(row.data_json), status: row.status, publishedPlaceId: row.published_place_id, reviewNotes: row.review_notes, reviewedBy: row.reviewed_by, reviewedAt: row.reviewed_at, publicationConsent: true, consentVersion: row.consent_version, initialOperatingEntityId: row.initial_operating_entity_id, currentOperatingEntityId: row.current_operating_entity_id, createdAt: row.created_at, updatedAt: row.updated_at };
 }
 function feature(row) {
   const data = JSON.parse(row.data_json);

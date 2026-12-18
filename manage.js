@@ -112,6 +112,15 @@
     document.querySelector('#map-suggestion-summary').replaceChildren();
     mapSummary('Request', suggestion.placeId ? 'Correction to an existing place' : 'New place');
     mapSummary('Type', categoryNames[value.category] || value.category);
+    if (suggestion.iconRequest) mapSummary('New icon requested (private)', suggestion.iconRequest);
+    if (value.iconId) mapSummary('Map icon', window.READY_MAP_ICONS?.icons.find(icon=>icon.id===value.iconId)?.label || value.iconId);
+    if (value.spritePixels) {
+      const preview = window.ReadyMapSprite.image(value.spritePixels);
+      const dd = document.createElement('dd');
+      preview.alt = 'Supplied map icon';
+      dd.append(preview, document.createTextNode(' Check the image before publishing. The contributor confirmed permission to share it.'));
+      document.getElementById('map-suggestion-summary').append(cell('Supplied icon','dt'),dd);
+    }
     mapSummary('Selected position', `${value.latitude}, ${value.longitude}`);
     mapSummary('Finding it', value.locationDescription);
     mapSummary('Helpful information', value.description);

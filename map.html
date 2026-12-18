@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="map.css">
-<script src="assets/vendor/leaflet/leaflet.js" fetchpriority="high" defer=""></script><script src="operations-config.js" defer=""></script><script src="map-icons.js" defer=""></script><script src="map.js" defer=""></script>
+<script src="assets/vendor/leaflet/leaflet.js" fetchpriority="high" defer=""></script><script src="operations-config.js" defer=""></script><script src="map-sprite.js" defer=""></script><script src="map-icons.js" defer=""></script><script src="map.js" defer=""></script>
   <script src="script.js" defer=""></script>
 <meta name="theme-color" content="#101020"><link rel="icon" href="assets/ready-setco-tide.ico?v=20261119" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="assets/ready-setco-tide-32.png?v=20261119"><link rel="icon" type="image/png" sizes="192x192" href="assets/ready-setco-tide-192.png?v=20261119"><link rel="apple-touch-icon" sizes="180x180" href="assets/ready-setco-tide-apple-180.png?v=20261119"><link rel="canonical" href="https://readysetco-op.com/map.html"><meta property="og:title" content="Map | Ready SET Co-op"><meta property="og:description" content="A locally held map of businesses, bus stops, picnic places, seats, toilets, clubs and beaches. Add local knowledge, suggest corrections and keep the records portable."><meta property="og:type" content="website"><meta property="og:url" content="https://readysetco-op.com/map.html"><meta property="og:image" content="https://readysetco-op.com/assets/heroes/home-hero.webp"><link rel="stylesheet" href="site-studio.css"><link rel="stylesheet" href="reading.css"><script src="reading.js" defer=""></script><script src="translation.js" defer=""></script></head>
 <body class="service-page map-page">
@@ -63,24 +63,43 @@
             </div>
             <section class="map-quick-pin" id="quick-pin" aria-labelledby="quick-pin-title" hidden="">
               <div class="quick-pin-heading">
-                <div><span class="pin-step" id="pin-step">Step 2 of 3</span>
-                  <h2 id="quick-pin-title" tabindex="-1">Is the pin in the right spot?</h2></div>
+                <div><span class="pin-step" id="pin-step">Step 2 of 3</span> <span> · Drag pin to move</span>
+                  <h2 id="quick-pin-title" tabindex="-1">What’s here?</h2></div>
                 <button type="button" id="close-quick-pin" class="dialog-close" aria-label="Cancel this pin">×</button>
               </div>
               <div id="check-quick-pin">
-                <p>Drag or zoom to check. Tap once to move the pin.</p>
-                <button type="button" class="button primary" id="confirm-spot">Yes, use this spot</button>
+                <label class="pin-search"><input type="search" id="pin-search" aria-label="Find a place type" placeholder="Find a place type"></label>
+                <div id="pin-presets" role="group" aria-label="Choose a place type"></div>
+                <p id="pin-matches" role="status"></p>
+                <button type="button" class="pin-choice" id="request-sprite">Request a new icon</button>
+                <button type="button" class="pin-choice" id="supply-sprite">Supply your own icon</button>
+                <button type="button" class="map-text-button" id="confirm-spot">Mark the location only</button>
               </div>
               <form id="quick-pin-form" hidden="">
-                <p id="quick-pin-note">Only share public places. Your pin goes to a local reviewer before it can appear on the map.</p>
-                <details id="quick-options"><summary>Add a name or details (optional)</summary>
-                  <label>Place name<input id="quick-pin-name" name="name" maxlength="140" autocomplete="off"></label>
-                  <button type="button" class="map-text-button" id="quick-pin-details">Add more details</button>
-                </details>
-                <div class="pin-actions">
-                  <button type="button" class="map-text-button" id="pin-back">Back</button>
-                  <button type="submit" class="button primary" id="send-quick-pin" aria-describedby="quick-pin-note">Send pin</button>
+                <button type="button" id="pin-back" class="map-text-button">Change place type</button>
+                <div id="pin-request" hidden="">
+                  <label>What should the icon show?<input id="pin-request-text" maxlength="180"></label>
+                  <p>Only the reviewer sees this request.</p>
                 </div>
+                <div id="pin-upload" hidden="">
+                  <label>Choose a picture<input id="pin-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                  <p>PNG, JPG or WebP up to 4 MB. Only the small icon will be sent.</p>
+                  <label class="pin-check"><input type="checkbox" id="pin-rights"> I have permission to share this icon publicly.</label>
+                </div>
+                <label id="pin-category-label" hidden="">Kind of place<select id="pin-category"></select></label>
+                <label><span id="pin-name-label">Place name</span><input id="quick-pin-name" name="name" maxlength="140" autocomplete="off"></label>
+                <div id="pin-bus" hidden="">
+                  <label>Is there a bus stop sign?<select id="pin-sign"><option value="unknown">Not sure</option><option value="marked">Yes</option><option value="unmarked">No</option></select></label>
+                  <div class="pin-amenities">
+                    <label class="pin-check"><input type="checkbox" id="pin-shelter"> Shelter</label>
+                    <label class="pin-check"><input type="checkbox" id="pin-seat"> Seat</label>
+                  </div>
+                </div>
+                <label><span id="pin-note-label">What would help someone find it?</span><textarea id="pin-description" rows="2" maxlength="600"></textarea></label>
+                <p id="pin-cultural" hidden="">Only share places and knowledge you have permission from custodians to share.</p>
+                <button type="button" class="map-text-button" id="quick-pin-details">Add access, facilities or a source</button>
+                <p id="quick-pin-note">Share public details only. A local reviewer checks each pin.</p>
+                <button type="submit" class="button primary" id="send-quick-pin" aria-describedby="quick-pin-note">Send pin</button>
                 <p id="quick-pin-status" role="status" aria-live="polite" hidden=""></p>
               </form>
             </section>
@@ -111,7 +130,7 @@
       </div>
       <div id="map-contribute" tabindex="-1">
         <h2>Keep the map of Minjerribah current</h2>
-        <p>Start with a public place you know. Check the date it was observed and report any changes. Choose Drop pin to mark a missing place. We’ll guide you through it. A person reviews suggestions before publication.</p>
+        <p>Start with a public place you know. Check the date it was observed and report any changes. Tap a spot and choose what’s there. Drag the pin to fine-tune its position. You can also request an icon or supply your own. A person reviews suggestions before publication.</p>
         <div class="map-entry-actions">
           <button class="button primary map-add" id="add-place" type="button" hidden=""><span aria-hidden="true">＋</span> Drop a pin</button>
           <button class="map-text-button" id="add-detailed-place" type="button" hidden="">Add with details</button>
@@ -132,6 +151,8 @@
         <p id="correction-context" class="map-message" hidden=""></p>
         <div class="place-form-pair"><label>What is it called?<input name="name" id="place-name" maxlength="140" placeholder="A name or short description" required=""></label><label>What kind of place?<select name="category" id="place-category" required=""><option value="">Choose one</option><option value="business">Business</option><option value="bus_stop">Bus stop / shelter</option><option value="picnic">Picnic place / equipment</option><option value="seat">Seat / bench</option><option value="toilet">Toilet</option><option value="club">Club / community group</option><option value="beach">Beach / beach access</option><option value="water">Drinking water</option><option value="other">Another useful place</option></select></label></div>
         <fieldset class="place-icon-field"><legend>Map icon</legend><input type="hidden" id="place-icon" name="iconId" value=""><div class="icon-choice"><span id="selected-icon"></span><button type="button" class="button secondary" id="choose-icon" aria-expanded="false" aria-controls="icon-chooser">Choose icon</button></div><div id="icon-chooser" hidden=""><div class="place-form-pair"><label>Show<select id="icon-group"><option value="all">All icons</option><option value="community">Clubs, sports &amp; culture</option><option value="business">Businesses &amp; services</option><option value="facilities">Facilities &amp; public services</option></select></label><label>Find an icon<input id="icon-search" type="search" placeholder="Sport, café, police…" autocomplete="off"></label></div><button type="button" class="map-text-button" id="default-icon" data-icon-id="" aria-pressed="true">Use the category icon</button><div id="icon-picker-grid" class="icon-picker-grid" role="group" aria-label="Choose a map icon"></div><p id="icon-picker-message" class="map-small" role="status" aria-live="polite"></p></div><p class="map-small" id="icon-cultural-note" hidden="">For public cultural places, with the appropriate local permission.</p></fieldset>
+        <label id="editor-icon-request" hidden="">Private icon request<input id="editor-icon-note" maxlength="180"></label>
+        <label class="place-consent" id="editor-icon-rights" hidden=""><input type="checkbox" id="editor-rights"><span>I have permission to share this icon publicly.</span></label>
         <fieldset class="place-position"><legend>Where is it?</legend><div class="place-position-actions"><button type="button" class="button secondary" id="choose-on-map">Choose on the map</button><button type="button" class="button secondary" id="use-position">Use my location</button></div><p id="position-status" class="map-small" role="status" aria-live="polite">Choose a location above, or enter one below.</p><details id="manual-position"><summary>Enter a location manually</summary><div class="place-form-pair"><label>Latitude<input name="latitude" type="number" min="-90" max="90" step="any" inputmode="decimal" placeholder="-27.5…"></label><label>Longitude<input name="longitude" type="number" min="-180" max="180" step="any" inputmode="decimal" placeholder="153.4…"></label></div></details></fieldset>
         <div id="bus-stop-fields" class="place-context-field" hidden=""><label>Is there a bus stop sign?<select name="stopMarking"><option value="unknown">Not sure</option><option value="marked">Yes, marked / signed</option><option value="unmarked">No, an unmarked local stop</option></select></label></div>
         <label>Anything helpful? <span class="map-small">Optional</span><textarea name="description" maxlength="1600" rows="3" placeholder="A nearby landmark, access details or something people should know."></textarea></label>
