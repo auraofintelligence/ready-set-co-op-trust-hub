@@ -305,11 +305,8 @@
   function keepPinVisible(){
     if(!map||!draftMarker||$('quick-pin').hidden)return;
     const credit=map.attributionControl.getContainer().offsetHeight;
-    $('map-stage').style.setProperty('--map-credit-height',credit+'px');
-    if(!$('quick-pin-form').hidden)return;
-    const lower=$('quick-pin').offsetHeight+credit+24;
-    if(map.getSize().y>lower+60){
-      map.panInside(draftMarker.getLatLng(),{paddingTopLeft:[82,52],paddingBottomRight:[30,lower],animate:false});
+    if(map.getSize().y>credit+80){
+      map.panInside(draftMarker.getLatLng(),{paddingTopLeft:[82,52],paddingBottomRight:[30,credit+16],animate:false});
     }
   }
   function pinStep(review){

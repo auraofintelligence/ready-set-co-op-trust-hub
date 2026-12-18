@@ -18,6 +18,10 @@ Template:
 - Next: what should happen next
 ```
 
+### 2026-12-18 (Fri), Codex, Windows PC, unobstructed pin instructions
+- Moved all three pin steps outside the map canvas. The guide sits on the left in wide map panels and below the map on narrow ones. The marker now needs to avoid only the zoom buttons and attribution.
+- Verified the guide and map do not overlap in regular and full-screen Edge layouts at 1166, 390 and 320 pixels. No changes to submissions or publication. Recheck at the public URL after the push.
+
 ### 2026-12-18 (Fri), Codex, Windows PC, full screen and guided pins
 - Fixed the desktop grid alignment that reduced the expanded map to a strip. Refit on panel and size changes. Framed the bay to avoid the offshore imagery edge on wide screens.
 - Drop pin now explains placement, lets people move and confirm a visible marker, then offers a separate sending step. Name and detailed form stay optional. No data model changes.
