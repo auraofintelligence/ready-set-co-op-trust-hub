@@ -81,6 +81,66 @@ function pickIcon(f) {
   return selected.dataset.iconId;
 }
 
+test('pin mode allows navigation through review and releases normal page scrolling on exit', async t => {
+  const f=await fixture(t), map=f.maps[0];
+  const wheel=()=>map.scrollWheelZoom.enabled();
+  assert.equal(wheel(),false);
+  f.click('add-map-pin');
+  assert.ok(wheel() && map.dragging.enabled() && map.touchZoom.enabled());
+  map.panBy([24,16],{animate:false});
+  map.setZoom(map.getZoom()+1,{animate:false});
+  assert.equal(f.document.querySelector('#map-position-prompt').hidden,false);
+  map.fire('click',{latlng:map.getCenter()});
+  const selected=f.formValues();
+  assert.ok(wheel());
+  f.click('confirm-spot');
+  assert.ok(wheel());
+  map.panBy([32,20],{animate:false});
+  map.setZoom(map.getZoom()-1,{animate:false});
+  assert.deepEqual(f.formValues(),selected);
+  f.click('pin-back');
+  assert.ok(wheel());
+  f.click('close-quick-pin');
+  assert.equal(wheel(),false);
+  f.click('add-detailed-place');
+  f.click('choose-on-map');
+  assert.ok(wheel());
+  f.click('cancel-position');
+  assert.equal(wheel(),false);
+  f.click('close-place-dialog');
+  f.click('expand-map');
+  assert.ok(wheel());
+  f.click('add-map-pin');
+  f.click('expand-map');
+  assert.ok(wheel());
+  f.click('cancel-position');
+  assert.equal(wheel(),false);
+  assert.ok(f.calls.every(call=>call.method==='GET'));
+});
+
+test('double-click zoom and cancelled taps never place or move a pin', async t=>{
+  const f=await fixture(t),map=f.maps[0];
+  const latlng=map.getCenter();
+  const click=()=>map.fire('click',{latlng,originalEvent:{detail:1}});
+  f.click('add-map-pin');
+  click();
+  map.fire('click',{latlng,originalEvent:{detail:2}});
+  map.fire('dblclick',{latlng,containerPoint:map.latLngToContainerPoint(latlng),originalEvent:{shiftKey:false}});
+  await new Promise(resolve=>setTimeout(resolve,340));
+  assert.equal(f.document.getElementById('map-position-prompt').hidden,false);
+  assert.equal(f.document.getElementById('quick-pin').hidden,true);
+  map.fire('click',{latlng:f.window.L.latLng(-27.47,153.45)});
+  const selected=f.formValues();
+  click();
+  map.fire('zoomstart');
+  await new Promise(resolve=>setTimeout(resolve,340));
+  assert.deepEqual(f.formValues(),selected);
+  click();
+  f.click('close-quick-pin');
+  await new Promise(resolve=>setTimeout(resolve,340));
+  assert.equal(f.document.getElementById('quick-pin').hidden,true);
+});
+
 test('guided pin placement separates instructions, moving, optional details and explicit sending', async t => {
   const f = await fixture(t);
   const get = id => f.document.getElementById(id);

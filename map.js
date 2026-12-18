@@ -155,6 +155,7 @@
   }
   function setExpanded(value){
     expanded=Boolean(value);mapLayout.classList.toggle('is-expanded',expanded);document.body.classList.toggle('map-expanded',expanded);
+    syncMapNavigation();
     $('expand-map').textContent=expanded?'Back to page':'Full screen';$('expand-map').setAttribute('aria-pressed',String(expanded));$('toggle-map-list').hidden=!expanded;
     if(expanded){
       mapLayout.setAttribute('role','dialog');mapLayout.setAttribute('aria-modal','true');mapLayout.setAttribute('aria-label','Full screen community map');
@@ -236,18 +237,40 @@
       notice($('map-location-status'),error.code===1?'Location permission was not granted. You can still use the map.':error.code===3?'Your device took too long to find a location. Please try again.':'Your location could not be found. Check your device location settings and try again.','error');
     },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
   }
+  let pendingPinTap;
+  function cancelPinTap(){
+    clearTimeout(pendingPinTap);
+    pendingPinTap=undefined;
+  }
+  function syncMapNavigation(){
+    cancelPinTap();
+    if(!map)return;
+    // Keep normal page scrolling until someone starts placing a pin or expands the map.
+    if(expanded||choosingPosition||!$('quick-pin').hidden)map.scrollWheelZoom.enable();
+    else map.scrollWheelZoom.disable();
+  }
+  function placePinAt(latlng){
+    if(!map||quickSending||$('place-dialog').open||(!$('quick-pin').hidden&&!$('quick-pin-form').hidden))return;
+    const detailed=choosingPosition&&choosingFromEditor;
+    if(!detailed&&($('quick-pin').hidden||quickPayload))prepareEditor();
+    setPosition(latlng.lat,latlng.lng,'Pin chosen on the map.');
+    setChoosing(false);
+    if(detailed)openEditor({preserve:true});else showQuickPin();
+  }
   function loadMap(){
     if(map)return;if(!window.L?.map){$('load-map').hidden=true;notice($('map-status'),'The map background is unavailable. You can still use the place list or enter a location manually.','error');return;}
     $('map-placeholder').hidden=true;$('map-canvas').hidden=false;$('remove-map').hidden=false;
-    map=window.L.map('map-canvas',{scrollWheelZoom:false,tapHold:true,zoomSnap:0});
+    map=window.L.map('map-canvas',{scrollWheelZoom:false,dragging:true,touchZoom:true,tapHold:true,zoomSnap:0});
+    syncMapNavigation();
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     markerLayer=window.L.layerGroup().addTo(map);$('map-toolbar').hidden=false;setBaseView(baseView,true);
+    // Leaflet emits click before a double-click zoom. Only a single tap picks a spot.
+    map.on('dblclick movestart zoomstart',cancelPinTap);
     map.on('click',event=>{
-      if(quickSending||$('place-dialog').open||(!$('quick-pin').hidden&&!$('quick-pin-form').hidden))return;
-      const detailed=choosingPosition&&choosingFromEditor;
-      if(!detailed&&($('quick-pin').hidden||quickPayload))prepareEditor();
-      setPosition(event.latlng.lat,event.latlng.lng,'Pin chosen on the map.');setChoosing(false);
-      if(detailed)openEditor({preserve:true});else showQuickPin();
+      cancelPinTap();
+      if(!event.originalEvent){placePinAt(event.latlng);return;}
+      if(event.originalEvent.detail>1)return;
+      pendingPinTap=setTimeout(()=>placePinAt(event.latlng),300);
     });
     renderMarkers();renderDraftMarker();notice($('map-status'),choosingPosition?'Tap the map to choose the place.':'Loading the map background…');$('map-stage').classList.toggle('is-choosing',choosingPosition);
   }
@@ -293,13 +316,21 @@
     $('place-detail').hidden=false;$('place-list').hidden=true;$('more-places').hidden=true;$('places-message').hidden=true;renderMarkers();if(map&&moveMap)map.setView([c[1],c[0]],Math.max(map.getZoom(),16),{animate:false});$('place-detail-title').focus({preventScroll:expanded});
   }
   function closeDetail(){selectedFeature=null;$('place-detail').hidden=true;$('place-list').hidden=false;$('places-message').hidden=false;$('more-places').hidden=!metadata.hasMore;renderPlaces();}
-  function setChoosing(value){choosingPosition=value;$('pin-start-step').hidden=choosingFromEditor;$('map-position-prompt').hidden=!value;$('map-stage').classList.toggle('is-choosing',value);$('add-map-pin').setAttribute('aria-pressed',String(value));$('add-map-pin').textContent=value?'Cancel pin':'Drop pin';}
+  function setChoosing(value){
+    choosingPosition=value;
+    syncMapNavigation();
+    $('pin-start-step').hidden=choosingFromEditor;
+    $('map-position-prompt').hidden=!value;
+    $('map-stage').classList.toggle('is-choosing',value);
+    $('add-map-pin').setAttribute('aria-pressed',String(value));
+    $('add-map-pin').textContent=value?'Cancel pin':'Drop pin';
+  }
   function cancelChoosing(){const returnToEditor=choosingFromEditor;setChoosing(false);if(returnToEditor)openEditor({preserve:true});else{$('add-map-pin').focus({preventScroll:true});notice($('map-status'),'Pin cancelled. You can keep exploring the map.');}}
   function setPosition(lat,lon,message){field('latitude').value=Number(lat).toFixed(6);field('longitude').value=Number(lon).toFixed(6);notice($('position-status'),message||'Location selected. Check that it marks the place itself.');renderDraftMarker();}
   function renderDraftMarker(){
     if(!map)return;if(draftMarker){map.removeLayer(draftMarker);draftMarker=null;}
     const lat=Number(field('latitude').value),lon=Number(field('longitude').value);if(!field('latitude').value||!field('longitude').value||!Number.isFinite(lat)||!Number.isFinite(lon))return;
-    draftMarker=window.L.marker([lat,lon],{icon:window.L.divIcon({className:'map-pin-wrap',html:'<span class="map-pin-draft" aria-hidden="true"></span>',iconSize:[44,44],iconAnchor:[22,42]}),title:'Your chosen place location',keyboard:false}).addTo(map);
+    draftMarker=window.L.marker([lat,lon],{icon:window.L.divIcon({className:'map-pin-wrap',html:'<span class="map-pin-draft" aria-hidden="true"></span>',iconSize:[44,44],iconAnchor:[22,42]}),title:'Your chosen place location',keyboard:false,interactive:false}).addTo(map);
   }
   function draftExists(){try{return Boolean(localStorage.getItem(draftKey));}catch{return false;}}
   function keepPinVisible(){
@@ -310,6 +341,7 @@
     }
   }
   function pinStep(review){
+    syncMapNavigation();
     $('check-quick-pin').hidden=review;
     $('quick-pin-form').hidden=!review;
     $('pin-step').textContent=review?'Step 3 of 3':'Step 2 of 3';
@@ -333,6 +365,7 @@
   function hideQuickPin(discard=false){
     if(quickSending)return;
     $('quick-pin').hidden=true;$('map-stage').classList.remove('quick-pin-open');quickPayload=null;
+    syncMapNavigation();
     if(discard){field('latitude').value='';field('longitude').value='';renderDraftMarker();}
   }
   function startQuickPin(){

@@ -134,6 +134,7 @@ html[data-reading-mode=easy] .map-layout.is-expanded.show-place-list{grid-templa
 #map-canvas .leaflet-control-attribution{font-family:var(--body);font-size:.75rem;line-height:1.4}
 #map-canvas .leaflet-control-zoom a{width:2.75rem;height:2.75rem;line-height:2.7rem}
 .map-stage.is-choosing #map-canvas{cursor:crosshair}
+.map-stage #map-canvas:active{cursor:grabbing}
 .map-canvas-tools{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.6rem .15rem 0;font-size:.8rem;color:var(--muted-light)}
 .map-canvas-tools p{flex:1 1 16rem}
 .map-text-button{background:transparent;border:0;color:#6334ac;text-decoration:underline;text-underline-offset:.25em;min-height:2.75rem;font:inherit;font-size:.875rem;padding:.4rem .1rem;text-align:left}

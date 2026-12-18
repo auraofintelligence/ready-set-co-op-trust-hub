@@ -18,6 +18,10 @@ Template:
 - Next: what should happen next
 ```
 
+### 2026-12-18 (Fri), Codex, Windows PC, navigate while placing pins
+- Enabled wheel zoom in pin mode and full screen. Dragging, pinching and double-clicking to zoom leave the current step and selected coordinates intact. A single tap picks a spot until review.
+- Checked 48 map tests, Edge mouse and touch gestures, cancellation and review. Ordinary page scrolling returns after closing pin mode outside full screen. No live submissions or data changes.
+
 ### 2026-12-18 (Fri), Codex, Windows PC, unobstructed pin instructions
 - Moved all three pin steps outside the map canvas. The guide sits on the left in wide map panels and below the map on narrow ones. The marker now needs to avoid only the zoom buttons and attribution.
 - Verified the guide and map do not overlap in regular and full-screen Edge layouts at 1166, 390 and 320 pixels. No changes to submissions or publication. Recheck at the public URL after the push.
